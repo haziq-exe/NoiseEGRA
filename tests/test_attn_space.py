@@ -178,5 +178,7 @@ rep_ = AS.subspace_report(egra, ids, [0, 1], 3)
 check("the subspace report prints and leaves nothing hooked", rep_.count("[subspace]") == 17 and torch.allclose(last_logits(), base))
 print(rep_.splitlines()[0]); print(rep_.splitlines()[3]); print(rep_.splitlines()[-2])
 check("run ids for the new kinds", _spec_to_run_id("M", ExperimentSpec(hidden_context="emph:1:2")) == "M__HIDDENemph1s2"
-      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kgrad:0.25")) == "M__HIDDENkgrad0p25")
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kgrad:0.25")) == "M__HIDDENkgrad0p25"
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="talt:8:a")) == "M__HIDDENtalt8sa"
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kaos:8:32")) == "M__HIDDENkaos8s32")
 print(); print("all passed" if not FAILURES else f"FAILED: {FAILURES}"); sys.exit(1 if FAILURES else 0)
