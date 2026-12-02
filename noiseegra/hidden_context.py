@@ -121,7 +121,8 @@ def generate_after_hidden(model, prompt, kind: str, seed: int, n_tokens: int = 3
     E = m.get_input_embeddings()
 
     ampremise = kind.startswith("ampremise:")
-    premise = kind.startswith("premise:") or ampremise
+    aospremise = kind.startswith("aospremise:")
+    premise = kind.startswith("premise:") or ampremise or aospremise
     if premise:
         # A one-sentence story idea, written after a fixed cue at the start of
         # the reply and hidden with it: the plot is decided in a few committed
@@ -157,6 +158,29 @@ def generate_after_hidden(model, prompt, kind: str, seed: int, n_tokens: int = 3
             if story_index is not None and int(story_index) < 3:
                 print(f"  [idea under the grown direction {rad:g}x] story {story_index}: "
                       f"planning state moved {a0:.3f} -> {a1:.3f}", flush=True)
+        elif aospremise:
+            # aospremise:E[:C]  the idea is written under the adaptive opening
+            # shift (attn_space kaos): the idea's first word drawn from about E of
+            # the model's own alternatives, the prompt's keys changed toward it,
+            # sized so the idea costs at most C nats (20) against the untouched
+            # model; the story is then written untouched after the hidden idea.
+            from . import attn_space as _as
+            ap = kind.split(":")
+            _as.AOS_EFF[0] = float(ap[1])
+            cbud = float(ap[2]) if len(ap) > 2 else 20.0
+            klayers = [int(l) for l in layers]
+            got = _as.key_gradient_push(model, ids, klayers, seed, "aos", 1.0, raw=True)
+            handles = []
+            if got:
+                grads, total = got
+                top_, y_ = _as.AOS_TARGET
+                sz, cst = _as.size_to_cost(model, ids, grads, total, int(n_tokens), cbud)
+                handles = _as._apply_key_delta(model, {li: g * (sz / total) for li, g in grads.items()})
+                _as.AOS_LOG.append((_as.ALT_POWER_USED[0], sz, cst, True))
+                if story_index is not None and int(story_index) < 3:
+                    print(f"  [idea under the opening shift, {ap[1]} options] story {story_index}: "
+                          f"power {_as.ALT_POWER_USED[0]:.2f}, target {tok.decode([y_])!r} over "
+                          f"{tok.decode([top_])!r}, size {sz:.4f}, cost {cst:.1f} nats", flush=True)
         elif (kind.startswith("noisy:") or premise) and float(kind.split(":", 1)[1]) > 0:
             # The opening is sampled as usual, with the push on top of it; the
             # prompt is read and the story written without it.

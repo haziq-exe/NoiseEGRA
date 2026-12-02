@@ -2344,7 +2344,7 @@ def main() -> None:
         for k in args.hidden_context:
             if k not in ("words", "sentence", "self") and not k.startswith(
                     ("latent:", "noisy:", "select:", "weights:", "transplant:", "transplantiso:",
-                     "amplify:", "premise:", "ampremise:", "think:", "qsteer:", "vsteer:",
+                     "amplify:", "premise:", "ampremise:", "aospremise:", "think:", "qsteer:", "vsteer:",
                      "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
                      "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:")):
                 raise SystemExit(f"--hidden-context: unknown kind {k!r}")
