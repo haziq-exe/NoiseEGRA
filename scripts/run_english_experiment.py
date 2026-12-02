@@ -671,6 +671,10 @@ def main() -> None:
                     help="run the checks that write no new stories (noiseegra.plan_checks): "
                          "spread of the key changes, their cost on the stories in "
                          "STORIES_JSON, base vs chat model; write plan_checks.json and exit")
+    ap.add_argument("--opening", default=None, metavar="KIND",
+                    help="every orthogonal-steering story starts from an opening written under "
+                         "this key change (e.g. kaos:8:32): the change writes the first N tokens "
+                         "and is removed; the method then continues from them")
     ap.add_argument("--first-word-check", action="store_true",
                     help="measure how concentrated the model's other first words are and which "
                          "words the sampled-alternative key change would aim at for 50 story "
@@ -1741,6 +1745,11 @@ def main() -> None:
         args.baseline_top_k = None
     steering_needed = any(name not in ("baseline", "sampling", "references")
                           for name in suites_req)
+    if getattr(args, "opening", None):
+        from noiseegra import EGRA_functions as _ef
+        _ef.OPENING.update({"kind": args.opening, "layers": list(layers)})
+        print(f"opening: every orthogonal-steering story starts from {args.opening} on layers "
+              f"{layers[0]}-{layers[-1]}", flush=True)
     if getattr(args, "first_word_check", False):
         from noiseegra import plan_checks
         plan_checks.first_word_check(get_model, args.model, messages[0], seed_for, out)
@@ -2337,7 +2346,7 @@ def main() -> None:
                     ("latent:", "noisy:", "select:", "weights:", "transplant:", "transplantiso:",
                      "amplify:", "premise:", "ampremise:", "think:", "qsteer:", "vsteer:",
                      "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
-                     "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "kheavy:", "kgauss:")):
+                     "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:")):
                 raise SystemExit(f"--hidden-context: unknown kind {k!r}")
         made += [dataclasses.replace(base, hidden_context=k,
                                      hidden_tokens=int(args.hidden_tokens),

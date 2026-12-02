@@ -247,7 +247,7 @@ def _instruction_span(egra, prompt, chat: str, n_prompt: int):
 # --------------------------------------------------------------------------- #
 
 KINDS = ("qsteer:", "vsteer:", "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
-         "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:",
+         "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:",
          "kheavy:", "kgauss:")
 N_PLAN = 8                      # the last prompt positions, where the reply is planned
 
@@ -353,6 +353,143 @@ def _layer_states(model, ids, tgt: int):
     return box["h"]
 
 
+def draw_alt_word(lp, seed, power=None):
+    """(favourite, y): a first word other than the favourite, drawn for this story
+    from the model's own chances (power None) or from its 50 likeliest other
+    words with chances raised to ``power`` (flatter than the model's own). Shared
+    by the alternative-word key change and its plain-text control, so both pick
+    the same word for the same seed."""
+    pr = lp.detach().float().exp().cpu()
+    top = int(pr.argmax())
+    pr[top] = 0
+    if power is not None:
+        keep = pr.topk(50).indices
+        flat = torch.zeros_like(pr)
+        flat[keep] = pr[keep].pow(float(power))
+        pr = flat
+    g_ = torch.Generator(device="cpu").manual_seed((int(seed) * 1000003 + zlib.crc32(b"alt")) & 0x7FFFFFFF)
+    return top, int(torch.multinomial(pr / pr.sum(), 1, generator=g_))
+
+
+# Adaptive opening shift (``kaos``): the alternative first word's chances are
+# flattened only as far as needed for about AOS_EFF real options, and the key
+# change is sized per story by its effect -- until the drawn word is about as
+# likely as the favourite -- instead of by a fixed share of the keys.
+AOS_SMAX = 0.10        # largest key change tried (relative RMS, as kalt's size)
+AOS_LOG = []           # (power, size, achieved log-odds, reached) per story
+
+
+def adaptive_power(lp, eff_target: float, top_n: int = 50) -> float:
+    """The power (<= 1) to raise the model's 50 likeliest other first words'
+    chances to, so that they offer about ``eff_target`` options (exp of their
+    entropy). 1 when the model's own chances already offer that many."""
+    pr = lp.detach().float().exp().cpu()
+    pr[int(pr.argmax())] = 0
+    q0 = pr[pr.topk(top_n).indices].clamp_min(1e-30)
+
+    def eff(a):
+        q = q0.pow(a)
+        q = q / q.sum()
+        return float(torch.exp(-(q * q.log()).sum()))
+    if eff(1.0) >= eff_target:
+        return 1.0
+    lo, hi = 0.0, 1.0                    # eff falls as the power rises
+    for _ in range(30):
+        mid = 0.5 * (lo + hi)
+        if eff(mid) > eff_target:
+            lo = mid
+        else:
+            hi = mid
+    return max(lo, 1e-3)
+
+
+def size_to_effect(model, ids, grads, total, y: int, top: int, tau: float,
+                   smax: float = None, steps: int = 7):
+    """The smallest key-change size (relative RMS, at most ``smax``) at which the
+    drawn first word's log-odds over the favourite reach ``tau``; bisection over
+    forward passes of the prompt. Returns (size, log-odds reached)."""
+    smax = AOS_SMAX if smax is None else smax
+
+    def gap(sz):
+        hs = _apply_key_delta(model, {li: g * (sz / total) for li, g in grads.items()})
+        try:
+            with torch.no_grad():
+                lp = torch.log_softmax(model.model(input_ids=ids, use_cache=False).logits[0, -1].float(), -1)
+        finally:
+            for h in hs:
+                h.remove()
+        return float(lp[y] - lp[top])
+    g_hi = gap(smax)
+    if g_hi < tau:
+        return smax, g_hi
+    lo, hi, g_at = 0.0, smax, g_hi
+    for _ in range(steps):
+        mid = 0.5 * (lo + hi)
+        gm = gap(mid)
+        if gm >= tau:
+            hi, g_at = mid, gm
+        else:
+            lo = mid
+    return hi, g_at
+
+
+AOS_CACHE = {}         # (seed, kind, n_prompt) -> (deltas, info): one sizing per story
+
+
+def opening_cost(model, ids, deltas, n_tokens: int, base=None):
+    """What an opening written under the key change costs against the untouched
+    model: the changed model writes n_tokens greedily, and the cost is the sum
+    over those positions of KL(changed || untouched) for the next word -- the
+    expected log-likelihood ratio of a sampled opening. ``base`` caches nothing;
+    both passes are recomputed. Returns (cost, opening ids)."""
+    m, tok = model.model, model.tokenizer
+    pad = {"pad_token_id": tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id}
+    hs = _apply_key_delta(model, deltas)
+    try:
+        with torch.no_grad():
+            g = m.generate(input_ids=ids, attention_mask=torch.ones_like(ids), do_sample=False,
+                           max_new_tokens=int(n_tokens), output_scores=True,
+                           return_dict_in_generate=True, temperature=None, top_p=None, top_k=None, **pad)
+    finally:
+        for h in hs:
+            h.remove()
+    seq = g.sequences
+    n_new = seq.shape[-1] - ids.shape[-1]
+    if n_new <= 0:
+        return 0.0, seq[0, ids.shape[-1]:]
+    lq = torch.stack([torch.log_softmax(sc[0].float(), -1) for sc in g.scores[:n_new]])
+    with torch.no_grad():
+        lp = torch.log_softmax(m(input_ids=seq[:, :-1], use_cache=False).logits[0, ids.shape[-1] - 1:].float(), -1)
+    kl = (lq.exp() * (lq - lp[:n_new])).sum(-1)
+    return float(kl.sum()), seq[0, ids.shape[-1]:]
+
+
+def size_to_cost(model, ids, grads, total, n_tokens: int, budget: float,
+                 smax: float = None, steps: int = 6):
+    """The largest key-change size (relative RMS, at most ``smax``) whose opening
+    costs at most ``budget`` nats against the untouched model (opening_cost);
+    bisection on a log scale. Returns (size, cost at that size)."""
+    smax = AOS_SMAX if smax is None else smax
+
+    def cost(sz):
+        return opening_cost(model, ids, {li: g * (sz / total) for li, g in grads.items()}, n_tokens)[0]
+    c_hi = cost(smax)
+    if c_hi <= budget:
+        return smax, c_hi
+    lo, hi, c_lo = smax / 64.0, smax, None
+    c_lo = cost(lo)
+    if c_lo > budget:
+        return lo, c_lo
+    for _ in range(steps):
+        mid = math.sqrt(lo * hi)
+        cm = cost(mid)
+        if cm <= budget:
+            lo, c_lo = mid, cm
+        else:
+            hi = mid
+    return lo, c_lo
+
+
 def key_gradient_push(model, ids, layers, seed: int, objective: str, size: float,
                       target=None, raw: bool = False):
     """A per-story change to the prompt's stored keys taken from one backward
@@ -420,20 +557,13 @@ def key_gradient_push(model, ids, layers, seed: int, objective: str, size: float
             else:
                 o = model.model(input_ids=ids, use_cache=False)
                 lp = torch.log_softmax(o.logits[0, -1].float(), dim=-1)
-                if objective in ("alt", "altf"):
-                    pr = lp.detach().exp().cpu()
-                    top = int(pr.argmax())
-                    pr[top] = 0
-                    if objective == "altf":
-                        # the model's 50 likeliest other first words, chances raised to
-                        # ALT_POWER: flatter than the model's own, as if undoing a sharpening
-                        keep = pr.topk(50).indices
-                        flat = torch.zeros_like(pr)
-                        flat[keep] = pr[keep].pow(float(ALT_POWER))
-                        pr = flat
-                    g_ = torch.Generator(device="cpu").manual_seed(
-                        (int(seed) * 1000003 + zlib.crc32(b"alt")) & 0x7FFFFFFF)
-                    y = int(torch.multinomial(pr / pr.sum(), 1, generator=g_))
+                if objective in ("alt", "altf", "aos"):
+                    if objective == "aos":
+                        ALT_POWER_USED[0] = adaptive_power(lp, AOS_EFF[0])
+                        top, y = draw_alt_word(lp, seed, ALT_POWER_USED[0])
+                        AOS_TARGET[:] = [top, y]
+                    else:
+                        top, y = draw_alt_word(lp, seed, None if objective == "alt" else ALT_POWER)
                     loss = lp[y] - lp[top]
                 else:
                     loss = lp.max()
@@ -476,7 +606,10 @@ def key_gradient_push(model, ids, layers, seed: int, objective: str, size: float
 # gains are estimated, and a target's components along them are shrunk so every
 # direction gets the gain of the (K+1)th.
 ALT_POWER = 0.5
-KEY_KINDS = ("knoise", "kgrad", "ksign", "kreal", "krealw", "kalt", "kwreal", "kaltf", "kheavy", "kgauss")
+AOS_EFF = [8.0]           # set per arm by kaos:E
+ALT_POWER_USED = [1.0]
+AOS_TARGET = [0, 0]
+KEY_KINDS = ("knoise", "kgrad", "ksign", "kreal", "krealw", "kalt", "kwreal", "kaltf", "kheavy", "kgauss", "kaos")
 BUDGET_CAP = 48
 BUDGET_LOG: list = []               # (tokens the change stayed on, nats spent) per story
 WHITEN_BASIS = None                 # (directions K x 8D, shrink factors K), per prompt
@@ -816,6 +949,69 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
                                                               "kaltf": "altf"}[which], beta)
         handles = _apply_key_delta(model, deltas)
         note = f", gradient taken on {len(deltas)} layers" + ("" if deltas else " (NO USABLE GRADIENT: untouched)")
+    elif which == "kaos":
+        # kaos:E:N[:C]  the alternative first word drawn from about E options
+        # (adaptive_power), the change on for N tokens, sized per story to the
+        # largest change whose opening costs at most C nats (20) against the
+        # untouched model (size_to_cost). The sizing is cached per seed, so arms
+        # that share an opening share it exactly.
+        AOS_EFF[0] = beta
+        budget_c = float(parts[3]) if len(parts) > 3 else 20.0
+        n_on = drop if drop > 0 else 32
+        key = (int(seed), kind, n_prompt, tuple(layers))
+        if key in AOS_CACHE:
+            deltas, info = AOS_CACHE[key]
+        else:
+            got_ = key_gradient_push(model, ids, layers, seed, "aos", 1.0, raw=True)
+            if got_:
+                grads, total = got_
+                top_, y_ = AOS_TARGET
+                sz, cst = size_to_cost(model, ids, grads, total, n_on, budget_c)
+                deltas = {li: g * (sz / total) for li, g in grads.items()}
+                info = (ALT_POWER_USED[0], sz, cst, y_, top_)
+            else:
+                deltas, info = {}, None
+            AOS_CACHE[key] = (deltas, info)
+            if info is not None:
+                AOS_LOG.append((info[0], info[1], info[2], True))
+        if info is not None:
+            pw, sz, cst, y_, top_ = info
+            note = (f", options {beta:g}: power {pw:.2f}, target "
+                    f"{model.tokenizer.decode([y_])!r} over {model.tokenizer.decode([top_])!r}, "
+                    f"size {sz:.4f}, opening cost {cst:.1f} nats")
+            if story_index is not None and (int(story_index) + 1) % 25 == 0 and AOS_LOG:
+                ss = sorted(x[1] for x in AOS_LOG)
+                cs = sorted(x[2] for x in AOS_LOG)
+                print(f"  [kaos] after {len(AOS_LOG)} sizings: power {AOS_LOG[-1][0]:.2f}, size median "
+                      f"{ss[len(ss) // 2]:.4f} (range {ss[0]:.4f}-{ss[-1]:.4f}), opening cost median "
+                      f"{cs[len(cs) // 2]:.1f} nats", flush=True)
+        else:
+            note = ", NO USABLE GRADIENT: untouched"
+        handles = _apply_key_delta(model, deltas)
+    elif which == "talt":
+        # Control for kalt/kaltf: the same alternative first word (same seed, same
+        # chances: ``talt:1`` = the model's own, ``talt:A`` = top 50 raised to A)
+        # written as plain text; the untouched model writes everything after it.
+        with torch.no_grad():
+            lp0 = torch.log_softmax(model.model(input_ids=ids, use_cache=False).logits[0, -1].float(), -1)
+        _, y0 = draw_alt_word(lp0, seed, None if beta == 1.0 else beta)
+        if len(parts) > 2 and parts[2] == "a":      # talt:E:a -- the kaos word for E options
+            _, y0 = draw_alt_word(lp0, seed, adaptive_power(lp0, beta))
+        ids = torch.cat([ids, torch.tensor([[y0]], device=ids.device)], -1)
+        note = f", first word written as text: {model.tokenizer.decode([y0])!r}"
+
+        def write_text():
+            tok, m = model.tokenizer, model.model
+            torch.manual_seed(int(seed))
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(int(seed))
+            sampling = model._sampling_kwargs(do_sample=True, temperature=temperature, top_p=None, top_k=None)
+            pad = {"pad_token_id": tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id}
+            stopper = model._word_budget_stopper(n_prompt, max_words)
+            out = m.generate(input_ids=ids, attention_mask=torch.ones_like(ids),
+                             max_new_tokens=int(max_new_tokens) - 1, **sampling, **pad,
+                             **({"stopping_criteria": stopper} if stopper is not None else {}))
+            return tok.decode(out[0, n_prompt:], skip_special_tokens=True).strip()
     elif which in ("ropeslow", "ropeall"):
         span = _instruction_span(model, prompt, chat, n_prompt)
         handles = _rope_shift(model, seed, span, beta, which == "ropeslow")
@@ -856,6 +1052,11 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
             with torch.no_grad():
                 back = _plan_state(model, ids, tgt).float()
             note += f", planning state after removal {float((back - clean).norm(dim=-1).mean()) / float(clean.norm(dim=-1).mean()):.3f} x its size from clean"
+        if _RETURN_IDS[0]:
+            gen = first[0, n_prompt:]
+            if tok.eos_token_id is not None and bool((gen == tok.eos_token_id).any()):
+                gen = gen[:int((gen == tok.eos_token_id).nonzero()[0])]
+            return gen.detach()
         if ended or wrote < drop or wrote >= int(max_new_tokens):
             return tok.decode(first[0, n_prompt:], skip_special_tokens=True).strip()
         stopper = model._word_budget_stopper(n_prompt, max_words)
@@ -918,7 +1119,9 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
         return tok.decode(out[0, n_prompt:], skip_special_tokens=True).strip()
 
     try:
-        if ctx is not None:
+        if which == "talt":
+            out = write_text()
+        elif ctx is not None:
             with ctx:
                 out = write()
             note += f", applied on {ctx.calls} attention calls"
@@ -933,3 +1136,21 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
         print(f"  [attention steering {kind}] story {story_index}: layers {layers[0]}-{layers[-1]}"
               f"{note}", flush=True)
     return out
+
+
+def opening_token_ids(model, prompt, seed: int, kind: str, layers, story_index=None):
+    """The first N tokens of a story written under a key change (``kind`` with
+    its ``:N``), as token ids, for another generator to continue: the change is
+    on while they are written and gone afterwards, as in the ``:N`` form."""
+    parts = kind.split(":")
+    n = int(float(parts[2])) if len(parts) > 2 and not parts[2].startswith("b") else 32
+    _RETURN_IDS[0] = True
+    try:
+        out = generate_with_attn_steer(model, prompt, seed, kind, layers, max_new_tokens=n,
+                                       story_index=story_index)
+    finally:
+        _RETURN_IDS[0] = False
+    return out if isinstance(out, torch.Tensor) else None
+
+
+_RETURN_IDS = [False]

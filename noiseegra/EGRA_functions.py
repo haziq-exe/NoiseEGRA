@@ -68,6 +68,11 @@ def _cache_tensors(pkv):
         return list(zip(pkv.key_cache, pkv.value_cache))
     return [(kv[0], kv[1]) for kv in pkv]
 
+
+# A key-change opening for the orthogonal-steering generator: {"kind": e.g.
+# "kaos:8:32", "layers": [...]}; empty = off. Set by the experiment runner.
+OPENING = {}
+
 class EGRA:
     def __init__(self, model, use_AENI=False, dtype=None):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -1030,6 +1035,21 @@ class EGRA:
         device = self._input_device()
         inputs = self.tokenizer(chat_text, return_tensors="pt").to(device)
         inputs.pop("token_type_ids", None)
+        # An opening written first by a key change inside attention (OPENING,
+        # set from --opening): the story's first words, read by this method as
+        # the start of its reply and kept as the start of the story.
+        opening = None
+        if OPENING.get("kind") and seed is not None:
+            from .attn_space import opening_token_ids
+            opening = opening_token_ids(self, prompt, int(seed), OPENING["kind"],
+                                        OPENING["layers"], story_index=story_index)
+            if opening is not None and opening.numel():
+                inputs["input_ids"] = torch.cat([inputs["input_ids"], opening[None].to(device)], -1)
+                inputs["attention_mask"] = torch.ones_like(inputs["input_ids"])
+            if seed is not None:
+                torch.manual_seed(seed)
+                if torch.cuda.is_available():
+                    torch.cuda.manual_seed_all(seed)
         input_ids = inputs["input_ids"]
 
         # Size this story's perturbation by how far it moves the model's own
@@ -2005,7 +2025,9 @@ class EGRA:
         if dd_keep:
             dd_hidden = 0       # shown as the story's opening
         generated_ids = outputs[0][input_ids.shape[-1] + dd_hidden:]
-        text = strip_reasoning(self.tokenizer.decode(generated_ids, skip_special_tokens=True))
+        story_ids = (torch.cat([opening.to(generated_ids.device), generated_ids])
+                     if opening is not None and opening.numel() else generated_ids)
+        text = strip_reasoning(self.tokenizer.decode(story_ids, skip_special_tokens=True))
         # Every returned sequence, best first, for a caller that keeps the set.
         self.last_candidates = [
             strip_reasoning(self.tokenizer.decode(o[input_ids.shape[-1] + dd_hidden:],
