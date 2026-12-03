@@ -85,7 +85,7 @@ for kind in ("qsteer:1.0", "vsteer:1.0", "boost:1.0", "boostk:1.0:0.5", "knoise:
              "kreal:0.5:3", "kalt:0.5:3", "knoise:0.5:3", "kdiag:1",
              "kwreal:0.5:3", "kaltf:0.5:3", "kaltf:0.5:3:0.42", "kheavy:0.5:3", "kgauss:0.5:3",
              "kalt:0.5:b2", "kreal:0.5:b2", "kplan:8:3", "kplan:8:0", "kplan:8:3:20:m",
-             "kflip:8:3", "kflip:8:0:40:m", "kflip:8:3:0.5:m"):
+             "kflip:8:3", "kflip:8:0:40:m", "kflip:8:3:0.5:m", "kflip:8:0:40:me"):
     o = AS.generate_with_attn_steer(egra, P, 5, kind, (2, 3), max_new_tokens=8, story_index=0)
     check(f"{kind} writes a story and leaves nothing behind",
           isinstance(o, str) and egra.generate(P, max_new_tokens=8, do_sample=True, seed=5) == plain)
@@ -183,7 +183,8 @@ check("run ids for the new kinds", _spec_to_run_id("M", ExperimentSpec(hidden_co
       and _spec_to_run_id("M", ExperimentSpec(hidden_context="talt:8:a")) == "M__HIDDENtalt8sa"
       and _spec_to_run_id("M", ExperimentSpec(hidden_context="kaos:8:32")) == "M__HIDDENkaos8s32"
       and _spec_to_run_id("M", ExperimentSpec(hidden_context="kplan:8:32:20:m")) == "M__HIDDENkplan8s32s20sm"
-      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kflip:8:0:40:m")) == "M__HIDDENkflip8s0s40sm")
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kflip:8:0:40:m")) == "M__HIDDENkflip8s0s40sm"
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kflip:8:0:40:me")) == "M__HIDDENkflip8s0s40sme")
 # plan probes: the gradient lives on the prompt's positions only, a masked span stays at zero,
 # the flattening keeps the favourite and stops at 1 when the model already offers enough options
 pp = AS.plan_probe_push(egra, ids, [2, 3], 5, 64.0, mask=(4, 8))

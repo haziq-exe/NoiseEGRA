@@ -501,6 +501,13 @@ PLAN_PROBES = (
     "Before I write it, my plan. The named character is called",
     "Before I write it, my plan. The story is about a",
 )
+# What happens rather than where and to whom (``kflip:...:e``): the genre, what the
+# main character wants and the turning point.
+EVENT_PROBES = (
+    "Before I write it, my plan. Genre:",
+    "Before I write it, my plan. The main character wants to",
+    "Before I write it, my plan. The turning point is when the main character",
+)
 PLAN_LOG: list = []        # (size, cost, n probes moved) per story
 
 
@@ -543,12 +550,12 @@ def rule_span(model, chat: str, n_prompt: int):
     return (idx[0], idx[-1] + 1) if idx else None
 
 
-def plan_targets(model, ids, seed: int, eff: float):
+def plan_targets(model, ids, seed: int, eff: float, probes=PLAN_PROBES):
     """The story's drawn plan: for each probe, its answer drawn from the model's 50
     likeliest answers with chances flattened to about ``eff`` options (favourite
     included). Returns [(probe index, prompt+probe ids, favourite, drawn, power)]."""
     out = []
-    for k, text in enumerate(PLAN_PROBES):
+    for k, text in enumerate(probes):
         pids = model.tokenizer(text, add_special_tokens=False, return_tensors="pt")["input_ids"].to(ids.device)
         full = torch.cat([ids, pids], -1)
         with torch.no_grad():
@@ -621,7 +628,7 @@ def _probe_margin(model, layers, full, n_prompt, y, base, rms, want_grad):
     return float(lead.detach()), grads
 
 
-def plan_flip(model, ids, layers, seed: int, eff: float, mask=None):
+def plan_flip(model, ids, layers, seed: int, eff: float, mask=None, probes=PLAN_PROBES):
     """Change the prompt's keys step by step until each probe's drawn answer is the
     model's own answer by FLIP_MARGIN nats (at most FLIP_MAX_STEPS steps of
     FLIP_STEP x the keys' size each, on the prompt's positions outside ``mask``).
@@ -629,7 +636,7 @@ def plan_flip(model, ids, layers, seed: int, eff: float, mask=None):
     n_prompt = int(ids.shape[-1])
     for p in model.model.parameters():
         p.requires_grad_(False)
-    tg = plan_targets(model, ids, seed, eff)
+    tg = plan_targets(model, ids, seed, eff, probes)
     live = [t for t in tg if t[3] != t[2]]
     base, rms, steps = {}, {}, 0
     if not live:
@@ -658,16 +665,17 @@ def plan_flip(model, ids, layers, seed: int, eff: float, mask=None):
     return {li: b.cpu() for li, b in base.items()}, tg, steps, rms
 
 
-def plan_flip_capped(model, ids, layers, seed: int, eff: float, cap: float, mask=None, n_cost: int = 32):
+def plan_flip_capped(model, ids, layers, seed: int, eff: float, cap: float, mask=None, n_cost: int = 32,
+                     probes=PLAN_PROBES):
     """plan_flip, then scaled down (bisection on its scale) if its n_cost-token
     opening costs more than ``cap`` nats against the untouched model. The flip is
     cached per story, so arms that differ only in the cap or in how long the
     change stays on share it. Returns (deltas, info) with info = (size, cost,
     scale, probes to move, still moved, steps, targets)."""
     n_prompt = int(ids.shape[-1])
-    key = (int(seed), float(eff), mask, n_prompt, tuple(layers))
+    key = (int(seed), float(eff), mask, n_prompt, tuple(layers), tuple(probes))
     if key not in FLIP_CACHE:
-        FLIP_CACHE[key] = plan_flip(model, ids, layers, seed, eff, mask)
+        FLIP_CACHE[key] = plan_flip(model, ids, layers, seed, eff, mask, probes)
     base, tg, steps, rms = FLIP_CACHE[key]
     live = [t for t in tg if t[3] != t[2]]
     if not base:
@@ -1280,20 +1288,23 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
                   flush=True)
         handles = _apply_key_delta(model, deltas)
     elif which == "kflip":
-        # kflip:E:N[:C[:m]]  plan flip (plan_flip_capped): the plan drawn as for
-        # kplan, the prompt's keys changed step by step until the model, asked
+        # kflip:E:N[:C[:FLAGS]]  plan flip (plan_flip_capped): the plan drawn as
+        # for kplan, the prompt's keys changed step by step until the model, asked
         # about its plan, gives the drawn one; scaled down if the 32-token
         # opening then costs over C nats (40); on for N tokens (0 = the whole
-        # story); ``m`` leaves the requirement list's keys untouched.
+        # story). FLAGS: ``m`` leaves the requirement list's keys untouched;
+        # ``e`` asks about what happens (EVENT_PROBES) instead of PLAN_PROBES.
         budget_c = float(parts[3]) if len(parts) > 3 else 40.0
-        masked = len(parts) > 4 and parts[4] == "m"
+        flags = parts[4] if len(parts) > 4 else ""
+        masked = "m" in flags
+        probes = EVENT_PROBES if "e" in flags else PLAN_PROBES
         key = (int(seed), kind, n_prompt, tuple(layers))
         dec = model.tokenizer.decode
         if key in AOS_CACHE:
             deltas, info = AOS_CACHE[key]
         else:
             span = rule_span(model, chat, n_prompt) if masked else None
-            deltas, info = plan_flip_capped(model, ids, layers, seed, beta, budget_c, mask=span)
+            deltas, info = plan_flip_capped(model, ids, layers, seed, beta, budget_c, mask=span, probes=probes)
             info = info + (span,)
             AOS_CACHE[key] = (deltas, info)
             FLIP_LOG.append((info[0], info[1], info[3], info[4], info[5]))
@@ -1313,7 +1324,7 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
             print(f"  [kflip] after {len(FLIP_LOG)} sizings: size median {ss[len(ss) // 2]:.4f} "
                   f"(range {ss[0]:.4f}-{ss[-1]:.4f}), opening cost median {cs[len(cs) // 2]:.1f} nats, "
                   f"steps median {st_[len(st_) // 2]}, probes to move {sum(x[2] for x in FLIP_LOG) / len(FLIP_LOG):.2f}"
-                  f" of {len(PLAN_PROBES)}, held {sum(x[3] for x in FLIP_LOG) / len(FLIP_LOG):.2f}", flush=True)
+                  f" of {len(probes)}, held {sum(x[3] for x in FLIP_LOG) / len(FLIP_LOG):.2f}", flush=True)
         handles = _apply_key_delta(model, deltas)
     elif which == "talt":
         # Control for kalt/kaltf: the same alternative first word (same seed, same
