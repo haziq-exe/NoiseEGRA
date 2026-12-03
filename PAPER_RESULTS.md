@@ -4998,3 +4998,49 @@ What this shows:
   23 of 50 current-method stories, against 8 of 50 untouched.
 - Granite and the two Qwen models keep one plot whatever the opening. Granite's openings vary
   in setting and name, and the story returns to two unnamed children talking out a quarrel.
+
+## One setting for every model, attempt 2: plan probes (r409-r412)
+
+The setting tested ("plan probes"): three hidden questions are put after the start of the
+reply -- "Before I write it, my plan. The story takes place in the", "... The named character
+is called", "... The story is about a". For each story one answer to each is drawn from the
+model's own 50 likeliest answers, flattened only as far as needed for about 8 options, with
+the favourite still drawable. The prompt's keys are changed along the gradient that makes the
+drawn answers likelier than the favourites; the keys of the requirement list are left alone.
+The size is the largest change whose 32-token opening costs at most 20 nats against the
+untouched model. The questions are never shown: the story is written from the prompt alone.
+Two arms: the change on for the first 32 tokens, and on for the whole story.
+
+50 stories per setting, middle-school prompt; untouched and top-p are the saved sets (same
+seeds). Variety: distinct stories in 10 (NoveltyBench judge, whole story). Rules: mean broken
+of the 6 scored rules. Quality not yet rated.
+
+| model | untouched | top-p | probes, opening only | probes, whole story |
+|---|---|---|---|---|
+| Llama-3.2-3B distinct / rules | 2.80 / 1.60 | 4.79 / 1.62 | 4.48 / 1.64 | **6.41** / 1.86 |
+| OLMo-3-7B | 1.13 / 1.48 | 1.95 / 1.38 | 1.48 / 1.56 | 1.65 / 1.36 |
+| Llama-3.1-8B | 2.69 / 1.28 | 4.05 / 1.32 | 2.25 / 1.62 | 2.93 / 1.84 |
+| Mistral-Nemo-12B | 5.18 / 1.46 | 4.26 / 1.60 | 4.86 / 1.52 (46/50 readable) | 4.54 / 1.71 (46/50) |
+| Granite-4.2-8B | 1.00 / 2.26 | 1.13 / 1.86 | 1.00 / 2.06 | 1.16 / 1.78 |
+| Qwen3-8B | 1.00 / 2.08 | 1.00 / 1.86 | 1.02 / 2.04 | 1.01 / 2.36 (47/50) |
+| Qwen3-4B | 1.00 / 1.04 | 1.00 / 1.12 | 1.00 / 1.22 | 1.00 / 1.74 |
+
+Sizes (median relative change of the keys) at about 18 nats: Granite 0.0074, Qwen3-4B 0.0074,
+Llama-3.1-8B 0.0125, Llama-3.2-3B 0.0185, Nemo 0.019, OLMo 0.022, Qwen3-8B 0.026. Probes whose
+drawn answer was not the favourite: 1.3 (Qwen3-4B) to 2.4 (Llama) of 3 per story.
+
+What this shows:
+- It works on one model, Llama-3.2-3B, with the change kept on for the whole story: 6.41
+  distinct in 10, above top-p's 4.79, at 0.26 more rules broken than untouched (fewer stories
+  with dialogue, 82%).
+- The stories do not follow the drawn plan. The drawn names (Jesse, Tim, ...) rarely appear;
+  Granite writes "Maya" or "She walks ..." whatever was drawn. At 20 nats the change is too
+  small to make the model's stated plan the drawn one.
+- Keeping the change on for the whole story gave more variety than the opening alone on 4 of
+  the 5 models where anything moved (not Nemo), and longer stories (Qwen3-8B 236 words vs 142
+  untouched, Nemo 246 vs 124, Qwen3-4B 206 vs 159): the word-count line is outside the
+  protected requirement list.
+- Leaving the requirement list's keys alone did not protect the rules on Qwen3-4B (1.74 vs
+  1.04) or Llama-3.1-8B (1.84 vs 1.28).
+- Keeping the favourite drawable limits the damage on Nemo (4.86 vs 2.78 under the opening
+  shift), but Nemo is still below untouched.
