@@ -5044,3 +5044,75 @@ What this shows:
   1.04) or Llama-3.1-8B (1.84 vs 1.28).
 - Keeping the favourite drawable limits the damage on Nemo (4.86 vs 2.78 under the opening
   shift), but Nemo is still below untouched.
+
+## One setting for every model, attempt 3: the plan flip (r413-r416)
+
+The setting tested ("plan flip"): the plan is drawn as in attempt 2 (three hidden questions about
+the setting, the named character and what the story is about; one answer each, drawn from the
+model's own likely answers, flattened to about 8 options, favourite still drawable). The change
+is then sized by its effect instead of by a fixed cost: the prompt's keys are changed a step at
+a time (each step 1% of the keys' size, along the current gradient, at most 15 steps) until each
+drawn answer leads the model's next-likeliest answer by 0.5 nats -- until the model, asked about
+its plan, gives the drawn plan. If the 32-token opening then costs more than a cap against the
+untouched model, the change is scaled down to the cap. Two caps: 40 and 100 nats. The change
+stays on for the whole story; the requirement list's keys are left alone. No more experiments
+were run after this one.
+
+50 stories per setting, middle-school prompt; untouched and top-p are the saved sets (same
+seeds). Variety: distinct stories in 10 (NoveltyBench judge, whole story). Readable: stories of
+50 the judge's coherence check passes. Rules: mean broken of the 6 scored rules (all 50
+stories). Quality: blind 1-10 ratings with untouched and top-p shuffled into the same round,
+reported as the paired difference from the untouched story on the same seed (rated only where
+variety beat untouched).
+
+| model | setting | distinct of 10 | readable | rules broken | quality vs untouched |
+|---|---|---|---|---|---|
+| **Llama-3.1-8B** | untouched | 2.69 | 50 | 1.28 | (5.04) |
+| | top-p | 4.05 | 50 | 1.32 | -1.56 |
+| | plan flip, cap 40 | **5.51** | 50 | 1.74 | -1.14 |
+| | plan flip, cap 100 | 6.00 | 46 | 2.20 | -2.04 |
+| **Mistral-Nemo-12B** | untouched | 5.18 | 50 | 1.46 | (5.26) |
+| | top-p | 4.26 | 50 | 1.60 | -0.78 |
+| | plan flip, cap 40 | **6.05** | 43 | 1.96 | -1.76 |
+| | plan flip, cap 100 | 6.13 | 39 | 2.06 | - |
+| **Llama-3.2-3B** | untouched | 2.80 | 50 | 1.60 | (5.38) |
+| | top-p | 4.79 | 48 | 1.62 | -2.66 |
+| | plan probes, whole story (attempt 2) | **6.41** | 50 | 1.86 | -1.80 |
+| | plan flip, cap 40 | 4.34 | 48 | 1.84 | - |
+| | plan flip, cap 100 | 5.13 | 48 | 1.90 | -2.06 |
+| **OLMo-3-7B** | untouched / top-p | 1.13 / 1.95 | 50 / 50 | 1.48 / 1.38 | not rated |
+| | plan flip, cap 40 / 100 | 1.65 / 1.72 | 50 / 50 | 1.70 / 1.76 | not rated |
+| **Qwen3-8B** | untouched / top-p | 1.00 / 1.00 | 50 / 50 | 2.08 / 1.86 | not rated |
+| | plan flip, cap 40 / 100 | 1.17 / 1.24 | 47 / 31 | 2.16 / 2.52 | not rated |
+| **Qwen3-4B** | untouched / top-p | 1.00 / 1.00 | 50 / 50 | 1.04 / 1.12 | not rated |
+| | plan flip, cap 40 / 100 | 1.00 / 1.14 | 47 / 34 | 1.96 / 2.26 | not rated |
+| **Granite-4.2-8B** | untouched / top-p | 1.00 / 1.13 | 50 / 48 | 2.26 / 1.86 | not rated |
+| | plan flip, cap 40 / 100 | 1.04 / 1.69 | 48 / 24 | 2.14 / 2.92 | not rated |
+
+How far the change got (cap 40; per story, of the questions whose drawn answer was not the
+favourite, how many the model gave at the end; median opening cost; median steps):
+Llama-3.2-3B 2.34 of 2.34, 24 nats, 5 steps; OLMo 1.84 of 1.84, 11 nats, 3; Llama-3.1-8B 2.0 of
+2.4, 35 nats, 11; Nemo 1.48 of 1.80, 16 nats, 4; Qwen3-8B 1.27 of 1.94, 30 nats, 10; Qwen3-4B
+0.97 of 1.36, 32 nats, 3; Granite 0.69 of 1.98, 33 nats, 15 (the limit). On Qwen3-4B 10 of 50
+stories drew the favourite on all three questions and were left untouched.
+
+Do the stories follow the plan the model was moved to? Mostly not. Of the stories whose drawn
+name differed from the favourite, the drawn name appears in the story in 6 of 43 (Llama-3.1-8B,
+cap 40), 7 of 36 (OLMo), 8 of 41 (Llama-3.2-3B), 1 of 31 (Nemo); the favourite name appears in
+0-2 of them. The change moves the story off its default, but not to the drawn plan.
+
+What this shows:
+- Sizing the change by its effect on the stated plan gives the most varied stories yet on
+  Llama-3.1-8B (5.51) and the first change inside the model to beat untouched variety on Nemo
+  (6.05). Both are paid for in quality: -1.14 on Llama-3.1-8B (better than top-p's -1.56 at
+  more variety), -1.76 on Nemo (worse than top-p), and more rules broken on both.
+- On OLMo the model gives the drawn plan in every story at 11 nats and the plot barely moves
+  (1.65): changing the plan the model states does not change the plot it writes.
+- Granite, Qwen3-8B and Qwen3-4B cannot be brought to the drawn plan within 40 nats; at 100
+  nats their stories break (24, 31, 34 of 50 readable) before the plot moves.
+- On every model where it was measured, variety above about twice untouched came with a
+  quality loss of 1.1-2.1 points out of 10, the same kind of trade top-p makes. The settings
+  that kept quality within half a point of untouched are the opening shift on Llama-3.1-8B
+  (5.06, +0.18) and the hidden idea under the shift on OLMo (2.99, -0.40) and Llama-3.2-3B
+  (4.05, -0.02), from attempt 1.
+- Conclusion of the three attempts: no single setting found works on all seven models.
