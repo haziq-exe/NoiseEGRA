@@ -84,7 +84,8 @@ for kind in ("qsteer:1.0", "vsteer:1.0", "boost:1.0", "boostk:1.0:0.5", "knoise:
              "kgrad:0.5", "ksign:0.5", "ropeslow:1", "ropeall:1", "kreal:0.5", "krealw:0.5", "kalt:0.5",
              "kreal:0.5:3", "kalt:0.5:3", "knoise:0.5:3", "kdiag:1",
              "kwreal:0.5:3", "kaltf:0.5:3", "kaltf:0.5:3:0.42", "kheavy:0.5:3", "kgauss:0.5:3",
-             "kalt:0.5:b2", "kreal:0.5:b2", "kplan:8:3", "kplan:8:0", "kplan:8:3:20:m"):
+             "kalt:0.5:b2", "kreal:0.5:b2", "kplan:8:3", "kplan:8:0", "kplan:8:3:20:m",
+             "kflip:8:3", "kflip:8:0:40:m", "kflip:8:3:0.5:m"):
     o = AS.generate_with_attn_steer(egra, P, 5, kind, (2, 3), max_new_tokens=8, story_index=0)
     check(f"{kind} writes a story and leaves nothing behind",
           isinstance(o, str) and egra.generate(P, max_new_tokens=8, do_sample=True, seed=5) == plain)
@@ -181,7 +182,8 @@ check("run ids for the new kinds", _spec_to_run_id("M", ExperimentSpec(hidden_co
       and _spec_to_run_id("M", ExperimentSpec(hidden_context="kgrad:0.25")) == "M__HIDDENkgrad0p25"
       and _spec_to_run_id("M", ExperimentSpec(hidden_context="talt:8:a")) == "M__HIDDENtalt8sa"
       and _spec_to_run_id("M", ExperimentSpec(hidden_context="kaos:8:32")) == "M__HIDDENkaos8s32"
-      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kplan:8:32:20:m")) == "M__HIDDENkplan8s32s20sm")
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kplan:8:32:20:m")) == "M__HIDDENkplan8s32s20sm"
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kflip:8:0:40:m")) == "M__HIDDENkflip8s0s40sm")
 # plan probes: the gradient lives on the prompt's positions only, a masked span stays at zero,
 # the flattening keeps the favourite and stops at 1 when the model already offers enough options
 pp = AS.plan_probe_push(egra, ids, [2, 3], 5, 64.0, mask=(4, 8))
@@ -192,4 +194,20 @@ check("the masked span (the rule lines) is left untouched",
 lp_flat = torch.log_softmax(torch.zeros(256), -1); lp_peak = torch.log_softmax(torch.cat([torch.tensor([12.0]), torch.zeros(255)]), -1)
 check("inclusive flattening: 1 for a flat model, below 1 for a peaked one",
       AS.inclusive_power(lp_flat, 8.0) == 1.0 and AS.inclusive_power(lp_peak, 8.0) < 1.0)
+# plan flip: the change makes the drawn answers the model's own, stays off the masked span,
+# and the cap scales it down until the opening costs no more than the cap
+AS.FLIP_STEP = 1.0                     # the tiny random model needs large steps
+base, tg, steps, rms = AS.plan_flip(egra, ids, [2, 3], 5, 64.0, mask=(4, 8))
+live = [t for t in tg if t[3] != t[2]]
+lead0 = [AS._probe_margin(egra, [2, 3], full, ids.shape[-1], y, {}, {}, False)[0] for _, full, _, y, _ in live]
+leads = [AS._probe_margin(egra, [2, 3], full, ids.shape[-1], y, base, dict(rms), False)[0] for _, full, _, y, _ in live]
+check("the flip raises every drawn answer's lead (the tiny model's keys barely matter: no full flip)",
+      live and base and all(b > a for a, b in zip(lead0, leads)),
+      f"{steps} steps, leads {lead0} -> {leads}")
+check("the flip leaves the masked span untouched", all(float(b[4:8].abs().sum()) == 0 for b in base.values()))
+full_cost = AS.opening_cost(egra, ids, base, 32)[0]
+dl, inf = AS.plan_flip_capped(egra, ids, [2, 3], 5, 64.0, full_cost / 4, mask=(4, 8))
+check("a tight cap scales the flip down to within it", inf[1] <= full_cost / 4 + 1e-6 and inf[2] < 1.0,
+      f"uncapped {full_cost:.3g} nats, capped {inf[:6]}")
+AS.FLIP_STEP = 0.01
 print(); print("all passed" if not FAILURES else f"FAILED: {FAILURES}"); sys.exit(1 if FAILURES else 0)

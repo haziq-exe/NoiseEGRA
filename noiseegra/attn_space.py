@@ -248,7 +248,7 @@ def _instruction_span(egra, prompt, chat: str, n_prompt: int):
 
 KINDS = ("qsteer:", "vsteer:", "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
          "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:",
-         "kheavy:", "kgauss:", "kplan:")
+         "kheavy:", "kgauss:", "kplan:", "kflip:")
 N_PLAN = 8                      # the last prompt positions, where the reply is planned
 
 
@@ -543,19 +543,11 @@ def rule_span(model, chat: str, n_prompt: int):
     return (idx[0], idx[-1] + 1) if idx else None
 
 
-def plan_probe_push(model, ids, layers, seed: int, eff: float, mask=None):
-    """Gradient of sum_k [lp_k(y_k) - lp_k(top_k)] over the plan probes with
-    respect to the prompt's keys (prompt positions only; ``mask`` = a span of
-    positions left untouched). y_k is drawn per story from the k-th probe's
-    answer chances flattened to about ``eff`` options, favourite included; a
-    probe whose draw is its favourite adds nothing. Returns (grads, total, info)
-    with info = [(probe index, favourite id, drawn id, power)], or None when no
-    probe moved."""
-    blocks = model._get_transformer_blocks()
-    n_prompt = int(ids.shape[-1])
-    for p in model.model.parameters():
-        p.requires_grad_(False)
-    acc, rms, info = {}, {}, []
+def plan_targets(model, ids, seed: int, eff: float):
+    """The story's drawn plan: for each probe, its answer drawn from the model's 50
+    likeliest answers with chances flattened to about ``eff`` options (favourite
+    included). Returns [(probe index, prompt+probe ids, favourite, drawn, power)]."""
+    out = []
     for k, text in enumerate(PLAN_PROBES):
         pids = model.tokenizer(text, add_special_tokens=False, return_tensors="pt")["input_ids"].to(ids.device)
         full = torch.cat([ids, pids], -1)
@@ -569,7 +561,148 @@ def plan_probe_push(model, ids, layers, seed: int, eff: float, mask=None):
         g_ = torch.Generator(device="cpu").manual_seed(
             (int(seed) * 1000003 + zlib.crc32(f"plan{k}".encode())) & 0x7FFFFFFF)
         y = int(torch.multinomial(q / q.sum(), 1, generator=g_))
-        top = int(pr.argmax())
+        out.append((k, full, int(pr.argmax()), y, pw))
+    return out
+
+
+# Plan flip (``kflip``): the same drawn plan, but the size is set by its effect.
+# The prompt's keys are changed a step at a time (each step a fixed share of the
+# keys' size along the current gradient) until every probe's drawn answer leads
+# its next-likeliest answer by FLIP_MARGIN nats, i.e. until the model, asked
+# about its plan, gives the drawn plan. Then the opening cost is capped.
+FLIP_LOG: list = []        # (size, cost, probes to move, moved at the end, steps) per story
+FLIP_CACHE: dict = {}      # (seed, E, masked, n_prompt, layers) -> (change before the cap, targets, steps)
+FLIP_MARGIN = 0.5
+FLIP_STEP = 0.01
+FLIP_MAX_STEPS = 15
+
+
+def _rel_size(deltas, rms):
+    rel = [(float(d.float().pow(2).mean().sqrt()) / max(rms.get(li, 1.0), 1e-8)) ** 2 for li, d in deltas.items()]
+    return math.sqrt(sum(rel) / max(len(rel), 1)) if rel else 0.0
+
+
+def _probe_margin(model, layers, full, n_prompt, y, base, rms, want_grad):
+    """The drawn answer's lead (nats) over the best other answer for one probe,
+    with ``base`` added to the prompt's keys; with ``want_grad`` also the lead's
+    gradient with respect to the prompt's keys, per layer."""
+    blocks = model._get_transformer_blocks()
+    ds = {}
+
+    def mk(li):
+        def hook(module, inp, out):
+            if li not in rms:
+                rms[li] = float(out[0, 1:n_prompt].detach().float().pow(2).mean().sqrt())
+            add = torch.zeros(out.shape, dtype=torch.float32, device=out.device)
+            if li in base:
+                add[0, :n_prompt] = base[li].to(out.device)
+            if want_grad:
+                d = torch.zeros(out.shape, dtype=torch.float32, device=out.device, requires_grad=True)
+                ds[li] = d
+                add = add + d
+            return out + add.to(out.dtype)
+        return hook
+    hs = [_site(blocks[li].self_attn, "k").register_forward_hook(mk(li)) for li in layers]
+    try:
+        with torch.set_grad_enabled(bool(want_grad)):
+            lp = torch.log_softmax(model.model(input_ids=full, use_cache=False).logits[0, -1].float(), -1)
+            other = lp.detach().clone()
+            other[y] = -float("inf")
+            lead = lp[y] - lp[int(other.argmax())]
+            if want_grad:
+                lead.backward()
+    finally:
+        for h_ in hs:
+            h_.remove()
+    grads = {}
+    for li, d in ds.items():
+        if d.grad is not None and torch.isfinite(d.grad).all():
+            grads[li] = d.grad[0, :n_prompt].detach().clone()
+    return float(lead.detach()), grads
+
+
+def plan_flip(model, ids, layers, seed: int, eff: float, mask=None):
+    """Change the prompt's keys step by step until each probe's drawn answer is the
+    model's own answer by FLIP_MARGIN nats (at most FLIP_MAX_STEPS steps of
+    FLIP_STEP x the keys' size each, on the prompt's positions outside ``mask``).
+    Returns (change {layer: delta}, targets, steps taken, rms per layer)."""
+    n_prompt = int(ids.shape[-1])
+    for p in model.model.parameters():
+        p.requires_grad_(False)
+    tg = plan_targets(model, ids, seed, eff)
+    live = [t for t in tg if t[3] != t[2]]
+    base, rms, steps = {}, {}, 0
+    if not live:
+        return base, tg, 0, rms
+    while True:
+        acc, short = {}, 0
+        for _, full, _, y, _ in live:
+            lead, g = _probe_margin(model, layers, full, n_prompt, y, base, rms, steps < FLIP_MAX_STEPS)
+            if lead >= FLIP_MARGIN:
+                continue
+            short += 1
+            for li, gg in g.items():
+                acc[li] = gg if li not in acc else acc[li] + gg
+        if short == 0 or steps >= FLIP_MAX_STEPS or not acc:
+            break
+        for li, g in acc.items():
+            g[0] = 0
+            if mask is not None:
+                g[mask[0]:mask[1]] = 0
+        tot = _rel_size(acc, rms)
+        if not (tot > 0 and math.isfinite(tot)):
+            break
+        for li, g in acc.items():
+            base[li] = (base[li] + g * (FLIP_STEP / tot)) if li in base else g * (FLIP_STEP / tot)
+        steps += 1
+    return {li: b.cpu() for li, b in base.items()}, tg, steps, rms
+
+
+def plan_flip_capped(model, ids, layers, seed: int, eff: float, cap: float, mask=None, n_cost: int = 32):
+    """plan_flip, then scaled down (bisection on its scale) if its n_cost-token
+    opening costs more than ``cap`` nats against the untouched model. The flip is
+    cached per story, so arms that differ only in the cap or in how long the
+    change stays on share it. Returns (deltas, info) with info = (size, cost,
+    scale, probes to move, still moved, steps, targets)."""
+    n_prompt = int(ids.shape[-1])
+    key = (int(seed), float(eff), mask, n_prompt, tuple(layers))
+    if key not in FLIP_CACHE:
+        FLIP_CACHE[key] = plan_flip(model, ids, layers, seed, eff, mask)
+    base, tg, steps, rms = FLIP_CACHE[key]
+    live = [t for t in tg if t[3] != t[2]]
+    if not base:
+        return {}, (0.0, 0.0, 0.0, len(live), 0, steps, tg)
+    scale, cost = 1.0, opening_cost(model, ids, base, n_cost)[0]
+    if cost > cap:
+        lo, hi, c_lo = 0.0, 1.0, 0.0
+        for _ in range(6):
+            mid = 0.5 * (lo + hi)
+            c = opening_cost(model, ids, {li: b * mid for li, b in base.items()}, n_cost)[0]
+            if c <= cap:
+                lo, c_lo = mid, c
+            else:
+                hi = mid
+        scale, cost = lo, c_lo
+    deltas = {li: b * scale for li, b in base.items()} if scale > 0 else {}
+    moved = sum(1 for _, full, _, y, _ in live
+                if _probe_margin(model, layers, full, n_prompt, y, deltas, dict(rms), False)[0] > 0)
+    return deltas, (_rel_size(deltas, rms), cost, scale, len(live), moved, steps, tg)
+
+
+def plan_probe_push(model, ids, layers, seed: int, eff: float, mask=None):
+    """Gradient of sum_k [lp_k(y_k) - lp_k(top_k)] over the plan probes with
+    respect to the prompt's keys (prompt positions only; ``mask`` = a span of
+    positions left untouched). y_k is drawn per story from the k-th probe's
+    answer chances flattened to about ``eff`` options, favourite included; a
+    probe whose draw is its favourite adds nothing. Returns (grads, total, info)
+    with info = [(probe index, favourite id, drawn id, power)], or None when no
+    probe moved."""
+    blocks = model._get_transformer_blocks()
+    n_prompt = int(ids.shape[-1])
+    for p in model.model.parameters():
+        p.requires_grad_(False)
+    acc, rms, info = {}, {}, []
+    for k, full, top, y, pw in plan_targets(model, ids, seed, eff):
         info.append((k, top, y, pw))
         if y == top:
             continue
@@ -730,7 +863,7 @@ ALT_POWER = 0.5
 AOS_EFF = [8.0]           # set per arm by kaos:E
 ALT_POWER_USED = [1.0]
 AOS_TARGET = [0, 0]
-KEY_KINDS = ("knoise", "kgrad", "ksign", "kreal", "krealw", "kalt", "kwreal", "kaltf", "kheavy", "kgauss", "kaos", "kplan")
+KEY_KINDS = ("knoise", "kgrad", "ksign", "kreal", "krealw", "kalt", "kwreal", "kaltf", "kheavy", "kgauss", "kaos", "kplan", "kflip")
 BUDGET_CAP = 48
 BUDGET_LOG: list = []               # (tokens the change stayed on, nats spent) per story
 WHITEN_BASIS = None                 # (directions K x 8D, shrink factors K), per prompt
@@ -1145,6 +1278,42 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
                   f"(range {ss[0]:.4f}-{ss[-1]:.4f}), opening cost median {cs[len(cs) // 2]:.1f} nats, "
                   f"probes moved per story {sum(x[2] for x in PLAN_LOG) / len(PLAN_LOG):.2f} of {len(PLAN_PROBES)}",
                   flush=True)
+        handles = _apply_key_delta(model, deltas)
+    elif which == "kflip":
+        # kflip:E:N[:C[:m]]  plan flip (plan_flip_capped): the plan drawn as for
+        # kplan, the prompt's keys changed step by step until the model, asked
+        # about its plan, gives the drawn one; scaled down if the 32-token
+        # opening then costs over C nats (40); on for N tokens (0 = the whole
+        # story); ``m`` leaves the requirement list's keys untouched.
+        budget_c = float(parts[3]) if len(parts) > 3 else 40.0
+        masked = len(parts) > 4 and parts[4] == "m"
+        key = (int(seed), kind, n_prompt, tuple(layers))
+        dec = model.tokenizer.decode
+        if key in AOS_CACHE:
+            deltas, info = AOS_CACHE[key]
+        else:
+            span = rule_span(model, chat, n_prompt) if masked else None
+            deltas, info = plan_flip_capped(model, ids, layers, seed, beta, budget_c, mask=span)
+            info = info + (span,)
+            AOS_CACHE[key] = (deltas, info)
+            FLIP_LOG.append((info[0], info[1], info[3], info[4], info[5]))
+            sz, cst, sc, nl, mv, st, tg, _ = info
+            print(f"  [kflip {kind}] story {story_index}: plan "
+                  + "; ".join(f"{dec([y_]).strip()!r}" + ("" if y_ == t_ else f" over {dec([t_]).strip()!r}")
+                              for _, _, t_, y_, _ in tg)
+                  + f"; {st} steps, scale {sc:.2f}, size {sz:.4f}, opening cost {cst:.1f} nats, "
+                  f"drawn answer held on {mv} of {nl} probes to move", flush=True)
+        sz, cst, sc, nl, mv, st, tg, span = info
+        note = (f", size {sz:.4f}, opening cost {cst:.1f} nats" if deltas else ", nothing to move: untouched") \
+            + (f", rule lines {span[0]}-{span[1]} left alone" if span else "")
+        if story_index is not None and (int(story_index) + 1) % 25 == 0 and FLIP_LOG:
+            ss = sorted(x[0] for x in FLIP_LOG)
+            cs = sorted(x[1] for x in FLIP_LOG)
+            st_ = sorted(x[4] for x in FLIP_LOG)
+            print(f"  [kflip] after {len(FLIP_LOG)} sizings: size median {ss[len(ss) // 2]:.4f} "
+                  f"(range {ss[0]:.4f}-{ss[-1]:.4f}), opening cost median {cs[len(cs) // 2]:.1f} nats, "
+                  f"steps median {st_[len(st_) // 2]}, probes to move {sum(x[2] for x in FLIP_LOG) / len(FLIP_LOG):.2f}"
+                  f" of {len(PLAN_PROBES)}, held {sum(x[3] for x in FLIP_LOG) / len(FLIP_LOG):.2f}", flush=True)
         handles = _apply_key_delta(model, deltas)
     elif which == "talt":
         # Control for kalt/kaltf: the same alternative first word (same seed, same
