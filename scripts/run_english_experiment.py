@@ -2346,7 +2346,7 @@ def main() -> None:
                     ("latent:", "noisy:", "select:", "weights:", "transplant:", "transplantiso:",
                      "amplify:", "premise:", "ampremise:", "aospremise:", "think:", "qsteer:", "vsteer:",
                      "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
-                     "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:")):
+                     "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:", "kplan:")):
                 raise SystemExit(f"--hidden-context: unknown kind {k!r}")
         made += [dataclasses.replace(base, hidden_context=k,
                                      hidden_tokens=int(args.hidden_tokens),

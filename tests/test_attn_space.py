@@ -84,7 +84,7 @@ for kind in ("qsteer:1.0", "vsteer:1.0", "boost:1.0", "boostk:1.0:0.5", "knoise:
              "kgrad:0.5", "ksign:0.5", "ropeslow:1", "ropeall:1", "kreal:0.5", "krealw:0.5", "kalt:0.5",
              "kreal:0.5:3", "kalt:0.5:3", "knoise:0.5:3", "kdiag:1",
              "kwreal:0.5:3", "kaltf:0.5:3", "kaltf:0.5:3:0.42", "kheavy:0.5:3", "kgauss:0.5:3",
-             "kalt:0.5:b2", "kreal:0.5:b2"):
+             "kalt:0.5:b2", "kreal:0.5:b2", "kplan:8:3", "kplan:8:0", "kplan:8:3:20:m"):
     o = AS.generate_with_attn_steer(egra, P, 5, kind, (2, 3), max_new_tokens=8, story_index=0)
     check(f"{kind} writes a story and leaves nothing behind",
           isinstance(o, str) and egra.generate(P, max_new_tokens=8, do_sample=True, seed=5) == plain)
@@ -180,5 +180,16 @@ print(rep_.splitlines()[0]); print(rep_.splitlines()[3]); print(rep_.splitlines(
 check("run ids for the new kinds", _spec_to_run_id("M", ExperimentSpec(hidden_context="emph:1:2")) == "M__HIDDENemph1s2"
       and _spec_to_run_id("M", ExperimentSpec(hidden_context="kgrad:0.25")) == "M__HIDDENkgrad0p25"
       and _spec_to_run_id("M", ExperimentSpec(hidden_context="talt:8:a")) == "M__HIDDENtalt8sa"
-      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kaos:8:32")) == "M__HIDDENkaos8s32")
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kaos:8:32")) == "M__HIDDENkaos8s32"
+      and _spec_to_run_id("M", ExperimentSpec(hidden_context="kplan:8:32:20:m")) == "M__HIDDENkplan8s32s20sm")
+# plan probes: the gradient lives on the prompt's positions only, a masked span stays at zero,
+# the flattening keeps the favourite and stops at 1 when the model already offers enough options
+pp = AS.plan_probe_push(egra, ids, [2, 3], 5, 64.0, mask=(4, 8))
+check("plan probes give a key change over the prompt's positions only",
+      pp is not None and all(g.shape[0] == ids.shape[-1] for g in pp[0].values()))
+check("the masked span (the rule lines) is left untouched",
+      pp is not None and all(float(g[4:8].abs().sum()) == 0 and float(g[8:].abs().sum()) > 0 for g in pp[0].values()))
+lp_flat = torch.log_softmax(torch.zeros(256), -1); lp_peak = torch.log_softmax(torch.cat([torch.tensor([12.0]), torch.zeros(255)]), -1)
+check("inclusive flattening: 1 for a flat model, below 1 for a peaked one",
+      AS.inclusive_power(lp_flat, 8.0) == 1.0 and AS.inclusive_power(lp_peak, 8.0) < 1.0)
 print(); print("all passed" if not FAILURES else f"FAILED: {FAILURES}"); sys.exit(1 if FAILURES else 0)

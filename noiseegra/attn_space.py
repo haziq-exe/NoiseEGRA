@@ -248,7 +248,7 @@ def _instruction_span(egra, prompt, chat: str, n_prompt: int):
 
 KINDS = ("qsteer:", "vsteer:", "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
          "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:",
-         "kheavy:", "kgauss:")
+         "kheavy:", "kgauss:", "kplan:")
 N_PLAN = 8                      # the last prompt positions, where the reply is planned
 
 
@@ -490,6 +490,127 @@ def size_to_cost(model, ids, grads, total, n_tokens: int, budget: float,
     return lo, c_lo
 
 
+# Plan probes (``kplan``): the target is the story's plan, not its first word.
+# Each probe is the start of a hidden reply that asks the model for one part of
+# its plan; its answer is drawn from the model's own chances for it (flattened
+# only as far as needed for about E options, the favourite included), and the
+# prompt's keys are changed so the drawn answers become likely. The probes are
+# only used to take the gradient: the story is written from the prompt alone.
+PLAN_PROBES = (
+    "Before I write it, my plan. The story takes place in the",
+    "Before I write it, my plan. The named character is called",
+    "Before I write it, my plan. The story is about a",
+)
+PLAN_LOG: list = []        # (size, cost, n probes moved) per story
+
+
+def inclusive_power(lp, eff_target: float, top_n: int = 50) -> float:
+    """The power (<= 1) to raise the model's 50 likeliest answers' chances to
+    (the favourite included) so that they offer about ``eff_target`` options
+    (exp of their entropy). 1 when the model's own chances already do."""
+    pr = lp.detach().float().exp().cpu()
+    q0 = pr[pr.topk(top_n).indices].clamp_min(1e-30)
+
+    def eff(a):
+        q = q0.pow(a)
+        q = q / q.sum()
+        return float(torch.exp(-(q * q.log()).sum()))
+    if eff(1.0) >= eff_target:
+        return 1.0
+    lo, hi = 0.0, 1.0
+    for _ in range(30):
+        mid = 0.5 * (lo + hi)
+        if eff(mid) > eff_target:
+            lo = mid
+        else:
+            hi = mid
+    return max(lo, 1e-3)
+
+
+def rule_span(model, chat: str, n_prompt: int):
+    """Token positions of the requirement list and closing line (from "The story
+    must satisfy" to the end of the user's message), or None if not found."""
+    a = chat.find("The story must satisfy")
+    b = chat.find("commentary.", a)
+    if a < 0 or b < 0:
+        return None
+    b += len("commentary.")
+    try:
+        off = model.tokenizer(chat, return_offsets_mapping=True)["offset_mapping"]
+    except Exception:
+        return None
+    idx = [i for i, (s, e) in enumerate(off[:n_prompt]) if e > a and s < b]
+    return (idx[0], idx[-1] + 1) if idx else None
+
+
+def plan_probe_push(model, ids, layers, seed: int, eff: float, mask=None):
+    """Gradient of sum_k [lp_k(y_k) - lp_k(top_k)] over the plan probes with
+    respect to the prompt's keys (prompt positions only; ``mask`` = a span of
+    positions left untouched). y_k is drawn per story from the k-th probe's
+    answer chances flattened to about ``eff`` options, favourite included; a
+    probe whose draw is its favourite adds nothing. Returns (grads, total, info)
+    with info = [(probe index, favourite id, drawn id, power)], or None when no
+    probe moved."""
+    blocks = model._get_transformer_blocks()
+    n_prompt = int(ids.shape[-1])
+    for p in model.model.parameters():
+        p.requires_grad_(False)
+    acc, rms, info = {}, {}, []
+    for k, text in enumerate(PLAN_PROBES):
+        pids = model.tokenizer(text, add_special_tokens=False, return_tensors="pt")["input_ids"].to(ids.device)
+        full = torch.cat([ids, pids], -1)
+        with torch.no_grad():
+            lp0 = torch.log_softmax(model.model(input_ids=full, use_cache=False).logits[0, -1].float(), -1)
+        pw = inclusive_power(lp0, eff)
+        pr = lp0.exp().cpu()
+        keep = pr.topk(50).indices
+        q = torch.zeros_like(pr)
+        q[keep] = pr[keep].pow(pw)
+        g_ = torch.Generator(device="cpu").manual_seed(
+            (int(seed) * 1000003 + zlib.crc32(f"plan{k}".encode())) & 0x7FFFFFFF)
+        y = int(torch.multinomial(q / q.sum(), 1, generator=g_))
+        top = int(pr.argmax())
+        info.append((k, top, y, pw))
+        if y == top:
+            continue
+        deltas = {}
+
+        def mk(li):
+            def hook(module, inp, out):
+                d = torch.zeros(out.shape, dtype=torch.float32, device=out.device, requires_grad=True)
+                deltas[li] = d
+                if li not in rms:
+                    rms[li] = float(out[0, 1:n_prompt].detach().float().pow(2).mean().sqrt())
+                return out + d.to(out.dtype)
+            return hook
+        hs = [_site(blocks[li].self_attn, "k").register_forward_hook(mk(li)) for li in layers]
+        try:
+            with torch.enable_grad():
+                lp = torch.log_softmax(model.model(input_ids=full, use_cache=False).logits[0, -1].float(), -1)
+                (lp[y] - lp[top]).backward()
+        finally:
+            for h_ in hs:
+                h_.remove()
+        for li in layers:
+            g = deltas[li].grad
+            if g is None or not torch.isfinite(g).all():
+                continue
+            g = g[0, :n_prompt].detach().clone()
+            acc[li] = g if li not in acc else acc[li] + g
+    if not acc:
+        return None
+    rel = []
+    for li, g in acc.items():
+        g[0] = 0
+        if mask is not None:
+            g[mask[0]:mask[1]] = 0
+        rel.append((float(g.float().pow(2).mean().sqrt()) / max(rms.get(li, 1.0), 1e-8)) ** 2)
+    total = math.sqrt(sum(rel) / max(len(rel), 1))
+    if not (total > 0 and math.isfinite(total)):
+        return None
+    return acc, total, info
+
+
 def key_gradient_push(model, ids, layers, seed: int, objective: str, size: float,
                       target=None, raw: bool = False):
     """A per-story change to the prompt's stored keys taken from one backward
@@ -609,7 +730,7 @@ ALT_POWER = 0.5
 AOS_EFF = [8.0]           # set per arm by kaos:E
 ALT_POWER_USED = [1.0]
 AOS_TARGET = [0, 0]
-KEY_KINDS = ("knoise", "kgrad", "ksign", "kreal", "krealw", "kalt", "kwreal", "kaltf", "kheavy", "kgauss", "kaos")
+KEY_KINDS = ("knoise", "kgrad", "ksign", "kreal", "krealw", "kalt", "kwreal", "kaltf", "kheavy", "kgauss", "kaos", "kplan")
 BUDGET_CAP = 48
 BUDGET_LOG: list = []               # (tokens the change stayed on, nats spent) per story
 WHITEN_BASIS = None                 # (directions K x 8D, shrink factors K), per prompt
@@ -987,6 +1108,43 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
                       f"{cs[len(cs) // 2]:.1f} nats", flush=True)
         else:
             note = ", NO USABLE GRADIENT: untouched"
+        handles = _apply_key_delta(model, deltas)
+    elif which == "kplan":
+        # kplan:E:N[:C[:m]]  plan probes (plan_probe_push): each probe's answer
+        # drawn from about E options (favourite included), the prompt's keys
+        # changed toward the drawn answers, sized per story to the largest change
+        # whose 32-token opening costs at most C nats (20); on for N tokens (0 =
+        # the whole story); ``m`` leaves the requirement list's keys untouched.
+        budget_c = float(parts[3]) if len(parts) > 3 else 20.0
+        masked = len(parts) > 4 and parts[4] == "m"
+        key = (int(seed), kind, n_prompt, tuple(layers))
+        if key in AOS_CACHE:
+            deltas, info = AOS_CACHE[key]
+        else:
+            span = rule_span(model, chat, n_prompt) if masked else None
+            got_ = plan_probe_push(model, ids, layers, seed, beta, mask=span)
+            if got_:
+                grads, total, pinfo = got_
+                sz, cst = size_to_cost(model, ids, grads, total, 32, budget_c)
+                deltas = {li: g * (sz / total) for li, g in grads.items()}
+                info = (sz, cst, pinfo, span)
+            else:
+                deltas, info = {}, (0.0, 0.0, [], None)
+            AOS_CACHE[key] = (deltas, info)
+            PLAN_LOG.append((info[0], info[1], sum(1 for p_ in info[2] if p_[1] != p_[2])))
+        sz, cst, pinfo, span = info
+        dec = model.tokenizer.decode
+        note = (", plan " + "; ".join(f"{dec([y_]).strip()!r}" + ("" if y_ == t_ else f" over {dec([t_]).strip()!r}")
+                                      + f" (power {pw_:.2f})" for _, t_, y_, pw_ in pinfo)
+                + (f", size {sz:.4f}, opening cost {cst:.1f} nats" if deltas else ", no probe moved: untouched")
+                + (f", rule lines {span[0]}-{span[1]} left alone" if span else ""))
+        if story_index is not None and (int(story_index) + 1) % 25 == 0 and PLAN_LOG:
+            ss = sorted(x[0] for x in PLAN_LOG)
+            cs = sorted(x[1] for x in PLAN_LOG)
+            print(f"  [kplan] after {len(PLAN_LOG)} sizings: size median {ss[len(ss) // 2]:.4f} "
+                  f"(range {ss[0]:.4f}-{ss[-1]:.4f}), opening cost median {cs[len(cs) // 2]:.1f} nats, "
+                  f"probes moved per story {sum(x[2] for x in PLAN_LOG) / len(PLAN_LOG):.2f} of {len(PLAN_PROBES)}",
+                  flush=True)
         handles = _apply_key_delta(model, deltas)
     elif which == "talt":
         # Control for kalt/kaltf: the same alternative first word (same seed, same
