@@ -5116,3 +5116,63 @@ What this shows:
   (5.06, +0.18) and the hidden idea under the shift on OLMo (2.99, -0.40) and Llama-3.2-3B
   (4.05, -0.02), from attempt 1.
 - Conclusion of the three attempts: no single setting found works on all seven models.
+
+## Known issues found by the code audit (2026-12-03)
+
+An outside read of the English-paper code found the issues below; each was checked against
+the code and the saved runs before being recorded here.
+
+**1. No story in this file was sampled from the model's full distribution.** The generation
+call is given the temperature, but no top-k or top-p, so the library fills them in from each
+checkpoint's own settings and, where the checkpoint sets none, from its own default (top-k 50;
+checked in transformers 5.20.2, the version the Kaggle runs log). What every "untouched at
+temperature 1.0" story actually used:
+
+| model | top-k | top-p |
+|---|---|---|
+| Qwen3-8B, Qwen3-1.7B | 20 | 0.95 |
+| Qwen3-4B (Instruct-2507) | 20 | 0.8 |
+| Llama-3.1-8B, Llama-3.2-3B | 50 | 0.9 |
+| OLMo-3-7B, Granite-4.2-8B | 50 | 0.95 |
+| Mistral-Nemo-12B, Granite-4.0-1B | 50 | none known (Nemo's file not checked: gated) |
+
+What this does and does not affect:
+- Within one model, untouched, the top-p baseline, the noise-and-steering methods, the key
+  changes and the hidden ideas all went through the same library call with the same
+  cut-offs, so comparisons between them stand as comparisons under the shipped cut-offs.
+- The "top-p 0.95 at temperature 1.8" baseline also had top-k 20 (Qwen) or 50 (the others):
+  it is not the published baseline. On the Qwen models top-k 20 may be why top-p never
+  raised variety (1.00).
+- The truncation decoders (min-p, typical sampling, eta sampling) were followed by the shipped
+  cut-offs too: in r101 (Qwen3-1.7B) eta sampling and top-p wrote 122 of 200 byte-identical
+  stories. Their numbers, min-p among the published baselines, are not those methods' numbers.
+- The cost-budget openings (key-change settings with a nats budget, r391 OLMo and r393 Qwen) sampled their
+  opening from the full distribution and the rest of the story under the cut-offs; untouched
+  used the cut-offs throughout. Those settings had an advantage untouched did not.
+- "Untouched writes one story" on Qwen3-8B, Qwen3-4B, Granite and OLMo holds under the
+  shipped cut-offs; whether it holds under full sampling is untested. Qwen3-4B, at top-p 0.8
+  and top-k 20, is the most cut.
+
+Not fixed in the code: choosing what "temperature 1.0" means for the paper (full sampling, or
+the vendors' cut-offs stated as part of the setting) changes every reference set.
+
+**2. The opening shift continued by rule steering or by the current method (r405-r408).** The
+32-token opening was appended to the prompt before the prompt-position rules were applied, so
+the prompt noise and steering reached the chat template's closing tokens and the first 24
+opening tokens, and spared the last 8 opening tokens instead; the word budget also started
+after the opening. The two continued arms in attempt 1 ("shift + rule steering", "shift +
+current method") are affected on all seven models, and with them the reading that rule
+steering after the opening does not recover the rules. The opening shift alone, the hidden
+idea, the text control and attempts 2-3 do not go through this code. Fixed: the opening is
+now left out of the prompt positions and counted in the word budget.
+
+**3. Latent bugs, fixed; none affected a recorded run.**
+- A prompt-noise gain of 0.0 silently became 1.0 and dropped its run-id tag (no run used 0.0;
+  runs without prompt noise used the separate switch).
+- With the size carried between stories and the starting size measured, the measured start
+  overwrote the carried size (no run combined the two).
+- The coherence check trimmed a preamble line before the not-a-story check could see a
+  handover line ("Here's a poetic description:"); on the 4,100 stories of attempts 1-3 and
+  their references the order changed no verdict. Older rounds were not rechecked.
+- Per-story caches of the key-change methods did not record which model they belonged to
+  (each model runs in its own process, so no run mixed them).
