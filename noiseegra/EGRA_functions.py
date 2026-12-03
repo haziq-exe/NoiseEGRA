@@ -47,7 +47,6 @@ def local_model_path(model_id: str) -> str:
     folders to look in (os.pathsep-separated); a copy is a subfolder named after
     the model id with '/' as '__', found at most two levels down."""
     import os
-    from pathlib import Path
     roots = [r for r in os.environ.get("EGRA_LOCAL_MODELS", "").split(os.pathsep) if r]
     name = str(model_id).replace("/", "__")
     for r in roots:
@@ -67,6 +66,14 @@ def _cache_tensors(pkv):
     if hasattr(pkv, "key_cache"):
         return list(zip(pkv.key_cache, pkv.value_cache))
     return [(kv[0], kv[1]) for kv in pkv]
+
+
+def _prompt_positions(plan, n: int) -> int:
+    """How many of the n positions read at prefill are the prompt: all of them,
+    unless a key-change opening (``--opening``) was appended as the start of the
+    story, whose tokens are then left out of the prompt-position rules."""
+    k = int(getattr(plan, "_opening_len", 0) or 0)
+    return n - k if 0 < k < n else n
 
 
 # A key-change opening for the orthogonal-steering generator: {"kind": e.g.
@@ -1039,6 +1046,7 @@ class EGRA:
         # set from --opening): the story's first words, read by this method as
         # the start of its reply and kept as the start of the story.
         opening = None
+        plan._opening_len = 0
         if OPENING.get("kind") and seed is not None:
             from .attn_space import opening_token_ids
             opening = opening_token_ids(self, prompt, int(seed), OPENING["kind"],
@@ -1046,6 +1054,10 @@ class EGRA:
             if opening is not None and opening.numel():
                 inputs["input_ids"] = torch.cat([inputs["input_ids"], opening[None].to(device)], -1)
                 inputs["attention_mask"] = torch.ones_like(inputs["input_ids"])
+                # The opening is story, not prompt: the prompt-position rules
+                # (spared template tail, prefill offset) and the word budget
+                # count from the prompt's own end (_prompt_positions).
+                plan._opening_len = int(opening.numel())
             if seed is not None:
                 torch.manual_seed(seed)
                 if torch.cuda.is_available():
@@ -1083,6 +1095,15 @@ class EGRA:
             if "start" in rule:
                 from .online_calibration import scale_offsets
                 scale_offsets(plan, float(rule["start"]))
+                # resample_offset applied the size carried from the last story;
+                # the measured start just reset it, so apply it again on top.
+                carried = getattr(plan, "_carried_gain", None)
+                if (getattr(plan, "online_carry", False) and carried
+                        and float(getattr(plan, "offset_online", 0.0) or 0.0) > 0):
+                    for lp in plan.layer_plans.values():
+                        if lp.offset is not None:
+                            lp.offset = lp.offset * float(carried)
+                            lp.offset_length = float(lp.offset.norm())
 
         # Random noise at another place in the architecture, drawn for this
         # story from its seed and sized like the offset. Attached once the
@@ -1392,7 +1413,7 @@ class EGRA:
                                 keep = int(getattr(plan, "prompt_tail_clear", 0) or 0)
                                 head = int(getattr(plan, "prompt_head_clear", 0) or 0)
                                 d = delta.to(target.dtype).view(1, 1, -1)
-                                n = target.shape[1]
+                                n = _prompt_positions(plan, target.shape[1])
                                 lo = head if 0 < head < n else 0
                                 hi = n - keep if 0 < keep < n - lo else n
                                 if hi > lo:
@@ -1418,7 +1439,7 @@ class EGRA:
                                 # keeps some of both.
                                 keep = int(getattr(plan, "prompt_tail_clear", 0) or 0)
                                 head = int(getattr(plan, "prompt_head_clear", 0) or 0)
-                                n = target.shape[1]
+                                n = _prompt_positions(plan, target.shape[1])
                                 lo = head if 0 < head < n else 0
                                 hi = n - keep if 0 < keep < n - lo else n
                                 if hi > lo:
@@ -1514,7 +1535,7 @@ class EGRA:
                                 if d is not None:
                                     keep = int(getattr(plan, "prompt_tail_clear", 0) or 0)
                                     head = int(getattr(plan, "prompt_head_clear", 0) or 0)
-                                    n = target.shape[1]
+                                    n = _prompt_positions(plan, target.shape[1])
                                     lo = head if 0 < head < n else 0
                                     hi = n - keep if 0 < keep < n - lo else n
                                     dd = d.to(target.dtype).view(1, -1)
@@ -1951,7 +1972,7 @@ class EGRA:
                                       num_beam_groups=int(num_beam_groups),
                                       diversity_penalty=float(diversity_penalty))
             stopper = self._word_budget_stopper(
-                inputs["input_ids"].shape[-1],
+                inputs["input_ids"].shape[-1] - int(getattr(plan, "_opening_len", 0) or 0),
                 (max_words + dd_hidden + dd_extra) if (max_words and dd_hidden and not dd_keep)
                 else max_words)
             if stopper is not None:

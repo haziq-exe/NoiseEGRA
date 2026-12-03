@@ -433,7 +433,14 @@ def size_to_effect(model, ids, grads, total, y: int, top: int, tau: float,
     return hi, g_at
 
 
-AOS_CACHE = {}         # (seed, kind, n_prompt) -> (deltas, info): one sizing per story
+AOS_CACHE = {}         # (model, seed, kind, n_prompt, layers) -> (deltas, info): one sizing per story
+
+
+def _model_key(model):
+    """Which model a cached per-story change belongs to, so two models in one
+    process never share an entry."""
+    cfg = getattr(getattr(model, "model", None), "config", None)
+    return getattr(cfg, "_name_or_path", None) or id(model)
 
 
 def opening_cost(model, ids, deltas, n_tokens: int, base=None):
@@ -673,7 +680,7 @@ def plan_flip_capped(model, ids, layers, seed: int, eff: float, cap: float, mask
     change stays on share it. Returns (deltas, info) with info = (size, cost,
     scale, probes to move, still moved, steps, targets)."""
     n_prompt = int(ids.shape[-1])
-    key = (int(seed), float(eff), mask, n_prompt, tuple(layers), tuple(probes))
+    key = (_model_key(model), int(seed), float(eff), mask, n_prompt, tuple(layers), tuple(probes))
     if key not in FLIP_CACHE:
         FLIP_CACHE[key] = plan_flip(model, ids, layers, seed, eff, mask, probes)
     base, tg, steps, rms = FLIP_CACHE[key]
@@ -1182,7 +1189,7 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
         if which == "kaltf":   # each arm sets its own power; 0.5 unless given
             ALT_POWER = float(parts[3]) if len(parts) > 3 else 0.5
         if which == "kwreal":
-            key = (n_prompt, tuple(layers))
+            key = (_model_key(model), n_prompt, tuple(layers))
             if WHITEN_BASIS is None or WHITEN_BASIS[3] != key:
                 U, shrink, gains = whiten_basis(model, ids, layers)
                 WHITEN_BASIS = (U, shrink, gains, key)
@@ -1220,7 +1227,7 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
         AOS_EFF[0] = beta
         budget_c = float(parts[3]) if len(parts) > 3 else 20.0
         n_on = drop if drop > 0 else 32
-        key = (int(seed), kind, n_prompt, tuple(layers))
+        key = (_model_key(model), int(seed), kind, n_prompt, tuple(layers))
         if key in AOS_CACHE:
             deltas, info = AOS_CACHE[key]
         else:
@@ -1258,7 +1265,7 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
         # the whole story); ``m`` leaves the requirement list's keys untouched.
         budget_c = float(parts[3]) if len(parts) > 3 else 20.0
         masked = len(parts) > 4 and parts[4] == "m"
-        key = (int(seed), kind, n_prompt, tuple(layers))
+        key = (_model_key(model), int(seed), kind, n_prompt, tuple(layers))
         if key in AOS_CACHE:
             deltas, info = AOS_CACHE[key]
         else:
@@ -1298,7 +1305,7 @@ def generate_with_attn_steer(model, prompt, seed: int, kind: str, layers, *,
         flags = parts[4] if len(parts) > 4 else ""
         masked = "m" in flags
         probes = EVENT_PROBES if "e" in flags else PLAN_PROBES
-        key = (int(seed), kind, n_prompt, tuple(layers))
+        key = (_model_key(model), int(seed), kind, n_prompt, tuple(layers))
         dec = model.tokenizer.decode
         if key in AOS_CACHE:
             deltas, info = AOS_CACHE[key]

@@ -813,6 +813,7 @@ class CoherenceFilter:
         """Heuristics only. Perplexity needs the whole set; see ``evaluate``."""
         t = self.t
         trimmed_words = 0
+        written = text       # the handover check needs the line the trimmer removes
         if self.trim:
             text, lead_words = trim_lead(text)
             text, tail_words = trim_tail(text)
@@ -856,7 +857,7 @@ class CoherenceFilter:
             reasons.append("refusal")
         if is_leaked_plan(text):
             reasons.append("leaked_plan")
-        if is_not_a_story(text):
+        if is_not_a_story(written):
             reasons.append("not_a_story")
         we = scores["window_entropy"]
         if we == we and we < t.min_window_entropy:
