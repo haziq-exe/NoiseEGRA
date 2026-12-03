@@ -4898,3 +4898,103 @@ rules over all five sets (the run's own table does not cover the saved sets).
 - What predicts that flattening helps is not how concentrated the alternatives are (Llama-3.1-8B
   is concentrated and flattening hurt) but whether the old target collapses the story: on
   Qwen3-8B into near-identical openings, on Llama-3.2-3B into loops.
+
+## One setting for every model, attempt 1: the adaptive opening shift (r405-r408)
+
+The question: can one setting, with nothing tuned by hand per model, give more plots than the
+untouched model on all seven models, at untouched quality and without breaking more rules?
+
+The setting tested ("opening shift"): for each story, a first word other than the model's
+favourite is drawn from its 50 likeliest alternatives, with their chances flattened only as far
+as needed for about 8 real options. The keys of the prompt inside attention are changed toward
+that word, for the first 32 tokens only. The size of the change is set per story: the largest
+change whose 32-token opening costs at most 20 nats against the untouched model (the sum of the
+per-token divergence along the opening it writes). Variants: the same opening continued by
+rule steering, or by the current method; a hidden story idea written under the shift (the idea
+is not shown; the story is written from it); and a control that writes the same first word as
+plain text, with no change inside the model.
+
+50 stories per setting, middle-school prompt. Untouched, top-p and the current method are the
+saved sets (same seeds). Variety: distinct stories in 10, NoveltyBench judge over the whole
+story. Quality: blind 1-10 ratings, all settings of one model shuffled into one round,
+reported as the paired difference from the untouched story on the same seed. Rules: mean
+broken of the 6 scored rules.
+
+| model | setting | distinct of 10 | quality vs untouched | rules broken |
+|---|---|---|---|---|
+| **Llama-3.1-8B** | untouched | 2.69 | (4.62) | 1.28 |
+| | top-p | 4.05 | -1.62 | 1.32 |
+| | current method | 4.09 | +0.28 | 1.22 |
+| | opening shift | **5.06** | +0.18 | 1.52 |
+| | shift + rule steering | **5.08** | +0.16 | 1.40 |
+| | shift + current method | 5.06 | -0.42 | 1.62 |
+| | hidden idea under the shift | 2.24 | +0.08 | 1.28 |
+| | first word as text | 2.80 | - | 1.28 |
+| **OLMo-3-7B** | untouched | 1.13 | (5.22) | 1.48 |
+| | top-p | 1.95 | -1.42 | 1.38 |
+| | current method | 1.17 | -0.10 | 1.32 |
+| | opening shift | 1.85 | -0.46 | 1.74 |
+| | shift + rule steering | 2.20 | -0.78 | 1.72 |
+| | shift + current method | 2.32 | -0.78 | 1.80 |
+| | hidden idea under the shift | **2.99** | -0.40 | 1.36 |
+| | first word as text | 1.41 | - | 1.20 |
+| **Llama-3.2-3B** | untouched | 2.80 | (5.18) | 1.60 |
+| | top-p | 4.79 | -2.70 | 1.62 |
+| | opening shift | 2.36 | -0.86 | 1.67 |
+| | shift + rule steering | 3.20 | -0.82 | 1.72 |
+| | shift + current method | 3.97 | -1.40 | 1.78 |
+| | hidden idea under the shift | **4.05** | -0.02 | 1.66 |
+| | first word as text | 1.89 | - | 1.68 |
+| **Mistral-Nemo-12B** | untouched | **5.18** | (4.80) | 1.46 |
+| | top-p | 4.26 | -0.44 | 1.60 |
+| | current method | 5.41 | -1.24 | 1.24 |
+| | opening shift | 2.78 | -1.28 | 1.76 |
+| | shift + rule steering | 2.83 | -0.72 | 1.72 |
+| | shift + current method | 3.04 | -1.68 | 1.86 |
+| | hidden idea under the shift | 3.42 | -0.10 | 1.70 |
+| | first word as text | 2.19 | - | 1.58 |
+| **Granite-4.2-8B** | untouched | 1.00 | (5.24) | 2.26 |
+| | top-p | 1.13 | -0.64 | 1.86 |
+| | current method | 1.02 | -0.40 | 1.76 |
+| | opening shift | 1.04 | +0.26 | 1.70 |
+| | shift + rule steering | 1.07 | +0.32 | 1.52 |
+| | shift + current method | 1.21 | -0.16 | 1.70 |
+| | hidden idea under the shift | 1.28 (39/50 readable) | -1.60 | 1.98 |
+| | first word as text | 1.00 | - | 2.00 |
+| **Qwen3-8B** | untouched / top-p / current | 1.00 / 1.00 / 1.14 | not rated | 2.08 / 1.86 / 1.98 |
+| | shift / + steering / + current | 1.00 / 1.00 / 1.19 | not rated (no variety to trade) | 1.60 / 1.78 / 1.82 |
+| | hidden idea / first word as text | 1.00 / 1.10 | not rated | 2.06 / 1.68 |
+| **Qwen3-4B** | untouched / top-p | 1.00 / 1.00 | not rated | 1.04 / 1.12 |
+| | shift / + steering / + current | 1.00 / 1.10 / 1.29 | not rated (no variety to trade) | 1.50 / 1.52 / 1.26 |
+| | hidden idea / first word as text | 1.00 / 1.03 | not rated | 1.26 / 1.30 |
+
+How the size and flattening came out (medians over 50 stories): Qwen3-8B size 0.021 at 18.4
+nats, power 0.76; Llama-3.1-8B 0.035 at 19.1, power 0.76; Nemo 0.027 at 16.6, power 1;
+OLMo 0.009 at 19.5, power 1; Llama-3.2-3B 0.012 at 19.2, power 0.72; Granite 0.008 at 19.2,
+power 0.67; Qwen3-4B 0.0016 at 18.7, power 0.57.
+
+What this shows:
+- No single setting works on every model. The opening shift works on Llama-3.1-8B (twice the
+  untouched variety, above top-p, at untouched quality); the hidden idea under the shift works
+  on OLMo and Llama-3.2-3B; nothing beats untouched on Nemo, Granite, Qwen3-8B or Qwen3-4B.
+- The automatic size and flattening did worse than the hand-tuned settings of the previous
+  section on three models. On Qwen3-8B the adaptive flattening (power 0.76) is not flat enough:
+  the drawn words are almost always "He" or "She", which lead to the same plot (the
+  hand-flattened 0.5 gave 2.40 at 200 stories). On OLMo and Llama-3.2-3B the 20-nat budget
+  gives sizes well below the hand-tuned 0.03-0.04. On Qwen3-4B it allows almost no change.
+- The change inside the model adds variety beyond its first word on every model where
+  anything moves (shift above the plain-text control: Llama-3.1-8B 5.06 vs 2.80, OLMo 1.85
+  vs 1.41, Nemo 2.78 vs 2.19).
+- Forcing a first word other than the favourite spreads the openings but can narrow the plots.
+  Nemo's untouched openings offer about 4 real options and give 5.18 distinct plots; the
+  text control's offer about 10 and give 2.19, because the second favourite ("Under", 16 of
+  50) leads into one plot of its own ("Under the old oak..."). Llama-3.2-3B the same (1.89
+  vs 2.80, "She" 26 of 50).
+- The key change costs rules on Llama-3.1-8B, OLMo, Nemo and Qwen3-4B, mostly present tense
+  and "exactly one named character". Rule steering added after the opening does not recover
+  them. On Granite and Qwen3-8B it breaks fewer rules than untouched.
+- Nemo loses quality under every change inside the model, the current method included. About
+  half of the loss is stories that end early: under 80 words in 26 of 50 shifted stories and
+  23 of 50 current-method stories, against 8 of 50 untouched.
+- Granite and the two Qwen models keep one plot whatever the opening. Granite's openings vary
+  in setting and name, and the story returns to two unnamed children talking out a quarrel.
