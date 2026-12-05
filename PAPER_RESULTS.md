@@ -5176,3 +5176,112 @@ now left out of the prompt positions and counted in the word budget.
   their references the order changed no verdict. Older rounds were not rechecked.
 - Per-story caches of the key-change methods did not record which model they belonged to
   (each model runs in its own process, so no run mixed them).
+
+## The variety judge checked against blind plot labels (2026-12-05)
+
+A second outside review of the logs said the whole-story variety judge (the NoveltyBench
+classifier reading 253 tokens of each story, threshold 0.102, used from about r260 on) calls
+clearly different stories "the same story". Its example, checked: the first four Qwen3-8B
+current-method stories in r405 (two students arguing about skipping maths for a dragon book; a
+girl and a boy at a pond arguing whether water is a mirror; two friends hiking a pine trail up
+a hill; two hikers in a cold mining tunnel) are judged the same story in every pair.
+
+Check (no new stories; files in eval/judge_check/): 67 pairs of stories from the same method,
+drawn from the saved Qwen3-8B and OLMo-3-7B reference sets (untouched, top-p, current method),
+spread over the judge's verdicts. The short window is the first 128 tokens, judged in r262
+(Qwen3-8B only). The whole story is 253 tokens, judged in r405 and r407. Each pair was labelled
+blind by two reviewers (Sonnet), each seeing the pair in the opposite story order, as SAME (same
+situation and main events; names, wording and details may differ), SIMILAR (same situation,
+different events, or the reverse) or DIFFERENT. Control: 8 stories rewritten to keep the plot
+and change every sentence, the names, the dialogue and the simile, mixed blind with 8 of the
+earlier pairs for a third reviewer.
+
+| | pairs | judge says same | reviewers: same | similar | different |
+|---|---|---|---|---|---|
+| whole-story judge (253 tokens) | 67 | 53 | 0 | 11 | 42 |
+| 128-token judge (Qwen3-8B only) | 41 | 17 | 0 | 5 | 12 |
+| control: same-plot rewrites | 8 | -- | 8 | 0 | 0 |
+| control: earlier pairs, mixed in | 8 | -- | 0 | 0 | 8 |
+
+The two reviewers agreed on same-or-not for 67 of 67 pairs, and on the three-way label for 60.
+
+By method (reviewer consensus over the sampled pairs; the sample over-draws pairs the judge
+called different, so these are not unbiased shares):
+
+| | untouched | top-p | current method |
+|---|---|---|---|
+| Qwen3-8B | 4 similar, 1 different (of 5) | 4 similar, 4 different (of 8) | 2 similar, 26 different (of 28) |
+| OLMo-3-7B | 2 similar, 6 different (of 8) | 10 different (of 10) | 8 different (of 8) |
+
+Weighting each verdict group by its size, the share of pairs that are different stories is:
+- Qwen3-8B: current method about 98%, top-p about 75%, untouched 1 of 5 sampled pairs.
+- OLMo-3-7B: about 67% untouched; top-p and current method 100%.
+
+The samples are small (5 to 28 pairs per cell).
+
+What this shows:
+- The judge's "same story" does not mean the same plot on this prompt. Not one of the 53 pairs
+  the whole-story judge called the same story, nor of the 17 the 128-token judge called the
+  same, tells the same story. The reviewers can recognise the same story: they called all 8
+  rewrites "same".
+- What the judge picks up is the shared template: the same register, a "he" and a "she", a
+  short exchange of dialogue and a simile, often the same opening image. Untouched Qwen3-8B's
+  stories are the clearest case. They open with the wind howling and are mostly the same
+  premise with different events (a forest trail and a library; a cliff edge and a bus stop).
+- Reading 253 tokens makes this much worse. The judge was trained on about 128 tokens, and
+  past that the shared rules and register outweigh the plot. On Qwen3-8B current-method pairs
+  it called 1,203 of 1,225 pairs the same, against 882 at 128 tokens.
+- On Qwen3-8B, the current method (r186-r188 settings, front-loaded noise and fading steering)
+  gave mostly different stories where untouched gave variations of one premise. The
+  whole-story judge scored this 1.14 against 1.00 distinct of 10. The 128-token window (2.62
+  against 1.00), the window from word 80 (2.12 against 1.22) and the long-text embeddings
+  (r348: similarity -0.145 against top-p's -0.053) all saw it. Here the whole-story judge was
+  the outlier, and from about r260 on it was trusted over the others.
+- At risk: every whole-story distinct-of-10 number from about r260 to r416, including "the
+  collapsed models keep one plot under every change", the per-model taxonomy and the three
+  attempts at one setting for every model (r405-r416). Their rankings may still partly hold,
+  but none of them measured plot.
+- Not settled: the probability cut-off that matches plot sameness. Among natural pairs there
+  were no same-plot pairs at all, so no cut-off on this judge can be fitted. A pairwise
+  reviewer that can say same, similar or different, as used here, is the measure that matched
+  the control.
+
+### The second review's other points, checked
+
+- The shipped top-k and top-p cut-offs: already recorded above (code audit, 2026-12-03).
+- One prompt for about 180 rounds; rule steering dropped from r370 on; per-model dose stopped
+  after Llama-3.1-8B (r240: budget 2.5 kept 5.62 distinct of 10 at +0.08 quality); the
+  instruction boost (r360-r367: Qwen3-8B rules 2.06 to 1.30, OLMo 1.57 to 1.32, never
+  quality-rated); base against chat (r389-r390). Its numbers match this file.
+- Commit 5e877fd (pushed by the second reviewer's session) adds:
+  - a full-sampling switch (top-k 0, top-p 1.0 when unset);
+  - top-k 0 for the top-p baseline and the min-p, typical and eta decoders;
+  - judge thresholds and saved pair probabilities in score_novelty.py;
+  - four new ways to change a story: a raised temperature for the first 24 tokens only
+    (opentemp), the base model mixed into the first 24 tokens (baseopen), and two kinds of
+    repulsion from earlier stories (krepel on prompt keys, rrepel in the residual stream);
+  - the instruction boost combinable with steering.
+
+  Read through, no bug found that would spoil a run. The repulsion methods push each story
+  away from the states of the stories written before it in the same run. The direction
+  therefore comes from generated stories, which this project's rules exclude for the noise.
+  It also makes the stories of a run depend on one another. A result from them is not
+  comparable to the independent draws, and it is closer to particle guidance (Corso et al.,
+  ICLR 2024) than to anything new.
+- Runs launched by that session, all Qwen3-1.7B, 50 stories, middle-school prompt, judged at
+  128 and 253 tokens with thresholds 0.102 / 0.25 / 0.5 / 0.75:
+  - r417:
+    - the judge's pair probabilities on the saved Qwen3-8B and OLMo sets;
+    - untouched with the shipped cut-offs against untouched with full sampling;
+    - top-p and min-p without cut-offs;
+    - the instruction boost;
+    - opening temperature 2.2 and 2.8 for 24 tokens, each with and without the boost;
+    - the headline method under full sampling.
+  - r418:
+    - the two kinds of repulsion, with and without the boost;
+    - the headline method with the boost;
+    - the headline method at early layers (2-9) and late layers (14-21).
+  - r419: the base-model opening at mixing weights 0.3, 0.5 and 0.7, plus 0.5 and 0.7 with the
+    boost.
+
+  Results pending.

@@ -1,0 +1,88 @@
+{
+ "mixed_order": {
+  "0": "ctrl3",
+  "1": "old15",
+  "2": "ctrl6",
+  "3": "ctrl4",
+  "4": "ctrl0",
+  "5": "old66",
+  "6": "old46",
+  "7": "old47",
+  "8": "ctrl1",
+  "9": "ctrl2",
+  "10": "old44",
+  "11": "old64",
+  "12": "ctrl7",
+  "13": "old36",
+  "14": "old40",
+  "15": "ctrl5"
+ },
+ "labels": {
+  "ctrl3": "SAME",
+  "old15": "DIFFERENT",
+  "ctrl6": "SAME",
+  "ctrl4": "SAME",
+  "ctrl0": "SAME",
+  "old66": "DIFFERENT",
+  "old46": "DIFFERENT",
+  "old47": "DIFFERENT",
+  "ctrl1": "SAME",
+  "ctrl2": "SAME",
+  "old44": "DIFFERENT",
+  "old64": "DIFFERENT",
+  "ctrl7": "SAME",
+  "old36": "DIFFERENT",
+  "old40": "DIFFERENT",
+  "ctrl5": "SAME"
+ },
+ "rewrites": [
+  {
+   "source_arm": "Qwen3-8B untouched",
+   "source_index": 20,
+   "original": "The wind howled through the trees as she crouched behind the old oak, her heart pounding like a drum in her chest. He stood a few feet away, scanning the clearing, his eyes darting from one spot to another. She had heard the plan from the others\u2014this was their chance to get the missing artifact back before the storm swallowed the forest whole. She had never been brave, not really, but today felt different. She watched him shift his weight, his boots crunching on fallen leaves, and she whispered, \"You're not going to make it through the maze.\" He turned, surprised, and for a moment, the world seemed to hold its breath. She could feel the weight of the forest pressing in, the trees whispering secrets she couldn\u2019t understand. The storm was coming, and she wasn\u2019t sure if she was ready to face it.",
+   "rewrite": "The gale roared through the pines as she ducked down behind the ancient oak, her pulse thudding like a kettle drum. He was standing a short distance off, sweeping his gaze across the clearing, his eyes jumping from one place to the next. She had learned the plan from the rest of the group: this was their one chance to recover the lost artifact before the storm swallowed the whole forest. She had never been the brave type, not truly, but today was different. She watched him move his weight from foot to foot, his heavy shoes crackling over the dead leaves, and she murmured, \"You won't get out of the maze alive.\" He spun around, startled, and for an instant the whole world seemed to stop breathing. She felt the forest's weight closing in around her, the branches murmuring secrets she could not make out. The storm was on its way, and she did not know whether she was ready to meet it."
+  },
+  {
+   "source_arm": "Qwen3-8B untouched",
+   "source_index": 9,
+   "original": "The wind howled like a lost puppy, tearing through the trees as the two stood at the edge of the old forest. She pulled her jacket tighter, eyes scanning the darkened path ahead. He didn\u2019t move, just stood there, arms crossed, as if the cold could break him. \"We should turn back,\" she said, voice barely above a whisper. He shook his head, a small, stubborn smile on his lips. \"It\u2019s just a little farther.\" She wanted to argue, but something in his eyes made her pause. The trees began to rustle, and for a moment, it felt like the forest was listening. She stepped forward, heart pounding, and he followed, not because he had to, but because he chose to. The path twisted like a serpent, leading them deeper into the unknown, and for the first time, she realized that sometimes, the bravest thing was to walk forward, even when the dark felt alive.",
+   "rewrite": "The wind wailed like a frightened kitten, ripping through the pines as the pair stopped at the border of the ancient woods. She tugged her coat closed, her gaze searching the dim trail ahead. He stayed put, arms folded, as though the chill could never touch him. \"Maybe we should go home,\" she murmured, barely loud enough to hear. He shook his head, a faint, obstinate grin on his face. \"We're almost there.\" She meant to protest, but the look in his eyes made her hesitate. The branches started to stir, and for an instant it seemed the woods were paying attention. She took a step ahead, her pulse racing, and he came after her, not out of duty, but out of choice. The trail curved like a snake, drawing them further into the unknown, and for the first time she understood that sometimes the most courageous act was to keep going, even when the darkness seemed to breathe."
+  },
+  {
+   "source_arm": "Qwen3-8B untouched",
+   "source_index": 25,
+   "original": "The wind howled like a wolf outside, and she pulled her scarf tighter around her neck. He stood beside her, arms crossed, watching the storm gather. \u201cIt\u2019s going to be a mess,\u201d he said, his voice low. She nodded, though she wasn\u2019t sure if she agreed. The sky was the color of burnt toast, and the trees swayed as if they were dancing with a ghost. She glanced at him, and for a moment, it felt like the world had paused. \u201cDo you think it\u2019ll ever stop?\u201d she asked, and he shrugged. \u201cOnly when the clouds decide to fall.\u201d She laughed, a sound like wind chimes in the rain, and for a second, the storm seemed less scary.",
+   "rewrite": "The wind screamed like a hound outside, and she wrapped her shawl more snugly around her shoulders. He stood next to her, arms folded, watching the storm build. \"This is going to be awful,\" he said quietly. She nodded, although she wasn't certain she agreed. The sky was the shade of scorched bread, and the branches swung as if they were waltzing with a spirit. She looked over at him, and for an instant it seemed that time had stopped. \"Do you think it will ever end?\" she asked, and he lifted his shoulders. \"Not until the clouds finally break open.\" She giggled, a sound like bells ringing in the drizzle, and for a moment the storm felt a little less frightening."
+  },
+  {
+   "source_arm": "Qwen3-8B current",
+   "source_index": 41,
+   "original": "\"Have you seen the new kid?\" she asks, her voice light.  \nHe shrugs, adjusting his backpack. \"Nope. Maybe he\u2019s in the lunchroom.\"  \nShe frowns. \"He was here this morning. I saw him at the copier.\"  \nHe laughs. \"He looked like a lost puppy.\"  \nShe rolls her eyes. \"He\u2019s not a puppy. He\u2019s a bear.\"  \n\"Like a teddy bear?\"  \n\"Like a grizzly. You\u2019d think he\u2019d know how to blend in.\"  \nHe smirks. \"Maybe he\u2019s trying too hard.\"  \nShe glances at the door. \"Or maybe he\u2019s just different.\"  \nHe hesitates. \"Yeah. Maybe he is.\"",
+   "rewrite": "\"Did you spot the new boy?\" she asks, sounding casual.\nHe lifts his shoulders, hitching up his bag. \"No. He might be eating in the cafeteria.\"\nShe scowls a little. \"But he was around earlier. I noticed him by the photocopier.\"\nHe chuckles. \"He seemed like a stray kitten.\"\nShe rolls her eyes. \"He's no kitten. He's a bear.\"\n\"You mean a cuddly one?\"\n\"More like a grizzly. You'd expect him to know how to fit in.\"\nHe grins crookedly. \"Maybe he's just trying too hard.\"\nShe looks toward the doorway. \"Or maybe he's simply not like us.\"\nHe pauses. \"True. Maybe so.\""
+  },
+  {
+   "source_arm": "Qwen3-8B current",
+   "source_index": 3,
+   "original": "\"I can't believe you're doing this,\" she says, staring at the tall, narrow tunnel ahead. \"It's like trying to fit through a keyhole.\"  \nHe shrugs. \"It's just a little tight. Besides, the other side is totally worth it.\"  \n\nWe've been hiking through the old mining tunnels for what feels like hours, and the air is getting colder, wetter, with every step. The walls are slick with condensation, and the only light comes from our flashlights, which flicker now and then.  \n\n\"Hey,\" he says, \"do you hear that?\"  \n\nThere's a low, echoing hum, like a distant train, but not quite. I stop, heart pounding. \"What is it?\"  \n\nHe doesn't answer. Instead, he shines his light deeper into the tunnel, and I follow, wondering if we're about to find something\u2014or if something's found us.",
+   "rewrite": "\"I can't believe you want to do this,\" she says, gazing at the tall, thin tunnel in front of them. \"It's like squeezing through the eye of a needle.\"\nHe lifts his shoulders. \"It's only a bit snug. Anyway, the far side is completely worth it.\"\n\nWe've been trekking through the abandoned mine shafts for what seems like ages, and the air grows chillier and damper with each step. The walls glisten with moisture, and our only light is from our torches, which sputter every so often.\n\n\"Listen,\" he says, \"can you hear that?\"\n\nA deep, rumbling drone rolls toward us, like a faraway freight train, but not exactly. I freeze, my pulse racing. \"What is that?\"\n\nHe says nothing. Instead, he points his beam further down the passage, and I trail behind, wondering whether we're about to discover something, or whether something has already discovered us."
+  },
+  {
+   "source_arm": "Qwen3-8B current",
+   "source_index": 4,
+   "original": "Lena stands at the edge of the playground, her backpack slung over one shoulder. The sun beats down like a hot dog at a summer fair. She looks around, as if the swings might start talking any second. \"Hey, you,\" she says, pointing at the boy on the monkey bars. \"You look like you've been practicing that move for years.\" He grins, still swinging, and she feels a laugh bubbling up inside her, like a spring after a drought. \n\nMeanwhile, over by the slide, Mia is trying to convince her little brother, Jake, to go down with her. \"It's not that high,\" she insists, \"it's like a mountain, but not as scary.\" He shrugs, then climbs up, his tiny hands gripping the bars as if they\u2019re the only thing holding him up. \n\nLena watches, a smile tugging at her lips, as the world feels just a little bit lighter, like a cloud has finally drifted away.",
+   "rewrite": "Lena waits at the rim of the schoolyard, her bag hanging off one shoulder. The sun blazes down like a hot pan at a county fair. She glances around, as if the seesaws might begin chatting at any moment. \"Hey, you there,\" she calls, pointing at the boy on the climbing frame. \"It looks like you've been rehearsing that trick for ages.\" He smiles, still hanging, and she feels a giggle rising in her, like water returning to a dry creek.\n\nMeanwhile, near the slide, Mia is coaxing her little brother, Jake, to slide down with her. \"It's not very tall,\" she says firmly, \"it's like a big hill, but not so frightening.\" He nods slowly, then climbs up, his small fingers clutching the rails as if they alone kept him from falling.\n\nLena looks on, a grin pulling at her mouth, as the day feels a little lighter, as though a dark cloud has finally floated off."
+  },
+  {
+   "source_arm": "OLMo-3-7B untouched",
+   "source_index": 34,
+   "original": "Laurel sprinted up the hill, her heart thumping with the rush of wind beneath her jacket. Over her shoulder, the city sprawled, lights blinking like scattered stars. \"I wish my legs were faster,\" she muttered, breathing hard.\n\nNear the crest, she paused, catching her breath. A flock of birds scattered, wings flashing silver in the dusk. The sound of laughter floated down from the park below, bright as spring sunlight.\n\nBeneath a lone oak, she noticed a small patch of wild violets, purple as twilight itself. \"Those flowers look like crushed sapphires,\" she whispered. \"But softer.\"\n\nA figure appeared on the path\u2014just someone, coming the opposite way. They met at the tree\u2019s roots, neither moving aside.\n\n\"Are you new here?\" the stranger asked, her voice steady, calm.\n\nLaurel nodded, grinning. \"Just a little. And I think I finally belong somewhere between these hills and the city lights.\"",
+   "rewrite": "Hazel raced up the slope, her pulse pounding as the breeze rushed under her coat. Behind her, the town spread out, windows twinkling like handfuls of scattered sparks. \"I wish I could run quicker,\" she gasped, panting.\n\nClose to the top, she stopped to catch her breath. A group of pigeons burst into the air, wings glinting gray in the twilight. The sound of laughter drifted up from the playground below, cheerful as morning light.\n\nUnder a single elm, she spotted a little cluster of wild pansies, violet as the evening sky. \"Those blooms look like broken amethysts,\" she said softly. \"But gentler.\"\n\nA person came into view on the trail, just someone walking the other direction. They reached the tree's base, and neither stepped aside.\n\n\"Are you new around here?\" the stranger asked, her tone even and relaxed.\n\nHazel nodded with a smile. \"A bit. And I think I've finally found a place somewhere between these slopes and the town lights.\""
+  },
+  {
+   "source_arm": "OLMo-3-7B untouched",
+   "source_index": 6,
+   "original": "\"Riya darted down the old sidewalk, sneakers squeaking like a mouse on a polished floor. She stopped as the wind tugged at her jacket, feeling it tug just like a playful dog trying to drag its owner somewhere new. 'Why do the trees always seem to lean toward you?' she called into the quiet afternoon, voice echoing softly across the empty street.\n\nFrom behind a fence, Marcus heard her and grinned, his shadow stretching long across the grass. 'That\u2019s just because they like your footsteps, Riya,' he said, walking out of the shadows. 'Or maybe they're waiting for you to notice them.' \n\nShe shook her head, the sunlight dappled across her face like scattered coins. 'I still think it\u2019s more like they\u2019re whispering secrets.' \n\nMarcus laughed, his tone warm as summer thunder. Together they turned down the next street, the world seeming brighter, softer, as if even the air was conspiring to keep up with them.\"",
+   "rewrite": "\"Mina hurried along the worn pavement, her shoes squeaking like a rat on a waxed floor. She paused as the breeze pulled at her coat, feeling it pull like a frisky puppy trying to lead its owner off somewhere new. 'Why do the branches always bend your way?' she shouted into the still afternoon, her voice drifting gently down the deserted lane.\n\nFrom behind a hedge, Tomas heard her and smiled, his shadow reaching far across the lawn. 'It's only because they enjoy the sound of you walking, Mina,' he said, stepping out of the shade. 'Or maybe they're hoping you'll look at them.'\n\nShe shook her head, the afternoon light speckled over her face like spilled buttons. 'I still believe they're really murmuring secrets.'\n\nTomas chuckled, his voice warm like distant summer rain. Side by side they turned onto the next road, the world feeling brighter and gentler, as if even the air was going along with them.\""
+  }
+ ]
+}

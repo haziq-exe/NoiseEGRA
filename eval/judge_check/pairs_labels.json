@@ -1,0 +1,1078 @@
+{
+ "about": "67 within-method story pairs from eval/qwen8b_refs50.json and eval/olmo_refs.json, stratified by the NoveltyBench judge verdicts (v128 from r262, v253 from r405/r407; 1 = judged same). Labels: two blind Sonnet reviewers, story order swapped between them (A, B); consensus from SAME=2/SIMILAR=1/DIFFERENT=0 summed.",
+ "rubric": "SAME: same situation and main events (names, wording, details may differ). SIMILAR: same situation, meaningfully different events (or the reverse). DIFFERENT: different situation and events.",
+ "pairs": [
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 31,
+   "j": 34,
+   "v128": 1,
+   "v253": 1,
+   "a": "Mia ran through the crowded hallways, her backpack bouncing on her shoulder, and I almost laugh at the way the sun slips behind the clouds like a slow-moving glacier. She stops short, eyes wide, and points at the wall. \"Look,\" she whispers. I follow her gaze and see a poster for the school play, *The Secret Garden*, with a bright green banner across the top that looks like it\u2019s been dipped in lemon juice.\n\n\"Should we go?\" I ask, and she nods, but her eyes are already on the stairs. We slide down them like two kids who\u2019ve forgotten about rules, and when we reach the gym, the lights are low and the stage is all set up with props and a single spotlight shining on a wooden box.\n\n\"Ready?\" Mia says, and I laugh. \"Only if you're ready to be surprised.\" She smiles, and I feel like we\u2019re both stepping into something bigger than ourselves, like the garden isn\u2019t just a place, but a feeling, and we\u2019re the ones who get to grow it.",
+   "b": "The bell rings, and the classroom hums with a sudden, unexpected low note. It's time for a new story. \n\n\"Hey, did you hear?\" asks the boy in the back. \"I think the principal is planning to move the cafeteria to the library.\" \n\n\"I heard something like that,\" says the girl beside him. \"But I don\u2019t think it\u2019s true. The cafeteria\u2019s been here for years.\" \n\n\"Wait,\" says the boy, \"I think I saw Principal Thompson talking to the librarian yesterday. He was asking about the layout of the library.\" \n\n\"That's not proof,\" says the girl. \"Maybe he just wants to rearrange the books.\" \n\n\"Or maybe he wants to get rid of the cafeteria,\" says the boy. \"It\u2019s always so loud in there. I think it\u2019s a bad idea.\" \n\nThe girl shrugs. \"Well, I\u2019m not sure. I like the cafeteria. It\u2019s like the only place where I can eat without getting my homework soaked.\" \n\n\"Me too,\" says the boy. \"But I guess we\u2019ll find out soon enough.\"",
+   "pid": 0,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 16,
+   "j": 37,
+   "v128": 0,
+   "v253": 1,
+   "a": "Mia and her brother Liam are hiking through the forest when they hear a rustle in the bushes. \"It's just a squirrel,\" Liam says, though his voice wavers. Mia, who's always been more brave, steps forward. \"Like a squirrel, but with bigger ears,\" she mutters, though she's not sure what she's comparing. Suddenly, a figure darts between the trees, and both kids freeze. \"It's a raccoon!\" Mia shouts, her voice high and excited. \"As fast as a shadow, but with glitter in its eyes,\" Liam adds, trying to sound clever. The raccoon pauses, eyes locked on them, then darts off. \"Maybe it's just curious,\" Mia says, though her hands are still shaking. Liam nods, and for the first time, they don't argue about who's more daring. Instead, they keep walking, side by side, the forest around them whispering secrets they'll never forget.",
+   "b": "\"Hey, are you sure this is the right way?\" she asks, squinting at the trail ahead.  \nHe shrugs. \"It's the only path that doesn't lead straight into a thicket of brambles.\"  \nShe lets out a short laugh. \"Well, I guess that's better than getting tangled up like a Christmas wreath.\"  \nThey trudge on, the forest around them whispering secrets in the wind.  \n\"Did you know,\" he says, \"that the oldest trees here are like sentinels, standing guard for centuries?\"  \nShe pauses, brushing a leaf from her shoulder. \"You're starting to sound like a nature guide, not a boy who gets lost on purpose.\"  \nHe grins. \"Maybe I am. Or maybe I just like the way the forest feels when it's quiet, like a lullaby.\"  \nShe smiles, and for a moment, the trees seem to hum along with them.",
+   "pid": 1,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "top-p",
+   "i": 4,
+   "j": 46,
+   "v128": 1,
+   "v253": 1,
+   "a": "The wind howls through the empty park, carrying the scent of rain. She leans against the rusted bench, fingers tapping the wooden seat. He approaches slowly, boots squelching on the damp grass.  \n\n\"What's up?\" he asks, glancing at the dark clouds.  \n\nShe shrugs, watching a group of kids laugh nearby. \"Nothing.\"  \n\nHe sits beside her, the silence thick as fog. She counts the cracks in the bench, each one like a fingerprint of time. \"It's weird being here,\" she says, voice soft.  \n\nHe nods, eyes on the horizon. \"Yeah, it's almost as quiet as being alone.\"  \n\nShe looks at him then, surprised. \"You think so?\"  \n\nHis laugh is quiet, like the sound of wind through hollow trees. \"Maybe.\"  \n\nShe rests her head on his shoulder, and for a moment, the world feels small.",
+   "b": "The wind howls like a lost puppy, tearing through the empty playground where she and he once raced on rainy days. She stops beside the swings, watching the rusted chain creak in the breeze. He appears from behind the jungle gym, breaths fogging in the cold air. \"You're late,\" he says, though his voice doesn't sound angry. She shrugs, not meeting his eyes. The football team\u2019s practice started an hour ago, but she had stayed to clean up the old lockers\u2014picking at the grime that clung to the metal like stubborn thoughts. He doesn't ask why. Instead, he holds out a crumpled piece of paper. It\u2019s a ticket to the football game, with her name scrawled on it. \"You never missed a game,\" he says. She nods, and for the first time in weeks, the silence between them feels like something worth holding on to.",
+   "pid": 2,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "SIMILAR",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 0,
+   "j": 8,
+   "v128": 0,
+   "v253": 1,
+   "a": "\"Hey, you think we can get away with skipping the last period?\" he asks, kicking a pebble down the sidewalk.  \nShe rolls her eyes. \"You're such a drama queen. It's just a math class. You won't even be there for the test.\"  \nHe grins. \"Exactly. I'll be in the library, reading my favorite book. You know, the one with the dragons and the knights.\"  \nShe sighs, shaking her head. \"You're such a dork.\"  \nHe laughs, and for a moment, the world feels light, like a feather drifting on a breeze.  \nThey split up, heading in opposite directions, and for the first time that day, the sky feels like it might actually break open.",
+   "b": "The wind howls like a wolf through the trees, and I feel the cold bite my cheeks, said the boy.  \n\nThe old man shivers, his breath visible in the pale morning light. He pokes at the fire with a stick, sending sparks into the sky. \"This isn't the first time we've camped out here,\" he mutters, \"but it sure feels like it.\"  \n\nShe leans closer, eyes wide with wonder. \"Look! The stars are brighter than the ones in the city,\" she says.  \n\nHe shakes his head. \"No, they\u2019re just farther away. Like how the moon seems bigger when it's near the horizon.\"  \n\n\"I don\u2019t think it\u2019s that,\" she argues. \"It feels like the sky is alive.\"  \n\nThe old man smiles. \"Maybe it is. Maybe the stars are watching us.\"",
+   "pid": 3,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 22,
+   "j": 35,
+   "v128": 0,
+   "v253": 1,
+   "a": "The sky is the color of burnt toast when I step out of the car. I pull my scarf tighter around my neck, trying to block out the wind. \"It's freezing,\" I say, shivering. Mom doesn't answer. She's too busy staring at the house ahead, her hands curled around the steering wheel.  \n\n\"Mom, are we really doing this?\" I ask again, my voice cracking.  \n\nShe finally looks at me. \"You said you wanted to see it.\"  \n\nI roll my eyes, but I know she's right. The house is old, with peeling paint and a roof that's missing a few shingles. It's the kind of place that makes me think of ghosts.  \n\n\"Come on, Mia,\" Dad says, his voice low. \"It's just a house.\"  \n\nI don't answer. I don't want to say that it feels like a tomb. But I do. And I'm not sure why.",
+   "b": "\"Hey, are we there yet?\" asks the kid in the back, kicking his backpack. The bus driver doesn't answer, just hums along to the radio. I lean back in my seat, watching the fields roll by. The sun is low, painting the sky in streaks of orange and pink. I've been here all morning, waiting for this ride, and it feels like forever.\n\n\"Shut up, Jace,\" says the girl next to me, not looking up from her book. \"We've got ten more minutes.\" I roll my eyes but smile. She's always been like that\u2014serious, focused, as if the world owed her something. I'm not like that. I'm more like the wind, always moving, always looking for something just out of reach.\n\nThe bus lurches, and the world tilts. For a second, I feel like I'm flying, like I'm going to leave this place behind forever.",
+   "pid": 4,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 6,
+   "j": 47,
+   "v128": 0,
+   "v253": 0,
+   "a": "\"Hey, do you think the sky is bluer today?\" I ask my friend, Mia. She looks up at the clouds, her eyes wide with wonder. \"It's like the sky is holding its breath,\" she says. I laugh, but I can't help but agree. The air feels different, lighter, as if the world has just been painted with fresh colors. We walk past the old oak tree, its branches swaying like the arms of a tired giant. \"Remember when we used to climb it?\" Mia says, her voice soft. I nod, my mind drifting back to those days. \"It's like we're still kids,\" I say, \"even though we're not.\" Mia smiles, and for a moment, the world feels just right.",
+   "b": "\"Did you know that clouds can look like animals?\" I ask, pointing at the sky.\n\nHe squints. \"Yeah, but that's just the way the light hits them. It's not like they're actually shaped like raccoons or something.\"\n\nI laugh. \"No, it's not like that at all. It's like they're trying to tell us something.\" \n\nHe shrugs, but I can see the way his eyes follow the shapes. We're both quiet for a while, watching the sky, and I think maybe he's starting to believe me. \n\n\"Maybe they are,\" he says finally. \"Maybe they are.\"",
+   "pid": 5,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 0,
+   "j": 23,
+   "v128": null,
+   "v253": 0,
+   "a": "Mara tiptoes past silent library benches, her feet barely making a sound on polished tile. She lifts the old encyclopedia toward the classroom windows. \"It's cold outside, like ice wrapped in clouds,\" she murmurs to no one but herself. She peers out, watching snow dust the ground, turning stones the color of fresh egg shells.\n\nIn Mr. Grant's science class, his voice boomingly explains how ice floats atop water. She waits until his words blend around him like smoke. Then she shuts the massive tome with a quick press. Mara whispers, \u201cSnow falls so soft and gentle\u2014almost like a secret nobody will ever catch.\u201d Around her, the quiet world sways gently with her wish.",
+   "b": "Sunlight slanting through kitchen blinds turns the spilled juice bright pink, just like the ribbon Maya left on the old table. He wipes up the sticky spots while she leans against the windowsill, breathing soft. \n\n\"Did you make those apple crumbles today?\" she asks without turning her head. \n\nHe nods and pushes the brown bowl towards her, knuckles scraping the glass. \u201cYou remember my grandma\u2019s recipe, almost like it tastes of harvest festival cookies.\u201d\n\n\u201cI\u2019ve missed those,\u201d she says softly and sniffs.\n\nHe grins from the counter. \"Maybe after we clean you can try the first slice.\"\n\nThey sit side by side now, her chin resting on an open book, his coffee mug warm next to her. Outside, cicadas whine above like drowsy jazz. The kitchen feels lighter, sun pooling on clean linoleum as new stories start to unfold.",
+   "pid": 6,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "untouched",
+   "i": 13,
+   "j": 33,
+   "v128": null,
+   "v253": 0,
+   "a": "In the quiet library, Alex scanned the crowded shelves, his sneakers tapping against the old floor. Near him, Mia sorted through the science texts, her fingers flipping pages quietly. The silence was broken when Alex called out, \"Did you see the poster on the back wall? The one with the tiny, glowing robot?\" \n\nShe stopped arranging the books. \"Yeah,\" she said, glancing up, \"it looks like a toy, but the colors are so bright it feels alive.\" \n\nAlex grinned, stepping closer. \"I think it\u2019s like a firefly, but it runs on batteries instead of light.\" \n\nMia laughed softly. \"Then maybe it\u2019s even more exciting.\" \n\nThey both turned to look at the poster again, its image lighting up under the overhead lights. For a moment, neither of them felt alone in the world of science.",
+   "b": "Through the misty morning, Leo hurried along the narrow path, his breath curling into the cool air. Ahead, the old library stood quiet, shadows stretching long across its stone face, silent as midnight. \u201cYou\u2019d think it would be busier after a weekend,\u201d he murmured, more to himself than to anyone. He pressed his hand against the door, feeling its roughness, warm from the sunlight.\n\nInside, a woman turned from her shelves. Her hair was like dark storm clouds gathered in a bottle. She didn\u2019t reply at first; she just studied his face, eyes sharp as fractured glass. Finally, she spoke, her voice low and steady: \u201cLooking for something to forget.\u201d Leo hesitated, then nodded. \n\nOn the shelves behind her, a box glowed faintly, its surface as smooth as polished ice. \u201cThat,\u201d she said, \u201cis what people really come for.\u201d He reached for it, his fingers brushing the cool metal, feeling a spark jump up his arm. For the first time all week, he felt maybe, just maybe, he belonged.",
+   "pid": 7,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 17,
+   "j": 37,
+   "v128": 0,
+   "v253": 0,
+   "a": "\"Hey, are you coming to the movies?\" I ask, but the screen is already flashing lights as the theater doors close behind me. I stumble into the dark, my sneakers scuffing against the floor. The smell of popcorn and regret hits me like a wave. I follow the sound of laughter to the back of the row, where a boy and a girl are sitting shoulder to shoulder, their knees touching, their smiles matching. I freeze, my heart pounding like a drum in my chest. The girl turns, and my breath catches in my throat \u2014 she looks just like my sister, only older, only real. I step closer, but the lights flicker, and when they come back on, she's gone, leaving only the boy, who smiles at me like he knows something I don't.",
+   "b": "\"Hey, are you sure this is the right way?\" she asks, squinting at the trail ahead.  \nHe shrugs. \"It's the only path that doesn't lead straight into a thicket of brambles.\"  \nShe lets out a short laugh. \"Well, I guess that's better than getting tangled up like a Christmas wreath.\"  \nThey trudge on, the forest around them whispering secrets in the wind.  \n\"Did you know,\" he says, \"that the oldest trees here are like sentinels, standing guard for centuries?\"  \nShe pauses, brushing a leaf from her shoulder. \"You're starting to sound like a nature guide, not a boy who gets lost on purpose.\"  \nHe grins. \"Maybe I am. Or maybe I just like the way the forest feels when it's quiet, like a lullaby.\"  \nShe smiles, and for a moment, the trees seem to hum along with them.",
+   "pid": 8,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "current",
+   "i": 11,
+   "j": 24,
+   "v128": null,
+   "v253": 1,
+   "a": "She strides across the gym floor, sneakers squeaking like a mouse on a wooden plank. \"I can't believe the basketball\u2019s this heavy,\" he mutters, hefting it under his arm. Sunlight flickers through the high windows, making the gym floor feel hotter than a summer night.\n\n\"Maybe you shouldn\u2019t be lifting it at all,\" she calls, glancing over her shoulder. He grins but doesn\u2019t stop. She watches, arms crossed, lips pressed in a thin line\u2014like she\u2019s trying to hold back laughter or maybe a challenge.\n\nSuddenly, the basketball slips. He tries to catch it, but it bounces off the rubber tiles with a sound like a thunderclap. She laughs, the sound filling the space. \"That was almost as loud as my mom when I failed a test,\" she says. \n\nHe lets out a sigh. \"Guess we\u2019re both out of practice, then.\"",
+   "b": "Jesse tenses as she eyes the shimmering pond. \"You sure you don\u2019t see it yet?\" she calls, voice wavering.\n\nHe grins, pushing his glasses up. \"I see something every time I look at water.\" He kneels, cupping his hands in the reeds. \"But this time I think I\u2019ll see it move.\"\n\nA shape flickers at the surface\u2014silver, almost like light spilling through quicksilver. Jesse\u2019s heart races as she whispers, \"It\u2019s like a fish only it doesn\u2019t have bones.\" Her hand trembles, but the creature shimmers and bends toward her, translucent as a window in the morning frost.\n\nShe leans in, voice hushed but thrilled: \"It\u2019s real. Jesse, it\u2019s real.\" He smiles, relief and awe painting his face. The pond pulses, holding what seems to be a second, silent sun for just a moment.",
+   "pid": 9,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 10,
+   "j": 45,
+   "v128": 0,
+   "v253": 1,
+   "a": "I stumble over the roots of the trail, my sneakers catching on the uneven ground. \"You're going to get us both killed,\" she says, her voice sharp with exasperation. \"This thing's been going for ten minutes and we're still not out of the forest.\" \n\nHe shrugs, not looking up from the map. \"It's not like we have a better plan, is it? Besides, the trail's clearly marked.\" \n\nI glance at the map in his hands, the faded ink looking almost like a doodle. \"It's not marked at all,\" I say, my voice rising. \"It's just a bunch of lines and a compass rose.\" \n\nShe rolls her eyes. \"That's because we're not looking at it right.\" \n\n\"Or maybe,\" I say, \"we're just not looking at anything at all.\" \n\nHe finally looks up, and for a moment, the forest seems to hold its breath. \"You're right,\" he says quietly. \"We're lost.\" \n\nI sigh, the weight of the silence pressing down on me. \"Then maybe we should turn back.\" \n\n\"Or,\" she says, \"we could keep going, like a real adventure.\" \n\nI don't know which sounds scarier.",
+   "b": "\"Did you think I'm stupid?\" he asks, tapping his foot on the pavement.  \nShe shrugs, peering up at the sky. \"You just said it out loud.\"  \nThey're halfway through the woods, their sneakers crunching over fallen leaves. He's been trying to explain why the stars don't blink when he points them out, and she keeps interrupting with questions about why the moon is always the same shape, or why the sun doesn't look bigger when it's near the horizon.  \n\"Because it's not,\" he says finally, and she stops walking, her eyes widening.  \n\"Wait, what?\"  \n\"It's not bigger. It's just farther away, like how the Earth looks smaller from space, but it's not smaller, just farther.\"  \nShe frowns, as if the answer is a trick, but he's already walking ahead, his backpack bouncing against his shoulders.",
+   "pid": 10,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "untouched",
+   "i": 1,
+   "j": 7,
+   "v128": 1,
+   "v253": 1,
+   "a": "The wind howled like a wolf at the edge of the forest as she stepped off the trail, her boots sinking into the muddy ground. He followed closely, his breath visible in the cold air. \"You sure this is the right way?\" he asked, his voice barely louder than the rustle of leaves. She paused, glancing back at the trail they had just left. \"It\u2019s the only way,\" she said, though her eyes flicked toward the dark trees ahead. The forest seemed to close in around them, the shadows stretching long and thin. \"I can't see anything,\" he muttered, his voice shaky. She turned to face him, her hands curled into fists. \"Then we keep going,\" she said, and though she didn\u2019t look away, her voice held a quiet strength. He nodded, and together they stepped deeper into the woods, the silence pressing in around them like a secret.",
+   "b": "The wind whistles through the trees like a restless child, and I pull my scarf tighter around my neck as I step into the old library. The lights flicker, casting long shadows across the floor. She is already there, sitting on the bottom step, her hands folded in her lap. She looks up when I enter, and I feel the way the air shifts, as if the room itself is holding its breath.\n\n\"I thought you weren\u2019t coming,\" she says, her voice soft, like the rustle of fallen leaves.\n\nI shake my head. \"I couldn\u2019t stay away.\"\n\nHe appears behind me, his presence sudden and heavy, like a storm cloud overhead. \"You\u2019re late,\" he says, his tone flat.\n\nI don\u2019t answer. Instead, I look at her, and for a moment, the world feels quiet, as if everything else has stopped moving.",
+   "pid": 11,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 10,
+   "j": 45,
+   "v128": null,
+   "v253": 1,
+   "a": "Tami adjusted her backpack at the corner window, sunlight glimmering against the cracked glass. The city below buzzed like a noisy wasp hive. \u201cWatch this trick,\u201d Tami called down to the alley next door. \n\nOut of the shadows came Michael. His friend laughed, eager, and stepped forward\u2014he, running faster than he dared tell anyone. \n\n\u201cWhat\u2019s so urgent?\u201d he shouted. \u201cI thought I locked you in!\u201d \n\nTami grinned. Her smile lit the whole attic room \u201cLike you lit the fireworks at school yesterday!\u201d Michael froze, then yanked the tangled rope. Doors rattled with surprise, creaking like startled pigeons. \n\nNow both of them, laughing uncontrollably, stared down at the chaos in the corridor below. Tami held the string with one hand, kicking at a shoe. She declared, \u201cWe\u2019ll need a map after this,\u201d but inside, nothing felt messy at all.",
+   "b": "Braeden crouches on the grass just past Maya's running heels, the summer heat pulsing in waves through the cicadas\u2019s shrill song. He squints, \u201cYou\u2019ll keep that stick farther from the fence?\u201d The words cut as sharply as the twining morning branches overhead. Maya slows, the wind tossing her brown braids. \u201cWhy?\u201d she asks. Her voice carries easy above the buzz. Braun compares the challenge to scaling stone cliffs that crumble underfoot\u2014 \u201clike moving atop hot sugar\u2014danger so it tastes sweet.\u201d There's a smile tug at the corner of her mouth. He tucks his knees closer. For a moment, her shadow flickers over him\u2014a solid, familiar umbrella against the sharp world. Above them, bees whir and light bends where leaves break. The duel stirs old feelings, not bright as fireworks, more kindled by matches under a window, a race of words and glances, the thrill sticky and brief as sunlight on a late-July pond. Neither stops moving. Someone keeps chasing, someone lets his shadow chase back.",
+   "pid": 12,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 5,
+   "j": 6,
+   "v128": 0,
+   "v253": 0,
+   "a": "The wind howled like a lost puppy as the group of students shuffles through the misty forest. \"This is the worst idea ever,\" says Lila, her flashlight flickering. \"We're going to get lost.\" \n\n\"Relax,\" says Ethan, his voice steady. \"The map says the trail\u2019s only a mile long.\" \n\nThe group trudges onward, the trees closing in around them. Suddenly, a rustle in the bushes startles them. \"Did you hear that?\" asks Lila, her voice trembling. \n\n\"Maybe it\u2019s just a raccoon,\" says Ethan, though his hand drifts toward his backpack. \n\nThen, from the shadows, a figure steps forward\u2014tall, cloaked, and smiling. \"You\u2019re not supposed to be here,\" the stranger says, their voice smooth as silk. \n\nLila gasps, and Ethan freezes. The forest holds its breath.",
+   "b": "\"Hey, do you think the sky is bluer today?\" I ask my friend, Mia. She looks up at the clouds, her eyes wide with wonder. \"It's like the sky is holding its breath,\" she says. I laugh, but I can't help but agree. The air feels different, lighter, as if the world has just been painted with fresh colors. We walk past the old oak tree, its branches swaying like the arms of a tired giant. \"Remember when we used to climb it?\" Mia says, her voice soft. I nod, my mind drifting back to those days. \"It's like we're still kids,\" I say, \"even though we're not.\" Mia smiles, and for a moment, the world feels just right.",
+   "pid": 13,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 22,
+   "j": 39,
+   "v128": 1,
+   "v253": 1,
+   "a": "The sky is the color of burnt toast when I step out of the car. I pull my scarf tighter around my neck, trying to block out the wind. \"It's freezing,\" I say, shivering. Mom doesn't answer. She's too busy staring at the house ahead, her hands curled around the steering wheel.  \n\n\"Mom, are we really doing this?\" I ask again, my voice cracking.  \n\nShe finally looks at me. \"You said you wanted to see it.\"  \n\nI roll my eyes, but I know she's right. The house is old, with peeling paint and a roof that's missing a few shingles. It's the kind of place that makes me think of ghosts.  \n\n\"Come on, Mia,\" Dad says, his voice low. \"It's just a house.\"  \n\nI don't answer. I don't want to say that it feels like a tomb. But I do. And I'm not sure why.",
+   "b": "The sun is warm on my face as I walk along the sidewalk, and I find a few other people in the town. I think I see a red convertible pulling up to the curb. \"That's the prettiest car I've ever seen,\" I say, my voice high and breathless. The driver, a boy with a mop of curly hair, leans over and says, \"It's not just the car, it's the way it smells like a summer day.\" I laugh, and he smiles back, his eyes crinkling like old paper. \"You're not from around here, are you?\" he asks, and I shake my head. \"I'm just visiting,\" I say, and he nods, as if he understands. \"I'm going to go get some ice cream,\" I add, \"but I'll be back.\" He waves, and I walk away, feeling like a secret that's about to be told.",
+   "pid": 14,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 22,
+   "j": 39,
+   "v128": null,
+   "v253": 0,
+   "a": "Vera hurried along the rain-sparkled hallway, rain pattering softly like little drumbeats on the ceiling tiles. She stopped outside Mrs. Alden\u2019s door, her breath trembling; it was a week before Earth Science and her heart thundered louder than the storm.\n\nWith hesitant voice, Mrs. Alden offered, \u201cCome in, Vera.\u201d\n\nInside, a diagram hung above chalk-filled whiteboards, its circles sprawling like a map. \u201cNotice how the electric field spreads out from the charge, just like droplets hanging in the morning,\u201d Mrs. Alden commented smoothly, gestuting to the page with an egg-shaped diagram.\n\nVera stared, caught between awe and curiosity. \u201cIt looks\u2026 fuzzy, like watercolor.\u201d\n\n\u201cYes,\u201d Mrs. Alden smiled evenly, \u201cbut in science, every \u2018fuzzy\u2019 diagram reveals its own beauty if you slow down and listen.\u201d\n\nFor once the science didn\u2019t scare Vera\u2014just felt real, as endless droplets treading the air outside, waiting for sunlight to dry them.",
+   "b": "The playground is bathed in late-afternoon gold; sun slants across grass and dust, \"making everything shimmer like gold fish laid on cloth,\" Daniel calls out, voice echoing through the deserted slides.\n\nShe's sitting at the swings when the sound drifts to her. Sarah hears him chuckling and swivels the swing ropes back and forth. The laughter loops above the clack-clack of iron bars.\n\n\"He'll keep going like he's racing a shark,\" Sarah mutters, just grinning, remembering him on football nights\u2014at practice he always sprinted hardest, head tilted to the wind. No one else is in sight but the drifting birds and whispering wind.\n\nOn the swings and the slide, both move, daring each other with every jump. Sun and shadow paint every game in new shapes and light. Just as Daniel leaps from the top, calling for her to try, time bends \u2014 and neither knows which one runs fastest when the sky brightens more.",
+   "pid": 15,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "top-p",
+   "i": 23,
+   "j": 45,
+   "v128": 1,
+   "v253": 1,
+   "a": "She watches as he leans against the tree, hands in his pockets, breathing heavy from the run. The sun is low, painting the sky in streaks of orange and pink, like a watercolor spilled across the sky. She wishes she had stayed in bed instead of coming here.  \n\n\"You're late,\" he says without looking up.  \n\n\"I wasn't,\" she replies, stepping closer, the gravel crunching under her sneakers. \"You're just not paying attention.\"  \n\nHe smirks, but there's a warmth in it, not the kind that comes from laughter. She can see the dust on his clothes and the way his hair hangs in his eyes, like static in a storm.  \n\nShe reaches into her backpack, pulling out a small, wrapped box, and hands it to him. His eyes flicker with surprise, like a flicker in a candle.  \n\n\"Thank you,\" he says, his voice low, almost a whisper.  \n\nShe nods, turning to leave, but she doesn't run. Not yet.",
+   "b": "The wind blows hard today, whipping the leaves around like confetti at a party. I adjust my scarf and step outside, where he waits, fidgeting with his backpack. He looks up, sees me, and gives a nervous grin. \n\n\"Hey,\" I say, and he replies with a shrug. We walk together toward the field, where she stands by the soccer net, her sneakers buried in the grass. She turns as we approach, her eyes wide, like moons peering through clouds.\n\n\"I thought I'd be alone,\" she says, her voice soft. I nod, and he kicks at the ground, kicking up bits of soil like a magician tossing cards.\n\n\"We came to play,\" I say, and he gives a quiet laugh, shaking his head as if trying to remember why we're here. She smiles, and something in the air shifts, light and strange, like a promise whispered before a storm.",
+   "pid": 16,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 36,
+   "j": 42,
+   "v128": 1,
+   "v253": 1,
+   "a": "Lena stopped at the bus stop, her eyes scanning the empty street. She sighs and checks her phone. \"Ugh, not again,\" she mutters. A laugh echoes from behind her. \"You're always late,\" says a voice. She turns to see a boy standing there, his backpack slung over one shoulder. \"I'm Jordan,\" he says, \"and you're not the first person to miss the bus.\" Lena rolls her eyes but smiles. \"I'm Lena,\" she says. \"So, what's the plan? Walk or wait?\" Jordan shrugs. \"We could go to the park, like, if you're up for it.\" Lena hesitates, then nods. \"Sure. As long as there's food.\"",
+   "b": "The bell rings, and the whole classroom freezes like a snowflake.  \n\n\"Hey, what's up? You're not the only one who's ever been confused!\"\n\nMs. Thompson's voice cuts through the room.  \n\nI groan, shoving my math test into my backpack. The numbers blur, and I wish I\u2019d paid more attention. I glance over at Alex, who\u2019s smirking like he already knows the answers.  \n\n\"You\u2019re so stupid,\" I mutter, and he just laughs.  \n\n\"Like a broken calculator,\" he says, and I slap my desk.  \n\nMs. Thompson calls my name, and I freeze. My heart pounds like a drum, loud and fast. I open my mouth, but no words come out.  \n\n\"Maybe next time,\" she says, and I feel the world tilt.",
+   "pid": 17,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "untouched",
+   "i": 16,
+   "j": 31,
+   "v128": null,
+   "v253": 1,
+   "a": "Miles runs as rain patters against the garage window, like music on glass. He shouts to Emily, \u201cAre you almost ready?\u201d Her voice replies from the kitchen, muffled but cheerful. She\u2019s tying the knot of a ribbon with steady hands, her movements as smooth as silk. The clock ticks, then buzzes on the old telephone. Miles grabs his backpack, feeling its weight pull at his shoulders\u2014too heavy, like a boulder hidden in plain sight. He pushes the door open, stepping into the hall where light flickers from a single bulb overhead. \u201cLet\u2019s go!\u201d he says, and Emily joins him, her laughter trailing behind like a song. Together, they hurry toward the library, their footsteps almost synchronized, racing against the clock.",
+   "b": "Jasper pushes open the dusty old library door as rain taps against the windows. She whispers, \u201cI hope we\u2019re the only people in here.\u201d Her voice bounces softly off the high shelves. He glances up and smiles, his eyes catching a glint of sunlight through the grime. The air smells like old paper and dust, different from the crowded cafeteria. On a shelf, a stack of yellowed maps is piled beside a tin lamp. The maps look \u201clike weathered sails, drifting in forgotten seas,\u201d he says quietly, tracing one with a finger. She shrugs, tugging her hoodie lower. \u201cMaybe we can find a secret,\u201d she says, her tone bold despite the quiet. They step closer to the maps, hoping for adventure hiding among the lines.",
+   "pid": 18,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 1,
+   "j": 40,
+   "v128": null,
+   "v253": 1,
+   "a": "Through thick windows, Jamie watches the sky, grinning under the buzzing sodium bulbs. \"Do you ever get tired of being so small?\" Her neighbor calls up the fire escape. She does, sometimes. Still, from the windowscot, everything feels close enough for her reach, dangling paper bag below.\n\nThe wind shakes the old mailbox like a drum, rattling letters as it swings. Jamie hops up from the landing and grabs the bag. There's a candy bar wrapped in metallic gold foil inside, plus two notes tied with strips of newspaper. \"One for the clever kid,\" someone wrote. There is a smile underneath the address, she thinks. Not this Jamie.\n\nShe eats the treat by footlights shining on last year's weeds, tasting something familiar yet new. Outside, the garden blooms unruly as tangles. Jamie folds the note in her pocket. Maybe growing up isn't a series of getting bigger, but tasting things you shouldn't expect.",
+   "b": "She hurried up the sun-bright sidewalk, the rhythmic clack of heels against the concrete matching her breathing. Mr. Park shouted from the street, \u201cDon\u2019t forget the library book!\u201d\n\nLea paused under the big elm tree; bees buzzed in the round leaflets as if they expected her to bring a secret spell or wish. \u201cLet\u2019s go to the store,\u201d he murmured behind her, voice rough from a long bike ride.\n\nThe bright plastic bag swung heavily at her hip as they stepped into the small grocery shop. Old posters peeled overhead, blue stripes fraying like threads on cloth. She pressed the books close to her chest, fingers shaking, thinking her fear felt as thick as mud outside in the early June air.\n\n\u201cMy mom will be mad if I lose this chapter,\u201d she sighed, \u201cbecause literature always goes with you somewhere.\u201d\n\nOn the way home, as a car sped past with its headlights glowing yellow as twin moons, he laughed. \u201cWe all leave imprints, Lea\u2014even books.\u201d And she wanted to believe him, stepping into her warm front door, the story safe in her pocket.",
+   "pid": 19,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "top-p",
+   "i": 12,
+   "j": 13,
+   "v128": 1,
+   "v253": 1,
+   "a": "The wind whistled through the trees like a tune being played on a flute, and the sky shimmered with the kind of blue that made the world feel a little bigger. He was standing at the edge of the cliff, staring out at the lake, while she approached from behind, her footsteps light on the mossy path. \"You\u2019re not going to jump, are you?\" she asked, her voice barely more than a whisper. He didn\u2019t answer right away, just turned to face her, the expression on his face as still as the water below. \"I don\u2019t know,\" he said at last, his eyes never leaving the horizon. She reached out, her fingers brushing his arm, and for a moment, the sky seemed to pause, as if holding its breath like a leaf caught between two choices.",
+   "b": "The wind howled through the empty parking lot as the two of them waited for the bus. She pulled her jacket tighter, staring at the cracked concrete beneath her boots. He stood beside her, flicking pebbles at a discarded soda can that rolled a few feet away. \"It's like we're in a movie,\" he said, his voice loud enough to be heard over the wind. She looked up, surprised. \"What movie?\" \"I don't know,\" he shrugged, \"but it feels like something is going to happen.\" The bus finally groaned down the road, and they climbed on, her heart still beating faster than the tires on the pavement. She wondered if the whole thing\u2014waiting, the wind, his words\u2014was real or just like something from a script.",
+   "pid": 20,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "SIMILAR",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 2,
+   "j": 18,
+   "v128": 0,
+   "v253": 1,
+   "a": "The sun blazes overhead as I trudge through the dusty trail, but it\u2019s not the same as the one who gets to see the view from the top of the hill. I\u2019m not the only one who notices the difference in the air\u2014it\u2019s thick with the scent of pine and the promise of adventure. I\u2019m with my friend, the one who\u2019s always got a plan, and she\u2019s got one now: we\u2019re going to climb the hill, even though it\u2019s the tallest one in the whole town. \"We can do it,\" she says, her voice steady as the wind rustles the trees. I\u2019m not sure I believe her, but I follow her up, step by step, until we\u2019re standing at the peak, the world spread out beneath us like a map we\u2019ve just discovered. It\u2019s not just the view that feels different\u2014it\u2019s the way the air feels lighter, as if we\u2019ve climbed more than just the hill.",
+   "b": "The bell rings, and the classroom falls silent. \"Hey, that's not for me,\" I say, eyes widening at the sight of the glowing red light. He leans over, his voice low. \"It's a laser pointer, not a spaceship.\" She snorts, \"Yeah, and this is like a science fair, not a mission to Mars.\" I can't help but laugh, the tension between them easing with every word. As the teacher calls the class to order, I notice he's been studying the same page of notes as me, and she's fidgeting with a pen like it's the most important thing in the world. Just then, the lights flicker, and the room goes dark. \"What was that?\" she whispers, and for the first time, I feel like we're all in this together.",
+   "pid": 21,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "current",
+   "i": 10,
+   "j": 14,
+   "v128": null,
+   "v253": 1,
+   "a": "Alex stands by the window as rain patters against the glass. \"Do you think the river will rise faster than we expect?\" he calls out, voice trembling slightly. She watches from across the room, hands folded, face lit by the faint glow of the lamp. The storm outside feels like a heavy weight dragging down the sky\u2014like a wet wool blanket pulled over everything. \"Maybe it's just the rain making a mess,\" she replies, her voice steady, \"but I still wish we'd packed an umbrella.\" Alex nods, glancing down at his damp sneakers. \"We could run if it gets bad,\" he says, trying to sound braver than he feels. She smiles, a soft line at the edge of her mouth. \"Only if you can keep up with me,\" she says, turning to head for the door. As they leave the room, the thunder grows louder, like a drum reminding them to hurry.",
+   "b": "The gym is empty, but Mira\u2019s sneakers still echo against the tile. She spins a basketball on her finger, the sound sharp as her doubts. \u201cWhy\u2019d you keep it?\u201d he calls from the doorway\u2014his voice still rough with morning light. Mira hesitates, letting the ball bounce, then tosses it into his outstretched hand. His eyes catch the glint off its surface, like the way the sunrise isn\u2019t quite the same as pictures promise. \u201cI\u2019m not ready for tryouts,\u201d she admits, voice barely louder than the dribbling. He gives her a small, unexpected smile. \u201cYou won\u2019t be.\u201d He flicks the ball onto the line, daring her to follow. For once, Mira doesn\u2019t look back.",
+   "pid": 22,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "untouched",
+   "i": 32,
+   "j": 49,
+   "v128": null,
+   "v253": 1,
+   "a": "She hurried down the playground ramp, her sneakers scraping against the hot concrete. \"Don\u2019t worry about what you said to Marcus last week,\" she whispered, glancing over her shoulder. The sun glinted off the basketball hoop, shining bright like a gold medal. He waited near the swing set, kicking back and forth with restless energy. \"You did the right thing,\" he said quietly, not meeting her eyes. \"But I still think you should apologize.\" She paused, heart racing. For a second, the noise of children laughing seemed distant, like a sound underwater. Her hands fiddled with the hem of her shirt. Finally, she turned and walked over, hope flickering inside her chest, unsure if it would turn to something else.",
+   "b": "Miles hustles down the hallway, sneakers squeaking like mice in a tin trap. He clutches his science lab sheet, heart thumping faster than after the last time he failed a quiz. Out of the corner of his eye, he spots her\u2014Ava, the girl who always has a map on her backpack.\n\n\"Watch where you're going!\" she calls, her voice sharp as a broken ruler. \n\nMiles stops and drops his papers, feeling cheeks burn hotter than summer ice cream in July. \"Sorry, I wasn\u2019t looking,\" he mumbles.\n\nAva rolls her eyes and tucks her map close, not saying another word. But as she walks away, her shadow stretches twice as long as his behind her. \n\nHe grins and gathers his things. Maybe being late isn\u2019t so bad if you get to race someone else.",
+   "pid": 23,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "untouched",
+   "i": 21,
+   "j": 39,
+   "v128": 1,
+   "v253": 1,
+   "a": "The wind howled through the trees as the boy crouched near the edge of the cliff, his breath visible in the cold air. He had been here for hours, waiting for her to show up, but she was late. She always was. \"You're going to fall,\" a voice called from behind. He didn't turn. \"I've been here before,\" he said, his voice barely above a whisper. The girl stepped into the light, her boots crunching over the gravel. \"You're not the first to think this was a good idea,\" she said, her tone light but not unkind. He looked at her, her face pale in the fading sunlight. \"It's not that high,\" he said, even though it felt like a thousand feet. She laughed, the sound like the wind in the trees. \"It's not the height,\" she said, \"it's the fear.\" He nodded, feeling the weight of the moment press down on him, like a storm before it hits.",
+   "b": "The wind howled through the trees as she pulled her coat tighter around her shoulders. She had always hated the cold, but today it felt like a living thing, whispering secrets she couldn\u2019t understand. He was already waiting by the bus stop, leaning against the pole with his arms crossed.  \n\n\"Hey,\" he said, not looking up.  \n\nShe frowned. \"What?\"  \n\nHe shrugged. \"You\u2019re late. Again.\"  \n\nShe rolled her eyes, but her cheeks warmed. \"It\u2019s not like you\u2019re waiting for me or anything.\"  \n\nHe laughed, a sound like wind through a hollow tree. \"Yeah, right.\"  \n\nShe glanced at the sky, gray and heavy, like a cloud about to fall. \"Maybe it\u2019s raining.\"  \n\nHe looked up, then back at her. \"Maybe it is.\"  \n\nShe stepped closer, the silence between them thick as fog.",
+   "pid": 24,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "top-p",
+   "i": 6,
+   "j": 8,
+   "v128": 0,
+   "v253": 1,
+   "a": "The wind howled through the trees as she tightened her scarf and pulled the hood over her head. He stood beside her, grinning despite the cold, his breath rising in thin clouds. \"It's like being inside a freezer with a bad temper,\" he said, waving his hands in front of his face. She rolled her eyes, but smiled. They had been hiking for hours, following a trail she had never seen before. The map had said the river was nearby, but the path twisted and turned like a confused snake. She was beginning to wonder if they were going in circles. He tapped the compass, then looked at her. \"It's always like this with you, isn't it?\" he said. She laughed, the sound soft against the wind, and took his hand. \"Maybe it's better than never finding it.\"",
+   "b": "The wind tugs at the edge of my scarf, and I shuffle forward with the other kids, my eyes darting between the old oak tree and the empty field behind it. He walks behind me, keeping his distance, but I can feel his gaze on my back like a shadow following a flame. She\u2019s the one who spoke up, her voice sharp as a blade. \"Are we really doing this?\" she asked, her words cutting through the silence. I shrug, not sure if the tree is worth the risk, but He nods, his expression firm as stone. I glance back at her, surprised by the way her eyes flicker with something I can\u2019t name. She says nothing more, but the silence that follows feels heavier than the snow in the air. We reach the tree and pause, my breath visible in the cold, as if holding it could change what's about to happen.",
+   "pid": 25,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 1,
+   "j": 6,
+   "v128": 0,
+   "v253": 1,
+   "a": "Lila stands at the edge of the pond, her toes sinking into the muddy bank. She watches the ripples spread across the water. \"It's like looking into a mirror,\" she says. \"Everything gets all wavy.\" He crouches beside her, peering into the pond. \"But it's not really a mirror,\" he says. \"It's just water.\" Lila turns to him, her eyes wide. \"No, it is a mirror. It shows what's under the surface, even if you can't see it.\" He frowns. \"How do you know that?\" She points at a fish darting beneath the surface. \"Look. It's there, isn't it?\" He nods slowly. \"Yeah, I guess it is.\" The pond reflects the sky, the trees, the world around them, and for a moment, it feels like they're not just looking at water\u2014they're looking at something bigger, something true.",
+   "b": "\"Hey, do you think the sky is bluer today?\" I ask my friend, Mia. She looks up at the clouds, her eyes wide with wonder. \"It's like the sky is holding its breath,\" she says. I laugh, but I can't help but agree. The air feels different, lighter, as if the world has just been painted with fresh colors. We walk past the old oak tree, its branches swaying like the arms of a tired giant. \"Remember when we used to climb it?\" Mia says, her voice soft. I nod, my mind drifting back to those days. \"It's like we're still kids,\" I say, \"even though we're not.\" Mia smiles, and for a moment, the world feels just right.",
+   "pid": 26,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "untouched",
+   "i": 5,
+   "j": 47,
+   "v128": null,
+   "v253": 1,
+   "a": "Mara wandered through the empty art room, her sneakers scuffing over cracked tile. \"Did you remember to bring your red marker?\" she called into the echoing space. No answer. She glanced at the supply cabinet, her heart thumping a little faster. Across the room stood the janitor, dust swirling around his shoulders as he polished the windows. He looked at her, a smirk on his lips, his eyes as pale as moonlight. \"You always find what you need,\" he said, his voice soft as rain. \"It's just like you're searching for a needle in a haystack.\" Mara blinked, surprised by the simile. \"Maybe,\" she admitted, \"but I always find it.\" The janitor's grin widened, and for a moment the room felt warm and full of possibility.",
+   "b": "Jasper jumps from step to step, sneakers tapping rhythm on the worn wooden stairs. The air smells like rain, wild grass and hot asphalt. \"I think we should take the shortcut,\" she says, her voice rising above the city buzz. He pauses, glancing up at the broken fire escape. \"It's riskier,\" he answers, \"but maybe faster.\"\n\nUnder the orange streetlight, shadows stretch as long as their legs. Jasper leads, her sneakers scuffing along peeling paint. The park gate yawns open, welcoming them in. \"This path is almost as narrow as a broomstick,\" she remarks, glancing at the winding alley. \n\nThrough the narrow passage, Jasper laughs\u2014his laugh bounces off the walls, bright as a penny. In a few moments, they reach the old playground, swings creaking softly. Jasper swings first, higher than before, and he yells, \"This feels like flying!\" She mimics him, her heart thumping in a way that matches the rhythm of the swing.",
+   "pid": 27,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "untouched",
+   "i": 23,
+   "j": 29,
+   "v128": null,
+   "v253": 1,
+   "a": "Sunlight slants through the kitchen window, warming the linoleum. Tyler wipes his hands on a faded towel, glancing at the clock. She sits at the table, slicing strawberries carefully, her fingers steady as a sculptor\u2019s chisel.\n\n\u201cMmm,\u201d she says, her voice just above a whisper, \u201cthey taste sweeter this time of day.\u201d She holds up a slice, comparing it to a ruby jewel. \n\nTyler grins, watching the red juice drip. \u201cLike blood from a fresh cut,\u201d he says, \u201cbut much kinder.\u201d\n\nShe laughs, the sound light and bright. \u201cYou have a strange way with words.\u201d\n\nTyler slips into the chair across from her, legs folded neatly. The afternoon hums around them\u2014birds, distant traffic, the shiver of a breeze. For a moment, strawberries and sunlight seem to dance together, a secret code only they understand.\n\nThey eat in silence, comfortable in their odd company.",
+   "b": "Mason crouches behind the big oak tree, his breath fogging the autumn air. He whispers, \u201cI wish my voice could carry as far as those leaves up there.\u201d The wind rustles the branches above, making a sound almost like laughter. She appears suddenly, stepping onto the grass. \u201cWhat are you listening for?\u201d she asks, her voice low. Mason shrinks back, then shakes his head. \u201cNothing. Just\u2026 wishing.\u201d She crouches next to him, her eyes wide. \u201cWish louder, then.\u201d Mason opens his mouth and tries. His words bounce off the bark, but she grins. \u201cSee? Like a stone skipping on water. You just need the right angle.\u201d He laughs, the sound mingling with the falling leaves. For the first time, Mason feels understood.",
+   "pid": 28,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 1,
+   "j": 30,
+   "v128": 0,
+   "v253": 1,
+   "a": "Lila stands at the edge of the pond, her toes sinking into the muddy bank. She watches the ripples spread across the water. \"It's like looking into a mirror,\" she says. \"Everything gets all wavy.\" He crouches beside her, peering into the pond. \"But it's not really a mirror,\" he says. \"It's just water.\" Lila turns to him, her eyes wide. \"No, it is a mirror. It shows what's under the surface, even if you can't see it.\" He frowns. \"How do you know that?\" She points at a fish darting beneath the surface. \"Look. It's there, isn't it?\" He nods slowly. \"Yeah, I guess it is.\" The pond reflects the sky, the trees, the world around them, and for a moment, it feels like they're not just looking at water\u2014they're looking at something bigger, something true.",
+   "b": "\"Are you sure this is the right way?\" she asks, frowning at the trail markers.  \nHe shrugs. \"It's the only path that leads up the mountain.\"  \nShe glances at the sky. \"It's getting dark. We should have turned back an hour ago.\"  \nHe says nothing, but his eyes are fixed on the trees ahead, where shadows stretch long and thin.  \nShe sighs. \"You know, I used to think the forest was just a place to hike. But now it feels like it's watching us.\"  \nHe doesn't reply, but his silence is louder than any words.  \nAs they walk, the air grows colder, and the trees seem to lean closer, their branches brushing against their shoulders.  \n\"Like a forest that's been waiting for us,\" she says softly, \"just like we've been waiting for something.\"  \nHe finally speaks. \"Maybe we're not lost. Maybe we're just finding our way.\"  \nAnd as the wind picks up, the trees seem to whisper in agreement.",
+   "pid": 29,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "untouched",
+   "i": 7,
+   "j": 45,
+   "v128": null,
+   "v253": 0,
+   "a": "Tessa waited nervously on the cracked sidewalk, her shoes scuffed from hours of walking. The bus would arrive soon, according to Mr. Ellis, her math teacher, who called it \"the best way to reach the science fair after baking those gingerbread men.\"\n\nAs the minute ticked by, she muttered to herself, \"This feels as slow as syrup pouring over ice cream.\" A gentle breeze swept through, swirling leaves in spirals above her head. She squinted into the sunlight, imagining it was the way her teacher compared the brightness to golden honey.\n\nA rattle behind her made her spin around. There, leaning against the fence, was Jordan, a boy with backpack straps slung too high, looking apologetic.\n\n\"Tessa?\" he said, his voice hushed. \"Did you remember the glitter?\"\n\nShe shook her head, gripping her bag tighter. \"Not yet. Where is it?\"",
+   "b": "Beneath the flickering kitchen lights, Mark balanced a jenga tower on the edge of the table. His friend, Sam\u2014she liked the color of hazel\u2014watched, arms crossed. \"I can\u2019t believe you stacked all those on one piece,\" she called. Mark grinned, his knuckles white as he waited for the next block to tilt. The tower wobbled, trembling with each breath. Sam whispered, \"It looks shaky as a tightrope over a pond.\" Suddenly, the top block slipped, sending the whole structure crashing down with a clatter. Mark groaned, but Sam laughed, her voice light. \"Try again,\" she said, nudging him. Mark picked up the first piece, determined to build better this time, his heart thumping with the challenge.",
+   "pid": 30,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "untouched",
+   "i": 40,
+   "j": 45,
+   "v128": 1,
+   "v253": 1,
+   "a": "The sun glints off the edge of the lake, and she tugs at the hem of her shorts, trying to keep her balance on the log. He\u2019s already halfway across, shouting something about the breeze. \u201cIt\u2019s not even wind, it\u2019s just a whisper!\u201d she calls back, but he just laughs, the sound echoing off the trees. She steps forward, careful not to slip, and the log creaks beneath her. The water looks so still, like a mirror, but she knows it\u2019s not safe. He turns around, waving, and she hesitates. Then she takes another step, and the log groans. \u201cDon\u2019t fall!\u201d he shouts, and she feels the rush of the wind, like a wild animal trying to pull her under. She doesn\u2019t look back. She just keeps walking, her feet sliding on the bark, her heart pounding like a drum.",
+   "b": "The wind howled through the trees as she trudged down the muddy path, her boots squelching with every step. He was right behind her, his breath visible in the cold air, his eyes scanning the forest like a hawk looking for prey. She turned sharply, her voice sharp as a knife. \"You're not really lost, are you?\" He hesitated, his hand tightening around the backpack straps. \"I thought I knew the way,\" he said, his voice low. She paused, glancing at the map in her hand, then back at him. \"You're like a compass that\u2019s been knocked off its axis,\" she said, her tone softening. He looked at her, surprised. \"You're not scared?\" he asked. \"Not really,\" she replied. \"But I\u2019d rather not be alone in the woods at night.\" She turned again, and this time, he followed, his steps falling into rhythm with hers.",
+   "pid": 31,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 0,
+   "j": 6,
+   "v128": 0,
+   "v253": 0,
+   "a": "\"Hey, you think we can get away with skipping the last period?\" he asks, kicking a pebble down the sidewalk.  \nShe rolls her eyes. \"You're such a drama queen. It's just a math class. You won't even be there for the test.\"  \nHe grins. \"Exactly. I'll be in the library, reading my favorite book. You know, the one with the dragons and the knights.\"  \nShe sighs, shaking her head. \"You're such a dork.\"  \nHe laughs, and for a moment, the world feels light, like a feather drifting on a breeze.  \nThey split up, heading in opposite directions, and for the first time that day, the sky feels like it might actually break open.",
+   "b": "\"Hey, do you think the sky is bluer today?\" I ask my friend, Mia. She looks up at the clouds, her eyes wide with wonder. \"It's like the sky is holding its breath,\" she says. I laugh, but I can't help but agree. The air feels different, lighter, as if the world has just been painted with fresh colors. We walk past the old oak tree, its branches swaying like the arms of a tired giant. \"Remember when we used to climb it?\" Mia says, her voice soft. I nod, my mind drifting back to those days. \"It's like we're still kids,\" I say, \"even though we're not.\" Mia smiles, and for a moment, the world feels just right.",
+   "pid": 32,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "untouched",
+   "i": 26,
+   "j": 40,
+   "v128": 1,
+   "v253": 1,
+   "a": "The wind howled through the trees as she stood at the edge of the clearing, her fingers twitching around the handle of her flashlight. She had promised not to be scared, but the dark felt alive, crawling up her legs like a spider on a wall. Beside her, he shifted, his voice cutting through the silence. \"You're not the only one out here,\" he said, and she flinched, not because of the words, but because of the way they seemed to echo in the night.  \n\nShe turned to face him, her eyes wide. \"What do you mean?\" she asked, her voice barely louder than the breeze.  \n\nHe didn't answer right away. Instead, he pointed toward the woods, where the trees stood like sentinels, their branches reaching out as if to grab them. \"We're not alone,\" he said again, and for a moment, the world seemed to hold its breath.",
+   "b": "The sun glints off the edge of the lake, and she tugs at the hem of her shorts, trying to keep her balance on the log. He\u2019s already halfway across, shouting something about the breeze. \u201cIt\u2019s not even wind, it\u2019s just a whisper!\u201d she calls back, but he just laughs, the sound echoing off the trees. She steps forward, careful not to slip, and the log creaks beneath her. The water looks so still, like a mirror, but she knows it\u2019s not safe. He turns around, waving, and she hesitates. Then she takes another step, and the log groans. \u201cDon\u2019t fall!\u201d he shouts, and she feels the rush of the wind, like a wild animal trying to pull her under. She doesn\u2019t look back. She just keeps walking, her feet sliding on the bark, her heart pounding like a drum.",
+   "pid": 33,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 4,
+   "j": 44,
+   "v128": null,
+   "v253": 1,
+   "a": "Liam strolls the leafy hall where echoes cling softly to the quiet, whispering the absence of voices. She turns the corner before him, moving deliberately down the other side, hair falling behind like wild tangles in sunlight.\n\n\u201cStill hunting for math class?\u201d her voice carries clearly, laughter mingled with a hint of mischief above her lips.\n\nHe shrugs, his backpack strap tightening around his shoulder as he waits for her answer. \u201cNot really. I can\u2019t help but notice\u2014your handwriting looks like flowing rivers, unlike the sloppy scrawl some people have.\u201d\n\nShe stops in front of him, hands on hips. For a split-second, their sneakers almost meet. Her expression gentleens.\n\n\u201cI rewrite all my work too,\u201d she says, straightening. \"So maybe we're not so different after all.\u201d\n\nThe laughter hanging between them as footsteps part, her as bright as he as uncertain, leaving the murmur of promise behind them, weaving through halls bathed in summer daylight.",
+   "b": "Hersha prowled the sidewalk just before noon, his hands deep in his hoodie sleeves. Every day, it was the same street, bathed in golden morning light\u2014\"almost orange, like a pumpkin lit on fire,\" he thought. When she hurried up, her laughter tinkling above sneakers on the crackling pavement, Hersha didn\u2019t look up. But then her voice sang, \"Morning skate session?\" direct into his side.\n\nHe fished his skateboard from his bag quickly and handed it her with an annoyed grin. \"You\u2019re late,\" he said, trying for humor without turning to really look. She took the board\u2014and in that split second her eyes, blue and brilliant\u2014her cheer shifted. \"Never. I heard the sound of your sneakers first,\" she retorted, carving her feet across a puddle of dew slick as spilled perfume. Hersha followed, feeling sunlight bake the back of his neck and grinning now. Not the same as before, not at all.",
+   "pid": 34,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "current",
+   "i": 20,
+   "j": 24,
+   "v128": null,
+   "v253": 1,
+   "a": "The cafeteria smells of hot fries and old pizza. I sink into a plastic chair, my sneakers squeaking. Over by the window, he stares at the blue sky, hands in his jacket pockets. \u201cSo this is what you do on weekends?\u201d she calls, the words floating across the room like confetti.\n\nHe grins, shaking his head. \u201cNo. Actually, I was hoping to fix my bike. But then I saw you and thought maybe I\u2019d just hang around.\u201d\n\nShe rolls her eyes but smirks. \u201cYou always have a reason.\u201d\n\nI shrug, glancing at my half-eaten sandwich. \u201cWhy not? Besides, you were late to English with me last week.\u201d I say it lightly, but her laugh makes my stomach twist in a better way.\n\n\u201cFine. I missed the class for drama,\u201d she teases, leaning closer so we can hear over the clatter of trays. \u201cBut unlike these fries, drama doesn\u2019t have to sit here until midnight.\u201d\n\nHe laughs then, louder than before, the sound bright as sunlight hitting concrete. For a moment the cafeteria\u2019s chaos fades, and it feels like maybe, just maybe, things could be like this forever. Or at least for now.",
+   "b": "Jesse tenses as she eyes the shimmering pond. \"You sure you don\u2019t see it yet?\" she calls, voice wavering.\n\nHe grins, pushing his glasses up. \"I see something every time I look at water.\" He kneels, cupping his hands in the reeds. \"But this time I think I\u2019ll see it move.\"\n\nA shape flickers at the surface\u2014silver, almost like light spilling through quicksilver. Jesse\u2019s heart races as she whispers, \"It\u2019s like a fish only it doesn\u2019t have bones.\" Her hand trembles, but the creature shimmers and bends toward her, translucent as a window in the morning frost.\n\nShe leans in, voice hushed but thrilled: \"It\u2019s real. Jesse, it\u2019s real.\" He smiles, relief and awe painting his face. The pond pulses, holding what seems to be a second, silent sun for just a moment.",
+   "pid": 35,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "top-p",
+   "i": 6,
+   "j": 32,
+   "v128": 0,
+   "v253": 1,
+   "a": "The wind howled through the trees as she tightened her scarf and pulled the hood over her head. He stood beside her, grinning despite the cold, his breath rising in thin clouds. \"It's like being inside a freezer with a bad temper,\" he said, waving his hands in front of his face. She rolled her eyes, but smiled. They had been hiking for hours, following a trail she had never seen before. The map had said the river was nearby, but the path twisted and turned like a confused snake. She was beginning to wonder if they were going in circles. He tapped the compass, then looked at her. \"It's always like this with you, isn't it?\" he said. She laughed, the sound soft against the wind, and took his hand. \"Maybe it's better than never finding it.\"",
+   "b": "The wind howled through the trees as the rain hammered down, but the girl pressed on, her feet squelching in the mud. She had left her brother in the truck, arguing over the radio about how no one ever listens. He had always been like a storm in a teacup, shouting and waving his hands like he could control the weather. She kept walking, hoping the forest would keep her safe. The trail was unclear, branches sticking out like crooked fingers. Just then, a voice called, \u201cWait! Don\u2019t go off!\u201d The boy emerged from the mist, his eyes wild with worry. She hadn\u2019t thought he'd follow. He was taller now, broader, as stubborn as ever. \u201cYou\u2019re getting lost,\u201d he said, his tone shifting from anger to fear. For the first time, she let him lead the way.",
+   "pid": 36,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 12,
+   "j": 30,
+   "v128": 0,
+   "v253": 1,
+   "a": "He tugs at his collar, his face red, while she adjusts her backpack with a smirk. \"You're late again,\" she says, glancing at the clock. He shrugs. \"Traffic was a nightmare.\" She rolls her eyes. \"Well, you'd better not miss the test or I'll tell the teacher.\" He mutters something about coffee, but she doesn't hear. Instead, she points at the door. \"You're still on probation, remember?\" He sighs, slumping against the wall. \"I know, I know. Just try to be on time, okay?\" She nods, but her smile doesn't reach her eyes. As he turns to leave, she calls out, \"And don't forget\u2014your math homework is due tomorrow.\" He freezes, then groans, \"Like I need another reason to hate this class.\"",
+   "b": "\"Are you sure this is the right way?\" she asks, frowning at the trail markers.  \nHe shrugs. \"It's the only path that leads up the mountain.\"  \nShe glances at the sky. \"It's getting dark. We should have turned back an hour ago.\"  \nHe says nothing, but his eyes are fixed on the trees ahead, where shadows stretch long and thin.  \nShe sighs. \"You know, I used to think the forest was just a place to hike. But now it feels like it's watching us.\"  \nHe doesn't reply, but his silence is louder than any words.  \nAs they walk, the air grows colder, and the trees seem to lean closer, their branches brushing against their shoulders.  \n\"Like a forest that's been waiting for us,\" she says softly, \"just like we've been waiting for something.\"  \nHe finally speaks. \"Maybe we're not lost. Maybe we're just finding our way.\"  \nAnd as the wind picks up, the trees seem to whisper in agreement.",
+   "pid": 37,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "current",
+   "i": 13,
+   "j": 30,
+   "v128": null,
+   "v253": 1,
+   "a": "The classroom lights hum overhead, cold and blinding. She sits by the window, her hands folded, while I doodle in the margin of my notebook. \"If you listen closely,\" she says, voice low, \"you can almost hear the math problems thinking out loud.\"\n\nI raise an eyebrow. \"Hearing math?\" I smirk. She rolls her eyes, then grins. \"Not like music, but kind of like a puzzle shouting at you. Unlike this rain\u2014soft and slow, not the kind that pounds the ground like thunder.\"\n\nShe leans over, her pencil tapping her knuckles. \"Notice how the droplets on my window are just little mirrors\u2014each one a droplet, each one a world.\" I try to imagine it, the smallness, the way the world could be made of so many tiny reflections.\n\nA splash breaks her reverie, and she laughs quietly. \"See? Even the rain wants to be seen.\"",
+   "b": "Shadows flicker across the gym floor as he kicks his sneakers against the bleachers. Down by the lockers, she pushes her backpack up onto her shoulders. \"Bet I can do fifty jumping jacks before you,\" he says, eyes glinting.\n\nShe grins, not challenging. \"You're on. But remember, you're as fast as a startled gecko today!\"\n\nThey start. His breath steams in the chill. She pushes harder, arms slicing through the cold air. Twenty, thirty\u2014her arms shake with excitement, not effort. He's getting tired, legs trembling like willow branches in a storm.\n\n\"Almost done,\" she gasps, pausing.\n\nHe laughs, lungs tight. \"Not even close!\" But on thirty-eight, his knees buckle. She lets him catch her, grinning widely. \"You're like a wind-up toy when you push too hard,\" she teases.\n\nHe breathes deep, grinning back. \"Maybe. But next time, I'll be a cheetah.\"",
+   "pid": 38,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 6,
+   "j": 35,
+   "v128": null,
+   "v253": 1,
+   "a": "\"Riya darted down the old sidewalk, sneakers squeaking as wind caught her hair. On her left, dusk had just begun setting in, shadows stretching tangle-weed over cracked blacktop, making everything look smaller and stranger, she decided.\n\n\u201cA mile left,\" she muttered under her breath, hoping nobody would hear\u2014but still, the words tumbled out anyway.\n\nNear the playground, a flicker of color stood out: her brother Tom waited in the middle of a soccer field, hands on hips, blue t-shirt sticking to his back from sweat. He called to her with a voice rough as gravel, \"You almost late for dinner?\"\n\nShe slowed. \"Almost,\" she whispered, feeling her heart race. The field under the light looked like a spilled watercolor, all colors smeared and blurred at the edges.\n\n\"You can wait five more minutes!\" Riya joked, but as she stepped toward him, she noticed her shadow merging behind herself, growing soft and slow. Maybe even dinner could wait when her time felt so stretched out by half-hour twilight, stretched thin like those faded athletic lines she kept skipping over.\"",
+   "b": "Malia strolled up the ramp to the park bench, humming along beneath the sunny sky. On the far path, Aaron paused, his hands stuffed in his hoodie pockets. \"Could you join me?\" she called out, her voice playful but sure.\n\nHe shot Malia a quick smile before answering, his tone good-natured. \"Let\u2019s make it a point. Life\u2019s pretty quick, aren\u2019t you thinking?\" she said, eyes twinkling as she settled opposite him. Her sneakers tapped a light rhythm on the wood, like the wings of bees busy in a meadow.\n\n\"You ever notice leaves swaying look almost like dancers?\" Aaron started, gazing at the rustling maple. They listened as new music pulsed from that motion beneath the gold-tinged afternoon.\n\nSuddenly, a gust rattled both their names together with the wind in the trees\u2014but neither moved. Malia chuckled, the sound rich and slow, settling in the calm around them.",
+   "pid": 39,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "current",
+   "i": 2,
+   "j": 4,
+   "v128": null,
+   "v253": 0,
+   "a": "Mira slips between the shadows by the library steps. The city hums around her, and every streetlight flickers like a curious insect. \"You're early,\" she calls out, though she doesn't look up from her phone. I jog a little faster, wanting to match her energy even if I can't quite keep up. The air smells of rain and fresh asphalt\u2014a mixture that feels so new it's almost unfamiliar.\n\nShe finally glances over, eyes bright as the streetlamps. \"Sorry,\" she says, but there's no real regret in her voice. Instead, it's like she's already halfway somewhere else. Like her thoughts are drifting on a current, untethered.\n\nJust then, a breeze catches my sleeve and tugs me along with her, whirling us both into a swirl of city life.",
+   "b": "\"The clock ticks, heavy as a stone,\" Kian says, voice echoing across the hallway. He stands near the window, arms folded, looking at the snow swirling past the second floor.  \n\nAcross the room, Elise hunches over her notebook. \"It\u2019s nothing like watching the clock melting,\" she replies, her fingers scratching out numbers. \"It\u2019s more like waiting for a painting to dry.\"  \n\nKian smirks and moves closer. \"But your thoughts are still wet. Like spilled paint.\" She glances up at him, a half-smile forming.  \n\nA bell rings, low and far. \"Maybe that\u2019s the real time,\" Elise muses, as Kian leans back, eyes half-closed. \"Like a river flowing beneath all this waiting.\" The words hang between them, warmer than the winter air.",
+   "pid": 40,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "current",
+   "i": 1,
+   "j": 4,
+   "v128": null,
+   "v253": 0,
+   "a": "Raindrops slap the sidewalk in rhythm with his footsteps. He pushes through the puddles, hands caked with muck. \"You sure you want to go this way?\" the girl calls, her voice echoing between the bricks.\n\nHe grins at her. \"Yeah, the shortcut. Short cuts are never boring\u2014like sneaking through a well-oiled maze.\"\n\nShe pauses at a cracked window, light flickering inside like a hopeful eye. \"Maybe we should just walk,\" she says, but her sneakers already crunch ahead.\n\nHe picks up the pace, feeling the city breathe with each step, wet asphalt giving way beneath the soles of his shoes. \"Race you,\" he shouts, voice high with the thrill of it. She laughs and stretches, taller in the spray.\n\nAhead, their shadows swirl together, twisting into one shape for just a moment\u2014bright, swift as the rain itself.",
+   "b": "\"The clock ticks, heavy as a stone,\" Kian says, voice echoing across the hallway. He stands near the window, arms folded, looking at the snow swirling past the second floor.  \n\nAcross the room, Elise hunches over her notebook. \"It\u2019s nothing like watching the clock melting,\" she replies, her fingers scratching out numbers. \"It\u2019s more like waiting for a painting to dry.\"  \n\nKian smirks and moves closer. \"But your thoughts are still wet. Like spilled paint.\" She glances up at him, a half-smile forming.  \n\nA bell rings, low and far. \"Maybe that\u2019s the real time,\" Elise muses, as Kian leans back, eyes half-closed. \"Like a river flowing beneath all this waiting.\" The words hang between them, warmer than the winter air.",
+   "pid": 41,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 0,
+   "j": 15,
+   "v128": 0,
+   "v253": 1,
+   "a": "\"Hey, you think we can get away with skipping the last period?\" he asks, kicking a pebble down the sidewalk.  \nShe rolls her eyes. \"You're such a drama queen. It's just a math class. You won't even be there for the test.\"  \nHe grins. \"Exactly. I'll be in the library, reading my favorite book. You know, the one with the dragons and the knights.\"  \nShe sighs, shaking her head. \"You're such a dork.\"  \nHe laughs, and for a moment, the world feels light, like a feather drifting on a breeze.  \nThey split up, heading in opposite directions, and for the first time that day, the sky feels like it might actually break open.",
+   "b": "\"Hey, do you think we'll ever find the hidden room?\" asked Mia, peering into the dusty bookcase.  \n\nHer friend, Jake, leans closer. \"It's not like we're the first ones to wonder that,\" he says, brushing off a layer of dust. \"But I've never seen anyone actually find it.\"  \n\nMia's eyes flick to the ceiling. \"It's like the room\u2019s hiding from us, or maybe from everyone.\"  \n\nJake frowns. \"Or maybe it's just waiting for the right person to notice.\"  \n\nThey both freeze as a creak echoes from above.  \n\n\"Did you hear that?\" Mia whispers, her voice tight with excitement.  \n\n\"Like a door opening,\" Jake replies, his voice barely above a breath.  \n\nMia reaches for the bookshelf again, her fingers brushing against a loose panel. With a soft click, it swings open, revealing a narrow staircase leading downward.  \n\n\"Maybe the room isn\u2019t hiding at all,\" Mia says, stepping forward. \"Maybe it\u2019s just waiting for us.\"",
+   "pid": 42,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 26,
+   "j": 46,
+   "v128": null,
+   "v253": 1,
+   "a": "Under red sunlight streaked through blinds, Alex slid sideways across the desk, his shoes sc scraching tiles. The air buzzed quiet, as though it held its breath during a secret moment.\n\n\u201cShe\u2019s definitely not ready yet,\u201d Alex muttered aloud, looking across the crowded hallway where Samantha stood under her locker\u2019s shadow, arms crossed as stubborn as the chairs along the corridor. Each breath of air felt thick between them, warm as the summer heat pressing inside window glass.\n\nHer hair glistened almost gold in the light, not a speck of shade among copper ribbons that tumbled behind her. It coiled loosely around her neck\u2014like autumn leaves spiraling down outside the school gates.\n\nAlex\u2019s pulse tapped rapidly against his collarbone. He tried speaking easier words, but every one landed heavy and slow. \u201cWanna run?\u201d he offered, half whisper, his courage as thin as spider string stretched across the ceiling.\n\nNo answer; Samantha only turned once, shoulders hunched. Then with a soft huff, she crossed her To-do list and slipped it across to him. Between us fluttered space full of hopes\u2014like sunlight through open curtains.",
+   "b": "Sara walks quickly under the pale afternoon sun, the library whispers fading behind her. She thinks, \u201cI\u2019ve found science fiction the best, just like the real thrill of discovery on a rainy day.\u201d In the hall, he is pushing books back on the cart\u2014a tall kid whose hands smel LIKE old paper. Sara almost bumps knees with him.  \n\u201cSorry,\u201d he says with a crooked grin but without slowing down.  \nShe glances sideways up at him, wonder dawning over her face. \u201cHow many new copies did you pick this morning?\u201d  \nHis voice is soft, as if whispering a secret only he owns. \"Nineteen, why?\u201d  \nA laugh bubbles up in her chest. That, she decides, will seem like the kind of lightness even sunless rooms deserve. She pushes forward, heart fluttering with the hope the two will cross paths again and find time to swap secrets before the school bell calls them indoors.",
+   "pid": 43,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "top-p",
+   "i": 31,
+   "j": 35,
+   "v128": 1,
+   "v253": 1,
+   "a": "The wind howled like a wildcat as the rain hammered down, but she didn\u2019t care. She had been waiting here for hours, her feet soaked through, her breath visible in the air. She knew he would come. He always did.  \n\n\"Are you sure you want to do this?\" his voice cracked, like a branch under strain.  \n\nShe turned, her eyes scanning the darkened woods behind him. \"This is the only way,\" she said, her voice steady.  \n\nHe looked away, the storm reflected in his gaze. \"But what if it doesn\u2019t work?\"  \n\n\"It will,\" she whispered, and stepped forward.  \n\nHe followed, the path slick beneath their boots. They hadn\u2019t spoken much since the beginning, but the silence wasn\u2019t awkward\u2014just full.  \n\nThe storm rolled past, and the world felt smaller, like a tiny boat on a vast ocean.",
+   "b": "The wind howled through the trees, making the leaves dance like a hundred tiny flags. She stood at the edge of the parking lot, clutching her backpack, while he lingered near the bleachers, kicking at the dirt. He looked up at her, and for a moment, the world seemed to stop. She took a step forward, then another, her voice trembling. \u201cYou coming?\u201d \n\nHe shook his head, not looking at her. \u201cNah, I\u2019ll just sit and watch.\u201d \n\nShe frowned, then sighed. \u201cOkay. But don\u2019t be mad when I come back.\u201d \n\nHe didn\u2019t answer. Her backpack felt heavier than it should, and the sky turned darker, like a cloud was pressing down on the world. She turned back toward the entrance, leaving him standing there, his shadow stretching longer than the others in the fading light.",
+   "pid": 44,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 16,
+   "j": 41,
+   "v128": 0,
+   "v253": 1,
+   "a": "Mia and her brother Liam are hiking through the forest when they hear a rustle in the bushes. \"It's just a squirrel,\" Liam says, though his voice wavers. Mia, who's always been more brave, steps forward. \"Like a squirrel, but with bigger ears,\" she mutters, though she's not sure what she's comparing. Suddenly, a figure darts between the trees, and both kids freeze. \"It's a raccoon!\" Mia shouts, her voice high and excited. \"As fast as a shadow, but with glitter in its eyes,\" Liam adds, trying to sound clever. The raccoon pauses, eyes locked on them, then darts off. \"Maybe it's just curious,\" Mia says, though her hands are still shaking. Liam nods, and for the first time, they don't argue about who's more daring. Instead, they keep walking, side by side, the forest around them whispering secrets they'll never forget.",
+   "b": "\"Have you seen the new kid?\" she asks, her voice light.  \nHe shrugs, adjusting his backpack. \"Nope. Maybe he\u2019s in the lunchroom.\"  \nShe frowns. \"He was here this morning. I saw him at the copier.\"  \nHe laughs. \"He looked like a lost puppy.\"  \nShe rolls her eyes. \"He\u2019s not a puppy. He\u2019s a bear.\"  \n\"Like a teddy bear?\"  \n\"Like a grizzly. You\u2019d think he\u2019d know how to blend in.\"  \nHe smirks. \"Maybe he\u2019s trying too hard.\"  \nShe glances at the door. \"Or maybe he\u2019s just different.\"  \nHe hesitates. \"Yeah. Maybe he is.\"",
+   "pid": 45,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "untouched",
+   "i": 18,
+   "j": 31,
+   "v128": null,
+   "v253": 1,
+   "a": "\"Jules hurried down the hallway, sneakers tapping softly like rain on a tin roof. He paused in front of Maya, who stood by the window, her fingers twisting around the edge of a notebook. 'I thought you\u2019d already left,' he called, voice echoing slightly in the empty building.\n\nMaya smiled but didn\u2019t look up. 'Not until I finish my notes,' she replied, tone as steady as the school bell. Jules squinted, noticing a shadow stretching across the gym floor, long and thin, like a question mark in the daylight.\n\nHe waited at the edge of her shadow, heart thumping. 'Are you sure you don\u2019t want to come with me to the library?' he asked.\n\nShe finally lifted her gaze, eyes bright with something sharp and gentle. 'Maybe tomorrow,' Maya said. 'Right now, I need to see if this experiment works.' With that, she turned away, her footsteps vanishing, leaving only the silence behind.",
+   "b": "Jasper pushes open the dusty old library door as rain taps against the windows. She whispers, \u201cI hope we\u2019re the only people in here.\u201d Her voice bounces softly off the high shelves. He glances up and smiles, his eyes catching a glint of sunlight through the grime. The air smells like old paper and dust, different from the crowded cafeteria. On a shelf, a stack of yellowed maps is piled beside a tin lamp. The maps look \u201clike weathered sails, drifting in forgotten seas,\u201d he says quietly, tracing one with a finger. She shrugs, tugging her hoodie lower. \u201cMaybe we can find a secret,\u201d she says, her tone bold despite the quiet. They step closer to the maps, hoping for adventure hiding among the lines.",
+   "pid": 46,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 8,
+   "j": 37,
+   "v128": 0,
+   "v253": 0,
+   "a": "The wind howls like a wolf through the trees, and I feel the cold bite my cheeks, said the boy.  \n\nThe old man shivers, his breath visible in the pale morning light. He pokes at the fire with a stick, sending sparks into the sky. \"This isn't the first time we've camped out here,\" he mutters, \"but it sure feels like it.\"  \n\nShe leans closer, eyes wide with wonder. \"Look! The stars are brighter than the ones in the city,\" she says.  \n\nHe shakes his head. \"No, they\u2019re just farther away. Like how the moon seems bigger when it's near the horizon.\"  \n\n\"I don\u2019t think it\u2019s that,\" she argues. \"It feels like the sky is alive.\"  \n\nThe old man smiles. \"Maybe it is. Maybe the stars are watching us.\"",
+   "b": "\"Hey, are you sure this is the right way?\" she asks, squinting at the trail ahead.  \nHe shrugs. \"It's the only path that doesn't lead straight into a thicket of brambles.\"  \nShe lets out a short laugh. \"Well, I guess that's better than getting tangled up like a Christmas wreath.\"  \nThey trudge on, the forest around them whispering secrets in the wind.  \n\"Did you know,\" he says, \"that the oldest trees here are like sentinels, standing guard for centuries?\"  \nShe pauses, brushing a leaf from her shoulder. \"You're starting to sound like a nature guide, not a boy who gets lost on purpose.\"  \nHe grins. \"Maybe I am. Or maybe I just like the way the forest feels when it's quiet, like a lullaby.\"  \nShe smiles, and for a moment, the trees seem to hum along with them.",
+   "pid": 47,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 18,
+   "j": 33,
+   "v128": null,
+   "v253": 0,
+   "a": "\"Joa quivers as a storm rages outside.\"  \nThe rain batters the glass as though trying to make music out of chaos.  \nMira glances up from her notebook and rolls her eyes.  \n\u201cIt\u2019s almost like nature trying not to let anyone have silence,\u201d he says.\n\nTheir backpacks bounce as they walk to the library.  \nWind scours the window\u2014cold like forgotten eggs.  \nShe bites the inside of her cheek and responds, \"At least there\u2019s always a reason for noise here.\"  \n\nHe nudges her with his shoulder, the sound loud above all the hushed words.  \nBoth shrink when laughter bursts from a table not far away.  \nRain fades, but their quickened voices are unstoppable\u2014the kind of rhythm that keeps worries from settling in, any way you try to compare.",
+   "b": "Through golden daylight, Kai pressed his fingers to the fogged window, trying to see the neighbor\u2019s yard below. \"Do you ever feel watched, Sam?\" he muttered. Sam sat on her couch with crossed knees, the silent TV playing the news above. She shrugged, a thread of red ribbon at her neck flashing like a warning. \u201cAll the time,\" she called back, but didn\u2019t sound scared just disappointed. Over by his desk, Kai remembered yesterday's thunderstorm\u2014how electricity flickered in a way like an excited puppy. Suddenly wind throbbed at the windows; Sam\u2019s cat leapt, scattering crumbs like lost stars. He blinked outside. Was that a silhouette moving\u2014someone or nothing, just another shade between dream and the real morning hush.",
+   "pid": 48,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 2,
+   "j": 21,
+   "v128": 0,
+   "v253": 1,
+   "a": "The sun blazes overhead as I trudge through the dusty trail, but it\u2019s not the same as the one who gets to see the view from the top of the hill. I\u2019m not the only one who notices the difference in the air\u2014it\u2019s thick with the scent of pine and the promise of adventure. I\u2019m with my friend, the one who\u2019s always got a plan, and she\u2019s got one now: we\u2019re going to climb the hill, even though it\u2019s the tallest one in the whole town. \"We can do it,\" she says, her voice steady as the wind rustles the trees. I\u2019m not sure I believe her, but I follow her up, step by step, until we\u2019re standing at the peak, the world spread out beneath us like a map we\u2019ve just discovered. It\u2019s not just the view that feels different\u2014it\u2019s the way the air feels lighter, as if we\u2019ve climbed more than just the hill.",
+   "b": "\"Hey, you see that?\" she says, pointing at the sky. \"It looks like a giant jellyfish.\"  \nHe shrugs. \"It's just clouds. You're seeing things.\"  \nBut she keeps staring, her eyes wide as if she might actually catch the creature in the air.  \nThe wind picks up, and the clouds swirl into shapes\u2014tentacles, mouths, a glowing belly.  \n\"Look, it's moving!\" she exclaims, stepping back.  \nHe doesn\u2019t move. \"You\u2019re hallucinating,\" he says, though his voice is quieter now.  \nShe turns to face him, her cheeks flushed. \"No, I\u2019m not. It\u2019s real. I can feel it.\"  \nThe clouds part, revealing a sliver of the moon.  \n\"Maybe it\u2019s just the light,\" he says, trying to sound calm.  \nBut she\u2019s already walking away, her shadow stretching long behind her, like a creature of its own.",
+   "pid": 49,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 1,
+   "j": 12,
+   "v128": 1,
+   "v253": 1,
+   "a": "Lila stands at the edge of the pond, her toes sinking into the muddy bank. She watches the ripples spread across the water. \"It's like looking into a mirror,\" she says. \"Everything gets all wavy.\" He crouches beside her, peering into the pond. \"But it's not really a mirror,\" he says. \"It's just water.\" Lila turns to him, her eyes wide. \"No, it is a mirror. It shows what's under the surface, even if you can't see it.\" He frowns. \"How do you know that?\" She points at a fish darting beneath the surface. \"Look. It's there, isn't it?\" He nods slowly. \"Yeah, I guess it is.\" The pond reflects the sky, the trees, the world around them, and for a moment, it feels like they're not just looking at water\u2014they're looking at something bigger, something true.",
+   "b": "He tugs at his collar, his face red, while she adjusts her backpack with a smirk. \"You're late again,\" she says, glancing at the clock. He shrugs. \"Traffic was a nightmare.\" She rolls her eyes. \"Well, you'd better not miss the test or I'll tell the teacher.\" He mutters something about coffee, but she doesn't hear. Instead, she points at the door. \"You're still on probation, remember?\" He sighs, slumping against the wall. \"I know, I know. Just try to be on time, okay?\" She nods, but her smile doesn't reach her eyes. As he turns to leave, she calls out, \"And don't forget\u2014your math homework is due tomorrow.\" He freezes, then groans, \"Like I need another reason to hate this class.\"",
+   "pid": 50,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 14,
+   "j": 18,
+   "v128": 0,
+   "v253": 1,
+   "a": "The wind howls through the trees like a banshee, and I'm suddenly reminded of why I care about the forest. I whisper to my brother, \"you\u2019re not even trying to be stealthy. you\u2019re just running around making noise.\"\n\nHe grins and slaps the tree trunk, sending a squirrel scurrying up the bark. \"You\u2019re just jealous,\" he says, \"because you're the one who got lost in the first place.\"\n\nI roll my eyes and pull my sweater tighter around my neck. \"I\u2019m not lost. I\u2019m just exploring. You\u2019re the one who decided to take the shortcut through the thicket.\"\n\n\"Exactly,\" he says, \"and now we\u2019re stuck. Maybe we should go back the way we came.\"\n\nI glance at the path we took and sigh. \"Fine. But next time, we take the longer way. I don\u2019t want to be stuck here again.\"\n\nHe laughs, but the sound is quieter now, and I notice the way the trees seem to close in around us, like they're watching.",
+   "b": "The bell rings, and the classroom falls silent. \"Hey, that's not for me,\" I say, eyes widening at the sight of the glowing red light. He leans over, his voice low. \"It's a laser pointer, not a spaceship.\" She snorts, \"Yeah, and this is like a science fair, not a mission to Mars.\" I can't help but laugh, the tension between them easing with every word. As the teacher calls the class to order, I notice he's been studying the same page of notes as me, and she's fidgeting with a pen like it's the most important thing in the world. Just then, the lights flicker, and the room goes dark. \"What was that?\" she whispers, and for the first time, I feel like we're all in this together.",
+   "pid": 51,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 8,
+   "j": 13,
+   "v128": null,
+   "v253": 0,
+   "a": "Niall strides along the shore in sneakers splashing in salty tides, scanning the sky where a pelican dives overhead \"like a black triangle slicing through blue.\" To his right, Maya is balancing stones on flat stones on the pebbles, voice drifting, \"Each one stays until I place the next. It\u2019s kind of impossible\u2014\" she grins suddenly \"\u2014for me not to mess up.\" As another gust swings the sail flag above Niall, he stops, drops one last pebble. Maya sighs, \"Like dominoes,\" flicking her hand; it falls, scattering her whole edifice. Niall laughs suddenly, salt stung on his cheeks. \"I think yours will last longer than mine if the wind picks up.\" She shrugs with a wicked smile, \"We both know who looks forward to trying again.\"",
+   "b": "In the sun-dappled hallway, Maya sprinted with wind pounding her jacket, eager to impress Ethan before class started. She glanced up\u2014he was walking down the adjacent corridor, his books tangled over one shoulder like tangled threads.\n\n\u201cYou nearly tripped yourself,\u201d she shouted playfully, hands planted on her hips.\n\n\u201cNot nearly, Maya,\u201d called back Ethan with a small grin from between pages. \u201cThat was a textbook somersault... like flipping through those ancient cookbooks.\u201d\n\nShe tried to hide her laughter by pretending to scowl. Maya liked how his voice floated through the noise\u2014quiet but certain. Sometimes he sounded as calm as dark water after rain.\n\n\u201cKeep it together,\u201d she said seriously but without any real malice. \u201cMs. Rivera already has trouble seeing desks arranged right?\u201d\n\n\u201cTrue,\u201d Ethan said slowly. \u201cBut maybe you're less predictable than the seating chart in the main office.\u201d\n\nAnymore she wondered if being odd was magic or just messy.",
+   "pid": 52,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 2,
+   "j": 40,
+   "v128": 1,
+   "v253": 1,
+   "a": "The sun blazes overhead as I trudge through the dusty trail, but it\u2019s not the same as the one who gets to see the view from the top of the hill. I\u2019m not the only one who notices the difference in the air\u2014it\u2019s thick with the scent of pine and the promise of adventure. I\u2019m with my friend, the one who\u2019s always got a plan, and she\u2019s got one now: we\u2019re going to climb the hill, even though it\u2019s the tallest one in the whole town. \"We can do it,\" she says, her voice steady as the wind rustles the trees. I\u2019m not sure I believe her, but I follow her up, step by step, until we\u2019re standing at the peak, the world spread out beneath us like a map we\u2019ve just discovered. It\u2019s not just the view that feels different\u2014it\u2019s the way the air feels lighter, as if we\u2019ve climbed more than just the hill.",
+   "b": "The wind howls through the trees, and I feel the cold of the forest floor beneath my sneakers. I\u2019m not used to the smell of moss. I\u2019ve been told I should be in a classroom, but I\u2019m out here with a backpack and a compass, trying to find the way back to the trailhead. \"You\u2019re lost,\" says the girl who just appeared from behind a pine. Her name is Lila, and she\u2019s wearing a red jacket that looks like it\u2019s been through a storm. \"Not lost,\" I say, even though I know I am. \"Just... exploring.\" She smirks, as if she\u2019s heard that before. \"You look like a kid who\u2019s been told not to go into the woods.\" \"And you look like someone who\u2019s been there before,\" I say, and she laughs, the sound like a bell in the wind. \"I\u2019ve been here before,\" she says, \"but not like this.\" \"Then maybe you can help me find my way back,\" I say, and she shrugs. \"Sure. But first, tell me your name.\" I hesitate. \"I\u2019m... not sure I have one.\" She raises an eyebrow. \"Then maybe you should.\"",
+   "pid": 53,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 15,
+   "j": 30,
+   "v128": 0,
+   "v253": 1,
+   "a": "\"Hey, do you think we'll ever find the hidden room?\" asked Mia, peering into the dusty bookcase.  \n\nHer friend, Jake, leans closer. \"It's not like we're the first ones to wonder that,\" he says, brushing off a layer of dust. \"But I've never seen anyone actually find it.\"  \n\nMia's eyes flick to the ceiling. \"It's like the room\u2019s hiding from us, or maybe from everyone.\"  \n\nJake frowns. \"Or maybe it's just waiting for the right person to notice.\"  \n\nThey both freeze as a creak echoes from above.  \n\n\"Did you hear that?\" Mia whispers, her voice tight with excitement.  \n\n\"Like a door opening,\" Jake replies, his voice barely above a breath.  \n\nMia reaches for the bookshelf again, her fingers brushing against a loose panel. With a soft click, it swings open, revealing a narrow staircase leading downward.  \n\n\"Maybe the room isn\u2019t hiding at all,\" Mia says, stepping forward. \"Maybe it\u2019s just waiting for us.\"",
+   "b": "\"Are you sure this is the right way?\" she asks, frowning at the trail markers.  \nHe shrugs. \"It's the only path that leads up the mountain.\"  \nShe glances at the sky. \"It's getting dark. We should have turned back an hour ago.\"  \nHe says nothing, but his eyes are fixed on the trees ahead, where shadows stretch long and thin.  \nShe sighs. \"You know, I used to think the forest was just a place to hike. But now it feels like it's watching us.\"  \nHe doesn't reply, but his silence is louder than any words.  \nAs they walk, the air grows colder, and the trees seem to lean closer, their branches brushing against their shoulders.  \n\"Like a forest that's been waiting for us,\" she says softly, \"just like we've been waiting for something.\"  \nHe finally speaks. \"Maybe we're not lost. Maybe we're just finding our way.\"  \nAnd as the wind picks up, the trees seem to whisper in agreement.",
+   "pid": 54,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "top-p",
+   "i": 4,
+   "j": 8,
+   "v128": 0,
+   "v253": 1,
+   "a": "The wind howls through the empty park, carrying the scent of rain. She leans against the rusted bench, fingers tapping the wooden seat. He approaches slowly, boots squelching on the damp grass.  \n\n\"What's up?\" he asks, glancing at the dark clouds.  \n\nShe shrugs, watching a group of kids laugh nearby. \"Nothing.\"  \n\nHe sits beside her, the silence thick as fog. She counts the cracks in the bench, each one like a fingerprint of time. \"It's weird being here,\" she says, voice soft.  \n\nHe nods, eyes on the horizon. \"Yeah, it's almost as quiet as being alone.\"  \n\nShe looks at him then, surprised. \"You think so?\"  \n\nHis laugh is quiet, like the sound of wind through hollow trees. \"Maybe.\"  \n\nShe rests her head on his shoulder, and for a moment, the world feels small.",
+   "b": "The wind tugs at the edge of my scarf, and I shuffle forward with the other kids, my eyes darting between the old oak tree and the empty field behind it. He walks behind me, keeping his distance, but I can feel his gaze on my back like a shadow following a flame. She\u2019s the one who spoke up, her voice sharp as a blade. \"Are we really doing this?\" she asked, her words cutting through the silence. I shrug, not sure if the tree is worth the risk, but He nods, his expression firm as stone. I glance back at her, surprised by the way her eyes flicker with something I can\u2019t name. She says nothing more, but the silence that follows feels heavier than the snow in the air. We reach the tree and pause, my breath visible in the cold, as if holding it could change what's about to happen.",
+   "pid": 55,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "current",
+   "i": 16,
+   "j": 20,
+   "v128": null,
+   "v253": 1,
+   "a": "Light spills across the kitchen tiles. I swirl salt into the glass of lemonade, murmuring to myself, \"This feels just as fresh as a summer morning.\" He appears at the doorway, sleeves rolled up, a half-finished puzzle in his hands. \"Did you really think you could beat my record time?\" he calls out, not unkind but certainly surprised. I grin and set the lemonade down. \"Maybe I used the wrong pieces this time,\" I reply, fingers tapping along the table\u2019s grain. Outside, cicadas buzz\u2014a sound like the clock in the living room, only louder. Sunlight gleams off his tousled hair like spilled gold. We both laugh, breaking the quiet. The puzzle still waits, but I think we\u2019re ready for it.",
+   "b": "The cafeteria smells of hot fries and old pizza. I sink into a plastic chair, my sneakers squeaking. Over by the window, he stares at the blue sky, hands in his jacket pockets. \u201cSo this is what you do on weekends?\u201d she calls, the words floating across the room like confetti.\n\nHe grins, shaking his head. \u201cNo. Actually, I was hoping to fix my bike. But then I saw you and thought maybe I\u2019d just hang around.\u201d\n\nShe rolls her eyes but smirks. \u201cYou always have a reason.\u201d\n\nI shrug, glancing at my half-eaten sandwich. \u201cWhy not? Besides, you were late to English with me last week.\u201d I say it lightly, but her laugh makes my stomach twist in a better way.\n\n\u201cFine. I missed the class for drama,\u201d she teases, leaning closer so we can hear over the clatter of trays. \u201cBut unlike these fries, drama doesn\u2019t have to sit here until midnight.\u201d\n\nHe laughs then, louder than before, the sound bright as sunlight hitting concrete. For a moment the cafeteria\u2019s chaos fades, and it feels like maybe, just maybe, things could be like this forever. Or at least for now.",
+   "pid": 56,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "current",
+   "i": 17,
+   "j": 36,
+   "v128": null,
+   "v253": 1,
+   "a": "Shadows stretch along the sidewalk as he watches the bus turn the corner. \u201cIt\u2019s still early,\u201d he calls up to her, voice tinged with surprise. She steps from the library, sneakers scuffing the concrete. Rain beads her hair, swirling into the air like bits of shattered glass.\n\nHe lifts his umbrella, hesitating. \u201cIt\u2019s not much bigger than a pancake,\u201d he says, flicking it at her. The water drops from the handle, splashing onto her shoes, and she laughs\u2014a warm sound that ripples across the drab afternoon.\n\n\u201cLike a pancake, huh?\u201d she replies, squinting up at him. \u201cWell, pancakes have syrup. This one has rain.\u201d\n\nHe smiles, uncertain. The clouds part just enough to let sunlight fall through, painting gold strips across the pavement where their shadows meet. For a moment, everything is softer, as if the world had forgotten how to be anything but wet and waiting.",
+   "b": "Mira slips on her shoes beside the soccer net, her laughter echoing through the dusk. \"Why do you always try to kick the ball over the fence?\" he calls from the edge of the grass, his socks rolled to the knee.\n\nShe grins, running a hand through her tangled hair. \"It's more exciting to chase what you almost catch, right?\" The field stretches out in gold, dappled by shadows stretching from the streetlights above. The basketball, unlike the soccer ball, bounces sharp and unpredictable\u2014like lightning flashing across the water.\n\nHe shakes his head and laces his boots. \"Balls are just balls. But you make the game feel different.\" She snorts, kicking the ball now, it rolling toward him, rolling away again. \"That's what it is,\" she says, \"like a puzzle that\u2019s only half-solved.\"\n\nFor a moment, the noise of the city fades, and it's just them and the way the air shivers between them as the ball thuds down.",
+   "pid": 57,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "untouched",
+   "i": 13,
+   "j": 37,
+   "v128": null,
+   "v253": 1,
+   "a": "In the quiet library, Alex scanned the crowded shelves, his sneakers tapping against the old floor. Near him, Mia sorted through the science texts, her fingers flipping pages quietly. The silence was broken when Alex called out, \"Did you see the poster on the back wall? The one with the tiny, glowing robot?\" \n\nShe stopped arranging the books. \"Yeah,\" she said, glancing up, \"it looks like a toy, but the colors are so bright it feels alive.\" \n\nAlex grinned, stepping closer. \"I think it\u2019s like a firefly, but it runs on batteries instead of light.\" \n\nMia laughed softly. \"Then maybe it\u2019s even more exciting.\" \n\nThey both turned to look at the poster again, its image lighting up under the overhead lights. For a moment, neither of them felt alone in the world of science.",
+   "b": "She hurried down the sidewalk, backpack slung over one shoulder. \"Don\u2019t look back,\" he called, his voice echoing between the tall buildings. She hesitated, but the scent of fresh rain hung in the air, cool and invigorating, \"like a clean slate.\" Another voice from the corner\u2014just a whisper\u2014reminded her they were far from alone. She tightened her grip on the straps and stepped forward, heart pounding in her chest. A flock of geese lifted off the pond, wings beating in quick, sharp patterns, \"like a drumline.\" She smiled, imagining herself part of that flight, caught between freedom and the streetlights ahead.",
+   "pid": 58,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 0,
+   "j": 3,
+   "v128": 0,
+   "v253": 1,
+   "a": "\"Hey, you think we can get away with skipping the last period?\" he asks, kicking a pebble down the sidewalk.  \nShe rolls her eyes. \"You're such a drama queen. It's just a math class. You won't even be there for the test.\"  \nHe grins. \"Exactly. I'll be in the library, reading my favorite book. You know, the one with the dragons and the knights.\"  \nShe sighs, shaking her head. \"You're such a dork.\"  \nHe laughs, and for a moment, the world feels light, like a feather drifting on a breeze.  \nThey split up, heading in opposite directions, and for the first time that day, the sky feels like it might actually break open.",
+   "b": "\"I can't believe you're doing this,\" she says, staring at the tall, narrow tunnel ahead. \"It's like trying to fit through a keyhole.\"  \nHe shrugs. \"It's just a little tight. Besides, the other side is totally worth it.\"  \n\nWe've been hiking through the old mining tunnels for what feels like hours, and the air is getting colder, wetter, with every step. The walls are slick with condensation, and the only light comes from our flashlights, which flicker now and then.  \n\n\"Hey,\" he says, \"do you hear that?\"  \n\nThere's a low, echoing hum, like a distant train, but not quite. I stop, heart pounding. \"What is it?\"  \n\nHe doesn't answer. Instead, he shines his light deeper into the tunnel, and I follow, wondering if we're about to find something\u2014or if something's found us.",
+   "pid": 59,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 29,
+   "j": 40,
+   "v128": 1,
+   "v253": 1,
+   "a": "The sun is blaring overhead as I stumble out of the bus stop, my backpack slung over one shoulder. I\u2019m halfway through a bag of chips when I hear a voice behind me. \"Hey, I'm not even sure what you're doing here,\" says the boy next to me, his name is Jack. \"You look like you just stepped out of a science experiment.\" I blink, caught off guard. \"You're the one who looks like a raccoon who took a wrong turn,\" I snap back. \n\nShe\u2019s the one who laughs first, a sound like wind chimes in the afternoon. \"I\u2019m not surprised,\" she says, nudging Jack. \"He\u2019s always been a bit of a dork.\" Jack rolls his eyes, but I can\u2019t help smiling. Something about the way she says it feels like a challenge, and I\u2019m already up for it.",
+   "b": "The wind howls through the trees, and I feel the cold of the forest floor beneath my sneakers. I\u2019m not used to the smell of moss. I\u2019ve been told I should be in a classroom, but I\u2019m out here with a backpack and a compass, trying to find the way back to the trailhead. \"You\u2019re lost,\" says the girl who just appeared from behind a pine. Her name is Lila, and she\u2019s wearing a red jacket that looks like it\u2019s been through a storm. \"Not lost,\" I say, even though I know I am. \"Just... exploring.\" She smirks, as if she\u2019s heard that before. \"You look like a kid who\u2019s been told not to go into the woods.\" \"And you look like someone who\u2019s been there before,\" I say, and she laughs, the sound like a bell in the wind. \"I\u2019ve been here before,\" she says, \"but not like this.\" \"Then maybe you can help me find my way back,\" I say, and she shrugs. \"Sure. But first, tell me your name.\" I hesitate. \"I\u2019m... not sure I have one.\" She raises an eyebrow. \"Then maybe you should.\"",
+   "pid": 60,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 13,
+   "j": 14,
+   "v128": 1,
+   "v253": 1,
+   "a": "The sun is high over the playground as the soccer game begins. I\u2019m he, sprinting down the field, while she, who's playing as the midfielder, shouts something about missing a pass. \"Come on, he's not even trying!\" she says, and I feel the heat of her frustration. I know I'm not trying because I'm still trying to remember how to run without tripping over my own feet. \"He\u2019s like a turtle on a trampoline,\" someone says, and I almost laugh, but the words sting more than I want them to. I don\u2019t know what I'm doing, but I keep running, even when the ball slips from my hands and rolls into the grass. \"He\u2019s not even trying,\" she says again, and I swear I hear her voice as if it\u2019s coming from a different world. I don\u2019t know how to be good at this, but I\u2019ll try, even if I\u2019m like a turtle on a trampoline.",
+   "b": "The wind howls through the trees like a banshee, and I'm suddenly reminded of why I care about the forest. I whisper to my brother, \"you\u2019re not even trying to be stealthy. you\u2019re just running around making noise.\"\n\nHe grins and slaps the tree trunk, sending a squirrel scurrying up the bark. \"You\u2019re just jealous,\" he says, \"because you're the one who got lost in the first place.\"\n\nI roll my eyes and pull my sweater tighter around my neck. \"I\u2019m not lost. I\u2019m just exploring. You\u2019re the one who decided to take the shortcut through the thicket.\"\n\n\"Exactly,\" he says, \"and now we\u2019re stuck. Maybe we should go back the way we came.\"\n\nI glance at the path we took and sigh. \"Fine. But next time, we take the longer way. I don\u2019t want to be stuck here again.\"\n\nHe laughs, but the sound is quieter now, and I notice the way the trees seem to close in around us, like they're watching.",
+   "pid": 61,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 18,
+   "j": 47,
+   "v128": 0,
+   "v253": 0,
+   "a": "The bell rings, and the classroom falls silent. \"Hey, that's not for me,\" I say, eyes widening at the sight of the glowing red light. He leans over, his voice low. \"It's a laser pointer, not a spaceship.\" She snorts, \"Yeah, and this is like a science fair, not a mission to Mars.\" I can't help but laugh, the tension between them easing with every word. As the teacher calls the class to order, I notice he's been studying the same page of notes as me, and she's fidgeting with a pen like it's the most important thing in the world. Just then, the lights flicker, and the room goes dark. \"What was that?\" she whispers, and for the first time, I feel like we're all in this together.",
+   "b": "\"Did you know that clouds can look like animals?\" I ask, pointing at the sky.\n\nHe squints. \"Yeah, but that's just the way the light hits them. It's not like they're actually shaped like raccoons or something.\"\n\nI laugh. \"No, it's not like that at all. It's like they're trying to tell us something.\" \n\nHe shrugs, but I can see the way his eyes follow the shapes. We're both quiet for a while, watching the sky, and I think maybe he's starting to believe me. \n\n\"Maybe they are,\" he says finally. \"Maybe they are.\"",
+   "pid": 62,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "OLMo-3-7B",
+   "arm": "top-p",
+   "i": 21,
+   "j": 23,
+   "v128": null,
+   "v253": 1,
+   "a": "Rafael crouches under the ancient oak, his hands deep in tangled roots. The forest\u2019s shadows stir and curl at her heels as the air feels warmer than a summer evening\u2014almost too warmly still. She whispers, as if the trees themselves will listen, \u201cI didn\u2019t come here to hide\u2014I came looking for answers.\u201d\n\nA faint caw from above breaks her words.\n\nRafael hesitates. She can hear his footsteps approaching. They crunch on last night\u2019s leaves; quiet and restless all together. There\u2019s courage in her voice tonight: \u201cAre you scared too?\u201d When she glances toward him, his eyes steady with wonder\u2014and just a flicker of doubt. \u201cIt was easier in the lighter light,\u201d he says. \u201cNow, everything\u2019s like water under stone.\u201d The woods hush around them. \u201cLet\u2019s move,\u201d she suggests. Step by cautious step, two shadows slide into the deeper dark. There, at the grove\u2019s heart, memory hums in the rustling air.",
+   "b": "Sunlight slanting through kitchen blinds turns the spilled juice bright pink, just like the ribbon Maya left on the old table. He wipes up the sticky spots while she leans against the windowsill, breathing soft. \n\n\"Did you make those apple crumbles today?\" she asks without turning her head. \n\nHe nods and pushes the brown bowl towards her, knuckles scraping the glass. \u201cYou remember my grandma\u2019s recipe, almost like it tastes of harvest festival cookies.\u201d\n\n\u201cI\u2019ve missed those,\u201d she says softly and sniffs.\n\nHe grins from the counter. \"Maybe after we clean you can try the first slice.\"\n\nThey sit side by side now, her chin resting on an open book, his coffee mug warm next to her. Outside, cicadas whine above like drowsy jazz. The kitchen feels lighter, sun pooling on clean linoleum as new stories start to unfold.",
+   "pid": 63,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "untouched",
+   "i": 28,
+   "j": 49,
+   "v128": 1,
+   "v253": 1,
+   "a": "The wind howled like a wolf in the night as the two huddled beneath the old oak tree. She tightened her scarf, her breath visible in the cold air. He adjusted his backpack, his eyes scanning the empty field.  \n\n\"I don't think we should be out here,\" she said, her voice barely audible over the wind.  \n\nHe shrugged, though his hands trembled slightly. \"It's just a little storm. We'll be fine.\"  \n\nShe looked at him, her eyes full of worry. \"You're not even sure where we are.\"  \n\nHe didn't answer. Instead, he pointed toward the distant lights flickering in the distance. \"That's the town. We can walk back.\"  \n\nShe hesitated, then nodded. The storm raged on, but the lights remained steady, like a promise in the dark.",
+   "b": "The wind howled through the trees as she ran, her sneakers slapping against the pavement. He was right behind her, breath coming in short bursts, his jacket flapping like a flag in a storm. \"Wait up!\" he called, his voice echoing between the buildings. She didn\u2019t stop, not even when she felt the sting of rain on her face. She wasn\u2019t sure why she was running\u2014maybe it was the way the sky had turned the color of burnt copper, or maybe it was the memory of the argument that had ended with her slamming the door. \"You don\u2019t even know where you\u2019re going,\" he shouted, but she kept moving, the sound of his footsteps fading into the distance. She turned a corner and saw the empty park where they used to play, the swings creaking like old bones. She stopped then, her chest heaving, and for the first time, she let the rain fall on her without running.",
+   "pid": 64,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "SIMILAR",
+    "consensus": "SIMILAR"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "top-p",
+   "i": 2,
+   "j": 8,
+   "v128": 0,
+   "v253": 1,
+   "a": "The wind howled through the empty playground as she stood alone, her backpack heavy with forgotten dreams. He appeared from behind the rusted jungle gym, his face tilted toward the sky as if he could catch the clouds in his hands. \"You\u2019re still here,\" he said, his voice soft but edged with something that didn\u2019t quite match his calm smile. She shrugged, not sure what to say or how to feel. He had always seemed to move between worlds\u2014present and past, laughter and silence\u2014like a shadow that refused to stay still. \n\nShe kicked at the ground, her boots crunching over fallen leaves. \"You're weird,\" she said, more to fill the silence than anything else. He laughed, a sound like bells clinking in the cold. For a moment, the air felt lighter, as if the world might finally remember how to feel real.",
+   "b": "The wind tugs at the edge of my scarf, and I shuffle forward with the other kids, my eyes darting between the old oak tree and the empty field behind it. He walks behind me, keeping his distance, but I can feel his gaze on my back like a shadow following a flame. She\u2019s the one who spoke up, her voice sharp as a blade. \"Are we really doing this?\" she asked, her words cutting through the silence. I shrug, not sure if the tree is worth the risk, but He nods, his expression firm as stone. I glance back at her, surprised by the way her eyes flicker with something I can\u2019t name. She says nothing more, but the silence that follows feels heavier than the snow in the air. We reach the tree and pause, my breath visible in the cold, as if holding it could change what's about to happen.",
+   "pid": 65,
+   "labels": {
+    "A": "DIFFERENT",
+    "B": "SIMILAR",
+    "consensus": "DIFFERENT"
+   }
+  },
+  {
+   "model": "Qwen3-8B",
+   "arm": "current",
+   "i": 37,
+   "j": 43,
+   "v128": 1,
+   "v253": 1,
+   "a": "\"Hey, are you sure this is the right way?\" she asks, squinting at the trail ahead.  \nHe shrugs. \"It's the only path that doesn't lead straight into a thicket of brambles.\"  \nShe lets out a short laugh. \"Well, I guess that's better than getting tangled up like a Christmas wreath.\"  \nThey trudge on, the forest around them whispering secrets in the wind.  \n\"Did you know,\" he says, \"that the oldest trees here are like sentinels, standing guard for centuries?\"  \nShe pauses, brushing a leaf from her shoulder. \"You're starting to sound like a nature guide, not a boy who gets lost on purpose.\"  \nHe grins. \"Maybe I am. Or maybe I just like the way the forest feels when it's quiet, like a lullaby.\"  \nShe smiles, and for a moment, the trees seem to hum along with them.",
+   "b": "The wind howled through the trees as the sun dips below the horizon, casting golden hues across the field. \"It's like a painting,\" says the guide, though his voice is lost in the rustle of the leaves. He leans against a weathered oak, watching as she traces patterns in the dirt with her toe. \"You ever notice how the light changes every minute?\" he asks, not looking at her. She pauses, then replies, \"It's like the sky\u2019s breathing.\" A flock of birds flutters overhead, their wings slicing the air like scissors. She laughs, a soft sound that blends with the crickets. \"You\u2019re weird,\" he says, but there\u2019s no real teasing in his tone. They sit in silence, the world around them shifting, slow and steady, as if time itself is holding its breath.",
+   "pid": 66,
+   "labels": {
+    "A": "SIMILAR",
+    "B": "DIFFERENT",
+    "consensus": "DIFFERENT"
+   }
+  }
+ ]
+}
