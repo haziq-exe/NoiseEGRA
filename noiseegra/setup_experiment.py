@@ -495,7 +495,8 @@ def _spec_to_run_id(model_name: str, spec: ExperimentSpec) -> str:
                 kind = f"amplify{_float_tag(float(rr))}s{int(kk)}"
             elif kind.startswith(("emph:", "knoise:", "kgrad:", "ksign:", "ropeslow:", "ropeall:",
                                   "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:",
-                                  "kheavy:", "kgauss:", "kplan:", "kflip:")):
+                                  "kheavy:", "kgauss:", "kplan:", "kflip:",
+                                  "opentemp:", "krepel:", "rrepel:", "baseopen:")):
                 head, *vals = kind.split(":")
 
                 def _tag1(v):

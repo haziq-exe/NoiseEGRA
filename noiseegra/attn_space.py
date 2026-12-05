@@ -31,6 +31,8 @@ import torch
 # {"q": size, "k": size, "v": size}; missing or 0 = off.
 ATTN_NOISE: Optional[Dict[str, float]] = None
 ATTN_FADE: int = 32
+# Optional instruction-attention score boost combined with orthogonal steering / noise.
+ATTN_BOOST: float = 0.0
 
 
 def _site(att, which: str):
@@ -111,12 +113,15 @@ def attach(egra, layers: List[int], n_prompt: int, seed: int,
 
 
 def tag() -> str:
-    if not ATTN_NOISE:
-        return ""
     def f(x):
         return (f"{x:g}").replace(".", "p")
-    return "__att" + "".join(f"{w}{f(ATTN_NOISE[w])}" for w in ("q", "k", "v")
-                             if float(ATTN_NOISE.get(w, 0) or 0) > 0) + f"f{int(ATTN_FADE)}"
+    out = ""
+    if ATTN_NOISE:
+        out += "__att" + "".join(f"{w}{f(ATTN_NOISE[w])}" for w in ("q", "k", "v")
+                                 if float(ATTN_NOISE.get(w, 0) or 0) > 0) + f"f{int(ATTN_FADE)}"
+    if float(ATTN_BOOST or 0.0) > 0:
+        out += f"__ab{f(float(ATTN_BOOST))}"
+    return out
 
 
 # --------------------------------------------------------------------------- #

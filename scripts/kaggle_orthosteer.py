@@ -187,6 +187,30 @@ def generate_one(model, spec, mode, story_prompt, seed, max_new_tokens, max_word
                 model, story_prompt, seed, kind, tuple(spec.hidden_layers or ()),
                 max_new_tokens=max_new_tokens, max_words=max_words,
                 temperature=spec.temperature, story_index=story_index)
+        if kind.startswith("opentemp:"):
+            from noiseegra.contrastive_open import generate_with_opentemp
+            return generate_with_opentemp(
+                model, story_prompt, seed, kind,
+                max_new_tokens=max_new_tokens, max_words=max_words,
+                temperature=spec.temperature, story_index=story_index)
+        if kind.startswith("baseopen:"):
+            from noiseegra.contrastive_open import generate_with_baseopen
+            return generate_with_baseopen(
+                model, story_prompt, seed, kind,
+                max_new_tokens=max_new_tokens, max_words=max_words,
+                temperature=spec.temperature, story_index=story_index)
+        if kind.startswith("krepel:"):
+            from noiseegra.repulsion import generate_with_krepel
+            return generate_with_krepel(
+                model, story_prompt, seed, kind, tuple(spec.hidden_layers or ()),
+                max_new_tokens=max_new_tokens, max_words=max_words,
+                temperature=spec.temperature, story_index=story_index)
+        if kind.startswith("rrepel:"):
+            from noiseegra.repulsion import generate_with_rrepel
+            return generate_with_rrepel(
+                model, story_prompt, seed, kind, tuple(spec.hidden_layers or ()),
+                max_new_tokens=max_new_tokens, max_words=max_words,
+                temperature=spec.temperature, story_index=story_index)
         if kind.startswith("think:"):
             from noiseegra.hidden_context import generate_with_noisy_thinking
             parts = kind.split(":")

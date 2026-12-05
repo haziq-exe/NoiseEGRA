@@ -117,3 +117,48 @@ def truncation_warper(*, temperature=1.0, typical_p=None, min_p=None,
         return None
     return TruncationWarper(temperature=temperature, typical_p=typical_p,
                             min_p=min_p, eta_cutoff=eta_cutoff)
+
+
+class OpeningTempWarper(LogitsProcessor):
+    """High temperature (and optional top-p) for the first ``open_tokens``
+    generated tokens only, then plain temperature 1.0 for the rest of the story.
+
+    Rounds 389-390 measured that post-training acts like an effective inverse
+    temperature of 2.3-3.2 specifically over the opening tokens. Applying a
+    raised temperature across the entire story wrecks late-story coherence on
+    models like Llama and OLMo; confining the raised temperature to the opening
+    directly inverts the post-training sharpening without damaging the body.
+    """
+
+    def __init__(self, prompt_len: int, open_temp: float, open_tokens: int, *,
+                 open_top_p: float = 1.0, base_temp: float = 1.0,
+                 filter_value: float = -float("inf")):
+        self.prompt_len = int(prompt_len)
+        self.open_temp = float(open_temp)
+        self.open_tokens = int(open_tokens)
+        self.open_top_p = float(open_top_p)
+        self.base_temp = float(base_temp)
+        self.filter_value = filter_value
+        self.calls = 0
+        self.open_calls = 0
+
+    def __call__(self, input_ids, scores):
+        self.calls += 1
+        step = int(input_ids.shape[-1]) - self.prompt_len
+        if step < self.open_tokens:
+            self.open_calls += 1
+            if self.open_temp != 1.0:
+                scores = scores / self.open_temp
+            if self.open_top_p < 1.0:
+                probs = torch.softmax(scores.float(), dim=-1)
+                sp, idx = probs.sort(dim=-1, descending=True)
+                drop_sorted = (sp.cumsum(dim=-1) - sp) >= self.open_top_p
+                drop_sorted[:, 0] = False
+                remove = torch.zeros_like(drop_sorted)
+                remove.scatter_(1, idx, drop_sorted)
+                scores = scores.masked_fill(remove, self.filter_value)
+            return scores
+        if self.base_temp != 1.0:
+            scores = scores / self.base_temp
+        return scores
+

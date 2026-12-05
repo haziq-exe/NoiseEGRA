@@ -214,8 +214,12 @@ def same_matrix(texts: list, tok, model, torch, device: str, batch: int = 0,
             report.update(pairs=len(pairs), near=len(near), near_flipped=near_flipped,
                           checked=len(sample), checked_flipped=flipped)
     same = np.eye(n, dtype=bool)
+    pmat = np.eye(n, dtype=np.float32)
     for (i, j), p in zip(pairs, probs):
         same[i, j] = same[j, i] = p > THRESHOLD
+        pmat[i, j] = pmat[j, i] = float(p)
+    if report is not None:
+        report["_probs"] = pmat
     return same
 
 
@@ -274,6 +278,10 @@ def interval(a: np.ndarray, b: np.ndarray, seed: int = 1) -> list:
 #  Running                                                                     #
 # --------------------------------------------------------------------------- #
 
+EXTRA_THRESHOLDS: list = []
+SAVE_PROBS: bool = False
+
+
 def score(path: Path, rids: list, limit: int, subsets: int, device: str,
           extra: str = "") -> dict:
     stories = arms(path, extra)
@@ -289,19 +297,45 @@ def score(path: Path, rids: list, limit: int, subsets: int, device: str,
         t0 = time.time()
         rep = {}
         same = same_matrix(kept, tok, model, torch, device, report=rep)
-        out[rid] = {"stories": len(texts), "coherent": len(kept),
-                    "same": same.astype(int).tolist(),
-                    "same_story_share": share_same(same),
-                    "distinct10": distinct_k(same, subsets=subsets),
-                    "precision_check": rep}
-        extra = ""
+        pmat = rep.pop("_probs", None)
+        rec = {"stories": len(texts), "coherent": len(kept),
+               "same": same.astype(int).tolist(),
+               "same_story_share": share_same(same),
+               "distinct10": distinct_k(same, subsets=subsets),
+               "precision_check": rep}
+        if pmat is not None and len(kept) >= 2:
+            iu = np.triu_indices(len(kept), 1)
+            pvals = pmat[iu]
+            rec["mean_pair_prob"] = float(pvals.mean())
+            rec["median_pair_prob"] = float(np.median(pvals))
+            if EXTRA_THRESHOLDS:
+                by_thr = {}
+                for thr in EXTRA_THRESHOLDS:
+                    s_t = pmat > float(thr)
+                    np.fill_diagonal(s_t, True)
+                    by_thr[f"{thr:g}"] = {
+                        "same_story_share": share_same(s_t),
+                        "distinct10": distinct_k(s_t, subsets=subsets),
+                    }
+                rec["by_threshold"] = by_thr
+            if SAVE_PROBS:
+                rec["probs"] = np.round(pmat, 4).tolist()
+        out[rid] = rec
+        extra_txt = ""
         if rep:
-            extra = (f"; half precision rechecked on {rep['near']} pairs near the line "
-                     f"({rep['near_flipped']} changed) and {rep['checked']} others "
-                     f"({rep['checked_flipped']} would have changed)")
+            extra_txt = (f"; half precision rechecked on {rep['near']} pairs near the line "
+                         f"({rep['near_flipped']} changed) and {rep['checked']} others "
+                         f"({rep['checked_flipped']} would have changed)")
+        thr_txt = ""
+        if "by_threshold" in rec:
+            thr_txt = " | " + " ".join(
+                f"@{k}:{v['distinct10']:.2f}" for k, v in rec["by_threshold"].items()
+            )
+        med_txt = (f" (median p={rec['median_pair_prob']:.3f})"
+                   if "median_pair_prob" in rec else "")
         print(f"  judged {rid[-60:]}: {len(kept)} coherent, "
               f"{out[rid]['same_story_share']:.1%} same-story pairs, distinct of 10 "
-              f"{out[rid]['distinct10']:.2f}  ({time.time() - t0:.0f}s{extra})", flush=True)
+              f"{out[rid]['distinct10']:.2f}{med_txt}{thr_txt}  ({time.time() - t0:.0f}s{extra_txt})", flush=True)
     return out
 
 
@@ -318,6 +352,9 @@ def summarise(path: Path, judged: dict) -> dict:
     rows = {}
     for rid, v in judged.items():
         row = {k: v[k] for k in ("stories", "coherent", "same_story_share", "distinct10")}
+        for opt_k in ("mean_pair_prob", "median_pair_prob", "by_threshold"):
+            if opt_k in v:
+                row[opt_k] = v[opt_k]
         row["precision_check"] = v.get("precision_check", {})
         row["label"] = label_run(rid).text
         for name, ref in (("untouched", base), ("top_p", topp)):
@@ -333,19 +370,28 @@ def summarise(path: Path, judged: dict) -> dict:
     name = ("novelty" + (f"_skip{SKIP_WORDS}" if SKIP_WORDS else "")
             + (f"_tok{MAX_TOKENS}" if MAX_TOKENS != 128 else "")
             + ("_open" if WITH_HIDDEN else "") + ".json")
-    (path if path.is_dir() else path.parent).joinpath(name).write_text(
-        json.dumps({"judge": JUDGE, "threshold": THRESHOLD, "tokens": MAX_TOKENS,
-                    "openings_stripped": STRIP_OPENINGS, "skip_words": SKIP_WORDS,
-                    "arms": rows, "pairs": {r: v["same"] for r, v in judged.items()}},
-                   indent=1))
+    payload = {"judge": JUDGE, "threshold": THRESHOLD, "tokens": MAX_TOKENS,
+               "openings_stripped": STRIP_OPENINGS, "skip_words": SKIP_WORDS,
+               "arms": rows, "pairs": {r: v["same"] for r, v in judged.items()}}
+    if SAVE_PROBS:
+        payload["probs"] = {r: v["probs"] for r, v in judged.items() if "probs" in v}
+    out_dir = path if path.is_dir() or not path.suffix else path.parent
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.joinpath(name).write_text(
+        json.dumps(payload, indent=1))
     ci = lambda x: f"{x[0]:+.1%} [{x[1]:+.1%}, {x[2]:+.1%}]"
     cd = lambda x: f"{x[0]:+.2f} [{x[1]:+.2f}, {x[2]:+.2f}]"
     print("\n" + "=" * 100)
-    print("NoveltyBench judge (v1.0 classifier, first 128 tokens), coherent stories only")
+    print(f"NoveltyBench judge (v1.0 classifier, first {MAX_TOKENS} tokens), coherent stories only")
     print("=" * 100)
     for rid, r in rows.items():
+        extra_line = ""
+        if "by_threshold" in r:
+            extra_line = " | " + " ".join(
+                f"@{k}:{v['distinct10']:.2f}" for k, v in r["by_threshold"].items()
+            )
         print(f"{r['label'][:90]}\n    {r['coherent']}/{r['stories']} coherent | same-story pairs "
-              f"{r['same_story_share']:.1%} | distinct of 10 {r['distinct10']:.2f}")
+              f"{r['same_story_share']:.1%} | distinct of 10 {r['distinct10']:.2f}{extra_line}")
         for name in ("untouched", "top_p"):
             if f"same_vs_{name}" in r:
                 print(f"    vs {name:9s} same-story {ci(r[f'same_vs_{name}'])}   "
@@ -354,7 +400,7 @@ def summarise(path: Path, judged: dict) -> dict:
 
 
 def main() -> None:
-    global STRIP_OPENINGS, BATCH, SKIP_WORDS, MAX_TOKENS, WITH_HIDDEN
+    global STRIP_OPENINGS, BATCH, SKIP_WORDS, MAX_TOKENS, WITH_HIDDEN, EXTRA_THRESHOLDS, SAVE_PROBS
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("path")
@@ -377,11 +423,17 @@ def main() -> None:
                          "novelty_skipN.json")
     ap.add_argument("--extra", default="",
                     help="JSON of earlier arms to judge alongside: {\"arms\": {run id: [stories]}}")
+    ap.add_argument("--thresholds", nargs="*", type=float, default=[],
+                    help="also report same-story share and distinct-of-10 at these probability thresholds")
+    ap.add_argument("--save-probs", action="store_true",
+                    help="save full pairwise probability matrices into novelty*.json")
     args = ap.parse_args()
     STRIP_OPENINGS = not args.keep_openings
     BATCH = args.batch
     SKIP_WORDS = max(0, int(args.skip_words))
     WITH_HIDDEN = bool(args.with_hidden)
+    EXTRA_THRESHOLDS = [float(x) for x in (args.thresholds or [])]
+    SAVE_PROBS = bool(args.save_probs)
     if not 1 <= args.max_tokens <= 253:
         raise SystemExit("--max-tokens must be 1-253: two stories share the judge's 512")
     MAX_TOKENS = int(args.max_tokens)
@@ -398,7 +450,9 @@ def main() -> None:
     if args.part:
         i, n = (int(x) for x in args.part.split("/"))
         judged = score(path, rids[i::n], args.limit, args.subsets, device, args.extra)
-        (path if path.is_dir() else path.parent).joinpath(f"novelty_part{i}.json").write_text(
+        pdir = path if path.is_dir() or not path.suffix else path.parent
+        pdir.mkdir(parents=True, exist_ok=True)
+        pdir.joinpath(f"novelty_part{i}.json").write_text(
             json.dumps(judged))
         return
     if gpus > 1:
@@ -410,12 +464,15 @@ def main() -> None:
              *(["--keep-openings"] if args.keep_openings else []),
              "--skip-words", str(args.skip_words), "--batch", str(args.batch),
              "--max-tokens", str(args.max_tokens),
-             *(["--with-hidden"] if args.with_hidden else [])],
+             *(["--with-hidden"] if args.with_hidden else []),
+             *(["--thresholds", *(str(t) for t in EXTRA_THRESHOLDS)] if EXTRA_THRESHOLDS else []),
+             *(["--save-probs"] if SAVE_PROBS else [])],
             env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(i))) for i in range(gpus)]
         codes = [p.wait() for p in procs]
         judged = {}
+        pdir = path if path.is_dir() or not path.suffix else path.parent
         for i in range(gpus):
-            f = (path if path.is_dir() else path.parent) / f"novelty_part{i}.json"
+            f = pdir / f"novelty_part{i}.json"
             if f.is_file():
                 judged.update(json.loads(f.read_text()))
                 f.unlink()

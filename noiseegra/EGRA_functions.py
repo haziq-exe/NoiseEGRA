@@ -163,6 +163,12 @@ class EGRA:
             return next(iter(device_map.values()))
         return next(self.model.parameters()).device
 
+    # When True, explicitly pass top_p=1.0 and top_k=0 whenever they are not
+    # specified, so Hugging Face generate() does not silently inherit a
+    # checkpoint's shipped cut-offs (e.g. Qwen3's top_k=20, top_p=0.8/0.95) or
+    # transformers' default top_k=50.
+    clear_sampling_defaults = False
+
     def _sampling_kwargs(self, do_sample=True, temperature=1.0, top_p=None, top_k=None,
                          typical_p=None, min_p=None, eta_cutoff=None,
                          penalty_alpha=None):
@@ -182,6 +188,12 @@ class EGRA:
         (`noiseegra.decoders`), and this function leaves them out of the keyword
         arguments entirely. The caller then asks for temperature 1.0, because
         the processor applies the temperature itself -- see that module.
+
+        To prevent Hugging Face from silently stacking the checkpoint's shipped
+        top_k / top_p (or transformers' default top_k=50) on top of a custom
+        truncation processor or a pure nucleus baseline, we explicitly pass
+        top_k=0 / top_p=1.0 when those cut-offs are not requested alongside a
+        custom scheme, and also whenever ``clear_sampling_defaults`` is True.
 
         Contrastive search is not sampling: `penalty_alpha` with `top_k` selects
         deterministically, penalising candidates similar to what has already been
@@ -204,10 +216,24 @@ class EGRA:
             handled_here = (typical_p is None and min_p is None
                             and eta_cutoff is None)
             kwargs["temperature"] = temperature if handled_here else 1.0
-            if top_p is not None:
-                kwargs["top_p"] = top_p
-            if top_k is not None:
-                kwargs["top_k"] = top_k
+            clear = bool(getattr(self, "clear_sampling_defaults", False))
+            if not handled_here:
+                # Custom truncation processor owns truncation; disable shipped
+                # top_p and top_k unless the caller asked for them explicitly.
+                kwargs["top_p"] = 1.0 if top_p is None else top_p
+                kwargs["top_k"] = 0 if top_k is None else top_k
+            else:
+                if top_p is not None:
+                    kwargs["top_p"] = top_p
+                    # Pure nucleus sampling must not silently keep shipped top_k.
+                    kwargs["top_k"] = 0 if top_k is None else top_k
+                else:
+                    if clear:
+                        kwargs["top_p"] = 1.0
+                    if top_k is not None:
+                        kwargs["top_k"] = top_k
+                    elif clear:
+                        kwargs["top_k"] = 0
         return kwargs
 
     # Reasoning models emit a <think> block before the answer. Qwen3's chat
@@ -2001,10 +2027,20 @@ class EGRA:
             if shadow and float(getattr(plan, "prompt_fit_tau", 0.0) or 0.0) > 0:
                 fit_base = float(plan.offset_prefill_gain)
                 self._fit_prompt_noise(plan, inputs, shared, fit_base)
-            outputs = self.model.generate(
-                **inputs, max_new_tokens=max_new_tokens + (0 if dd_keep else dd_hidden + dd_extra),
-                **gen_kwargs
-            )
+            boost_b = float(getattr(_as, "ATTN_BOOST", 0.0) or 0.0)
+            if boost_b > 0:
+                n_prompt_b = _prompt_positions(plan, int(inputs["input_ids"].shape[-1]))
+                span_b = _as._instruction_span(self, prompt, chat_text, n_prompt_b)
+                with _as.instruction_boost(boost_b, span_b, n_prompt_b):
+                    outputs = self.model.generate(
+                        **inputs, max_new_tokens=max_new_tokens + (0 if dd_keep else dd_hidden + dd_extra),
+                        **gen_kwargs
+                    )
+            else:
+                outputs = self.model.generate(
+                    **inputs, max_new_tokens=max_new_tokens + (0 if dd_keep else dd_hidden + dd_extra),
+                    **gen_kwargs
+                )
 
         finally:
             if fit_base is not None:

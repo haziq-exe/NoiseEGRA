@@ -1034,6 +1034,14 @@ def main() -> None:
     ap.add_argument("--attn-fade", type=int, default=32,
                     help="with --attn-noise q: full for N written tokens, faded over N more "
                          "(0 = the whole story)")
+    ap.add_argument("--attn-boost", type=float, default=0.0,
+                    help="raise every head's attention score toward the user instruction "
+                         "by this amount during decoding on every orthogonal-steering arm "
+                         "(0 = off; 1.0 = instruction_boost from r360-r367)")
+    ap.add_argument("--full-sampling", action="store_true",
+                    help="explicitly pass top_p=1.0 and top_k=0 whenever they are unset, "
+                         "clearing the checkpoint's shipped cut-offs (e.g. Qwen3's top_k=20, "
+                         "top_p=0.8/0.95) and transformers' default top_k=50")
     ap.add_argument("--amplify-caps", default=None, metavar="MOVE:KL",
                     help="with --amplify: refuse growing steps that move the planning "
                          "state past MOVE x its size or change the first word's chances "
@@ -1535,6 +1543,7 @@ def main() -> None:
         "max_adverbs": args.max_adverbs,
         "min_sensory": args.min_sensory,
         "present_ratio": args.present_ratio,
+        "full_sampling": bool(getattr(args, "full_sampling", False)),
     }
     # A checkpoint written before a setting was recorded does not carry it, and
     # there is no way to know what that run used. Comparing such a key would
@@ -1638,6 +1647,9 @@ def main() -> None:
             from noiseegra import attn_space as _as
             _as.ATTN_NOISE = {w.split(":")[0]: float(w.split(":")[1]) for w in args.attn_noise}
             _as.ATTN_FADE = int(args.attn_fade)
+        if float(getattr(args, "attn_boost", 0.0) or 0.0) > 0:
+            from noiseegra import attn_space as _as_b
+            _as_b.ATTN_BOOST = float(args.attn_boost)
         if getattr(args, "amplify", None):
             from noiseegra import hidden_context as _hc
             parts = args.amplify.split(":")
@@ -1718,6 +1730,9 @@ def main() -> None:
                 )
             print("", flush=True)
             m = build_model(model_id, dtype=dtype_arg, wrapper_for=hf_id)
+            if getattr(args, "full_sampling", False):
+                m.clear_sampling_defaults = True
+                print("  sampling defaults: cleared (top_p=1.0, top_k=0 when unset)")
             if args.thinking != "default":
                 m.enable_thinking = (args.thinking == "on")
                 print(f"  reasoning blocks: {'allowed' if m.enable_thinking else 'off'}")
@@ -2346,7 +2361,8 @@ def main() -> None:
                     ("latent:", "noisy:", "select:", "weights:", "transplant:", "transplantiso:",
                      "amplify:", "premise:", "ampremise:", "aospremise:", "think:", "qsteer:", "vsteer:",
                      "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
-                     "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:", "kplan:", "kflip:")):
+                     "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:", "kplan:", "kflip:",
+                     "opentemp:", "krepel:", "rrepel:", "baseopen:")):
                 raise SystemExit(f"--hidden-context: unknown kind {k!r}")
         made += [dataclasses.replace(base, hidden_context=k,
                                      hidden_tokens=int(args.hidden_tokens),
