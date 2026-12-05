@@ -5285,3 +5285,152 @@ What this shows:
     boost.
 
   Results pending.
+
+## Plot variety re-scored with a blind plot checklist (2026-12-05)
+
+The NoveltyBench judge's "same story" does not mean the same plot on this prompt (previous
+section), so the main settings were re-scored with a measure checked against known answers.
+No new stories were generated.
+
+**Measure.** Pairs of stories written by the same setting are shown blind to a reviewer
+(Sonnet). The reviewer answers four yes/no questions per pair:
+- **Place:** do both take place in the same kind of place?
+- **Activity:** are the characters doing the same kind of thing?
+- **Conflict:** is the central problem or goal the same? A shared mood does not count.
+- **Outcome:** do they end the same way?
+
+The score is the number of plot elements a pair shares, 0 to 4 (lower = more varied plots).
+
+**Setup:**
+- Pairs per setting: 45, drawn from the 50 saved stories. Only stories that pass the
+  coherence checks are used, with headings stripped as for the judge. The same story-seed
+  pairs are used for every setting of a model, so settings are compared pair for pair.
+- Batches: each batch mixes all settings of one model in random order, and story order
+  within each pair is random.
+- Second reviews: 5 pairs per setting are reviewed twice, by different reviewers, with the
+  stories in the opposite order.
+- Controls: 2 same-plot rewrites (eval/judge_check/controls.json) are hidden in every batch.
+- Settings covered: 54 across 9 models (41 batches, 2,782 pair reviews). They are untouched,
+  top-p and the current method on every model, and the four settings of attempts 1-3 on the
+  seven models: opening shift, hidden idea under the shift, plan probes over the whole story,
+  and plan flip at cap 40.
+- The two "shift + ..." arms are left out because of the opening-position bug.
+- Files: eval/plot_review/.
+
+**The measure checks out:**
+- **Controls:** all 82 same-plot rewrites scored 4 of 4.
+- **Agreement:** on the 270 pairs reviewed twice, the reviewers agreed on place 257 times, on
+  activity 257, on conflict 269 and on outcome 266. The count was identical for 243 pairs and
+  within 1 for 268.
+- **Fit with the one-label reviews:** pairs those reviews called different shared 0.19
+  elements on average, similar 1.81, same 4.00.
+- **Why the one-label review was dropped:** one label per pair (same / similar / different)
+  was tried first. Its line between similar and different moved with what else was in the
+  batch. Untouched Qwen3-8B pairs were 4 of 5 "similar" in the first check and 39 of 45
+  "different" here. Nearly everything also came out "different", so it could not separate
+  settings.
+
+In the table, differences whose 95% interval excludes zero are in bold. "Same conflict" is the
+share of pairs with the same central problem. The other columns come from the attempt 1-3
+tables:
+- old judge: distinct of 10 over the whole story;
+- rules broken;
+- quality: blind, paired difference from untouched. Quality for plan probes and the plan flip
+  comes from attempt 3's rating round; untouched's own rating is in brackets.
+
+| model | method | plot elements shared (0-4) | same conflict | vs untouched | vs top-p | old judge, distinct of 10 | rules broken | quality vs untouched | readable /50 |
+|---|---|---|---|---|---|---|---|---|---|
+| **Qwen3-8B** | untouched | 0.36 [0.13, 0.60] | 4% |  | +0.04 [-0.27, +0.38] | 1.00 | 2.08 | - | 50 |
+|  | top-p | 0.31 [0.11, 0.56] | 0% | -0.04 [-0.38, +0.27] |  | 1.00 | 1.86 | - | 50 |
+|  | current method | 0.24 [0.04, 0.47] | 4% | -0.11 [-0.42, +0.22] | -0.07 [-0.38, +0.24] | 1.14 | 1.98 | - | 50 |
+|  | opening shift | 0.53 [0.24, 0.84] | 4% | +0.18 [-0.22, +0.58] | +0.22 [-0.16, +0.60] | 1.00 | 1.60 | - | 50 |
+|  | hidden idea under the shift | 0.24 [0.07, 0.44] | 2% | -0.11 [-0.44, +0.20] | -0.07 [-0.36, +0.22] | 1.00 | 2.06 | - | 50 |
+|  | plan probes, whole story | 0.20 [0.07, 0.36] | 2% | -0.17 [-0.53, +0.15] | -0.05 [-0.33, +0.23] | 1.01 | 2.36 | - | 47 |
+|  | plan flip, cap 40 | 0.16 [0.04, 0.29] | 0% | -0.12 [-0.39, +0.10] | -0.15 [-0.44, +0.12] | 1.17 | 2.16 | - | 47 |
+| **Qwen3-4B** | untouched | 0.60 [0.33, 0.89] | 4% |  | **+0.49 [+0.18, +0.80]** | 1.00 | 1.04 | - | 50 |
+|  | top-p | 0.11 [0.00, 0.29] | 0% | **-0.49 [-0.82, -0.16]** |  | 1.00 | 1.12 | - | 50 |
+|  | opening shift | 0.29 [0.11, 0.51] | 2% | -0.31 [-0.64, +0.04] | +0.18 [-0.09, +0.47] | 1.00 | 1.50 | - | 50 |
+|  | hidden idea under the shift | 0.89 [0.56, 1.24] | 16% | +0.29 [-0.18, +0.76] | **+0.78 [+0.44, +1.16]** | 1.00 | 1.26 | - | 50 |
+|  | plan probes, whole story | 0.18 [0.02, 0.40] | 2% | **-0.42 [-0.80, -0.04]** | +0.07 [-0.18, +0.33] | 1.00 | 1.74 | - | 50 |
+|  | plan flip, cap 40 | 0.09 [0.00, 0.20] | 0% | **-0.49 [-0.82, -0.21]** | -0.05 [-0.23, +0.10] | 1.00 | 1.96 | - | 47 |
+| **Granite-4.2-8B** | untouched | 0.64 [0.38, 0.93] | 7% |  | +0.28 [-0.07, +0.65] | 1.00 | 2.26 | (5.24) | 50 |
+|  | top-p | 0.38 [0.20, 0.58] | 0% | -0.28 [-0.65, +0.07] |  | 1.13 | 1.86 | -0.64 | 48 |
+|  | current method | 0.24 [0.09, 0.42] | 0% | **-0.40 [-0.79, -0.02]** | -0.12 [-0.33, +0.09] | 1.02 | 1.76 | -0.40 | 49 |
+|  | opening shift | 0.36 [0.16, 0.58] | 2% | -0.29 [-0.64, +0.07] | -0.02 [-0.30, +0.30] | 1.04 | 1.70 | +0.26 | 50 |
+|  | hidden idea under the shift | 0.38 [0.16, 0.64] | 2% | -0.12 [-0.64, +0.44] | +0.08 [-0.36, +0.60] | 1.28 | 1.98 | -1.60 | 38 |
+|  | plan probes, whole story | 0.49 [0.27, 0.73] | 2% | +0.00 [-0.39, +0.39] | +0.17 [-0.15, +0.49] | 1.16 | 1.78 | - | 48 |
+|  | plan flip, cap 40 | 0.29 [0.13, 0.44] | 0% | -0.28 [-0.65, +0.07] | -0.12 [-0.40, +0.15] | 1.04 | 2.14 | - | 48 |
+| **OLMo-3-7B** | untouched | 0.31 [0.13, 0.53] | 2% |  | +0.11 [-0.13, +0.38] | 1.13 | 1.48 | (5.22) | 50 |
+|  | top-p | 0.20 [0.07, 0.36] | 0% | -0.11 [-0.36, +0.13] |  | 1.95 | 1.38 | -1.42 | 50 |
+|  | current method | 0.16 [0.02, 0.33] | 0% | -0.16 [-0.40, +0.07] | -0.04 [-0.27, +0.20] | 1.17 | 1.32 | -0.10 | 50 |
+|  | opening shift | 0.09 [0.00, 0.22] | 0% | -0.12 [-0.36, +0.12] | -0.10 [-0.29, +0.10] | 1.85 | 1.74 | -0.46 | 47 |
+|  | hidden idea under the shift | 0.09 [0.00, 0.20] | 0% | **-0.22 [-0.44, -0.02]** | -0.11 [-0.29, +0.07] | 2.99 | 1.36 | -0.40 | 50 |
+|  | plan probes, whole story | 0.11 [0.02, 0.20] | 0% | -0.20 [-0.44, +0.02] | -0.09 [-0.27, +0.07] | 1.65 | 1.36 | - | 50 |
+|  | plan flip, cap 40 | 0.09 [0.00, 0.20] | 0% | -0.22 [-0.47, +0.00] | -0.11 [-0.31, +0.07] | 1.65 | 1.70 | - | 50 |
+| **Llama-3.1-8B** | untouched | 0.13 [0.02, 0.29] | 0% |  | +0.11 [-0.02, +0.27] | 2.69 | 1.28 | (4.62) | 50 |
+|  | top-p | 0.02 [0.00, 0.07] | 0% | -0.11 [-0.27, +0.02] |  | 4.05 | 1.32 | -1.62 | 50 |
+|  | current method | 0.24 [0.04, 0.47] | 2% | +0.11 [-0.11, +0.36] | **+0.22 [+0.02, +0.44]** | 4.09 | 1.22 | +0.28 | 50 |
+|  | opening shift | 0.18 [0.02, 0.40] | 4% | +0.04 [-0.18, +0.31] | +0.16 [-0.02, +0.40] | 5.06 | 1.52 | +0.18 | 50 |
+|  | hidden idea under the shift | 0.09 [0.00, 0.20] | 0% | -0.04 [-0.22, +0.13] | +0.07 [-0.02, +0.20] | 2.24 | 1.28 | +0.08 | 50 |
+|  | plan probes, whole story | 0.27 [0.09, 0.47] | 0% | +0.13 [-0.11, +0.38] | **+0.24 [+0.07, +0.44]** | 2.93 | 1.84 | - | 50 |
+|  | plan flip, cap 40 | 0.07 [0.00, 0.18] | 2% | -0.07 [-0.24, +0.11] | +0.04 [-0.04, +0.16] | 5.51 | 1.74 | -1.14 | 50 |
+| **Llama-3.2-3B** | untouched | 0.18 [0.02, 0.38] | 2% |  | +0.14 [-0.05, +0.36] | 2.80 | 1.60 | (5.18) | 50 |
+|  | top-p | 0.04 [0.00, 0.11] | 0% | -0.14 [-0.36, +0.05] |  | 4.79 | 1.62 | -2.70 | 48 |
+|  | current method | 0.16 [0.02, 0.33] | 2% | -0.02 [-0.29, +0.22] | +0.12 [-0.05, +0.33] | - | - | - | 50 |
+|  | opening shift | 0.20 [0.07, 0.38] | 0% | +0.05 [-0.21, +0.30] | +0.17 [+0.00, +0.36] | 2.36 | 1.67 | -0.86 | 49 |
+|  | hidden idea under the shift | 0.09 [0.00, 0.24] | 2% | -0.10 [-0.36, +0.14] | +0.04 [-0.09, +0.22] | 4.05 | 1.66 | -0.02 | 49 |
+|  | plan probes, whole story | 0.04 [0.00, 0.13] | 0% | -0.13 [-0.36, +0.04] | +0.00 [-0.10, +0.12] | 6.41 | 1.86 | -1.80 | 50 |
+|  | plan flip, cap 40 | 0.04 [0.00, 0.11] | 4% | -0.14 [-0.35, +0.05] | +0.00 [-0.09, +0.09] | 4.34 | 1.84 | - | 48 |
+| **Mistral-Nemo-12B** | untouched | 0.27 [0.11, 0.44] | 0% |  | +0.11 [-0.09, +0.33] | 5.18 | 1.46 | (4.80) | 50 |
+|  | top-p | 0.16 [0.04, 0.29] | 0% | -0.11 [-0.31, +0.09] |  | 4.26 | 1.60 | -0.44 | 50 |
+|  | current method | 0.09 [0.00, 0.20] | 0% | -0.18 [-0.38, +0.02] | -0.07 [-0.22, +0.07] | 5.41 | 1.24 | -1.24 | 50 |
+|  | opening shift | 0.31 [0.09, 0.58] | 4% | +0.00 [-0.33, +0.38] | +0.12 [-0.17, +0.47] | 2.78 | 1.76 | -1.28 | 44 |
+|  | hidden idea under the shift | 0.42 [0.20, 0.69] | 2% | +0.16 [-0.16, +0.47] | **+0.27 [+0.04, +0.51]** | 3.42 | 1.70 | -0.10 | 50 |
+|  | plan probes, whole story | 0.13 [0.02, 0.31] | 2% | -0.07 [-0.29, +0.17] | -0.02 [-0.22, +0.20] | 4.54 | 1.71 | - | 46 |
+|  | plan flip, cap 40 | 0.09 [0.02, 0.18] | 0% | -0.20 [-0.40, +0.00] | +0.00 [-0.17, +0.17] | 6.05 | 1.96 | -1.76 | 43 |
+| **Qwen3-1.7B** | untouched | 0.29 [0.11, 0.51] | 2% |  | +0.07 [-0.18, +0.33] | - | - | - | 50 |
+|  | top-p | 0.22 [0.07, 0.42] | 2% | -0.07 [-0.33, +0.20] |  | - | - | - | 50 |
+|  | current method | 0.02 [0.00, 0.07] | 0% | **-0.29 [-0.54, -0.10]** | **-0.20 [-0.44, -0.02]** | - | - | - | 48 |
+| **Granite-4.0-1B** | untouched | 0.47 [0.22, 0.76] | 7% |  | **+0.42 [+0.16, +0.73]** | - | - | - | 50 |
+|  | top-p | 0.04 [0.00, 0.11] | 0% | **-0.42 [-0.71, -0.16]** |  | - | - | - | 50 |
+|  | current method | 0.42 [0.20, 0.67] | 0% | -0.04 [-0.42, +0.31] | **+0.38 [+0.13, +0.64]** | - | - | - | 50 |
+
+What this shows:
+- **No model writes one plot under this prompt.** Two untouched stories share on average
+  0.13 (Llama-3.1-8B) to 0.64 (Granite-4.2-8B) of the 4 plot elements. The same central
+  conflict appears in 0-7% of untouched pairs. What overlap there is, is mostly the same kind
+  of place (a school hallway, a park), in 4-29% of pairs. The repetition the judge measured
+  is a template: the same register, a "he" and a "she" in a short exchange, a mood, often the
+  same opening line. It is not a repeated plot.
+- **The settings differ little on plot.** The largest gap from untouched is about half an
+  element per pair, and only on the models whose untouched stories overlap most (Qwen3-4B,
+  Granite-4.2-8B, Granite-4.0-1B, Qwen3-8B).
+- **Clearly more varied than untouched:**
+  - top-p on Qwen3-4B and Granite-4.0-1B;
+  - the plan flip and plan probes on Qwen3-4B;
+  - the current method on Granite-4.2-8B and Qwen3-1.7B;
+  - the hidden idea under the shift on OLMo.
+- **Clearly more varied than top-p:** only the current method on Qwen3-1.7B (-0.20).
+- **Clearly less varied than top-p:**
+  - the current method and plan probes on Llama-3.1-8B;
+  - the hidden idea under the shift on Nemo and on Qwen3-4B;
+  - the current method on Granite-4.0-1B.
+- **The old judge's rankings do not carry over to plot.** On Llama-3.1-8B the plan flip scored
+  5.51 distinct of 10 against untouched's 2.69, but its plot overlap (0.07) is no different
+  from untouched's (0.13). On Llama-3.2-3B, plan probes scored 6.41 against 2.80, with plot
+  overlap 0.04 against 0.18 (not significant). The Qwen and Granite-4.2 settings all scored
+  about 1.00 on the judge, while their plots already differed.
+- **For the paper:**
+  - A variety claim has to say which kind of variety it means. Template variety (openings,
+    register, mood) is what the judge measures and what the methods change most. Plot
+    variety, by this measure, is already high without any change, and top-p matches or beats
+    every setting on most models.
+  - The trade-offs in the other columns stand as recorded: rules broken, readable stories and
+    quality.
+- **Limits:**
+  - 45 pairs per setting gives intervals of about plus or minus 0.2-0.3 elements.
+  - The checklist deliberately ignores mood and scene type ("two kids having a tense talk"),
+    which a reader might count as sameness.
+  - All stories were sampled with the models' shipped top-k/top-p cut-offs (code audit
+    above).
+  - One prompt.
