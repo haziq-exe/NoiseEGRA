@@ -5434,3 +5434,151 @@ What this shows:
   - All stories were sampled with the models' shipped top-k/top-p cut-offs (code audit
     above).
   - One prompt.
+
+## Which method adds the most plot variety without breaking the stories (2026-12-05)
+
+The question: of every variety method run on the middle-school prompt, which gives the most
+varied plots on stories that are not broken? Measure: the blind four-question plot checklist
+from the previous section (plot elements shared per pair of stories, 0-4; lower = more varied).
+No new stories were generated.
+
+**Candidates.** All 552 saved story sets on the middle-school prompt were put through the
+coherence checks. Each was then read against the results log. From each model's distinct method
+families, the strongest setting that stayed readable (at least 45 of 50) was kept. Also kept:
+the published baselines run on the small models.
+
+Left out:
+- selection or reranking;
+- methods aimed only at the rules;
+- settings the log records as broken;
+- settings rated about a point or more below untouched;
+- the two "shift + ..." arms (opening-position bug).
+
+That left 52 settings on nine models, added to the 54 already scored.
+
+**Procedure.** As before, with 30 story pairs per setting, the same story-seed pairs as that
+model's untouched and top-p scores, 4 pairs per setting reviewed twice, and 2 rewrite controls
+per batch. Files: eval/plot_review/screen/, build_screen.py, score_screen.py.
+
+**Checks:**
+- **Controls:** all 68 rewrites scored 4 of 4.
+- **Second reviews:** of 208 pairs reviewed twice, 179 gave the same count and 197 were within
+  1.
+- **Consistency with the first round:** 15 untouched and 15 top-p pairs per model were
+  re-reviewed in this round. Of the 270, 233 gave the same count and 266 were within 1, with
+  means of 0.27 in the first round and 0.31 here. So this round and the first can be compared.
+
+**Quality.** The quality column comes from the log's blind ratings (paired difference from
+untouched, 1-10). Settings marked "new" were rated blind for this section, with untouched (and,
+on Qwen3-4B, top-p) shuffled into the same round, 50 stories each. Results of the new ratings:
+- OLMo, hidden random sentence: -0.48 [-0.80, -0.14]; 15 stories rated 1-3, against 6 for
+  untouched.
+- OLMo, noisy hidden opening: -0.66 [-1.02, -0.28]; 22 rated 1-3.
+- Qwen3-4B, flattened alternative first word: -0.34 [-0.58, -0.06]; 3 rated 1-3, against 2.
+- Qwen3-4B, top-p: -1.24 [-1.50, -0.96]; 27 rated 1-3.
+
+In the table, bold differences have a 95% interval that excludes zero. The first column gives
+untouched / top-p plot overlap from the first round. 30 pairs per setting, so intervals are about
+plus or minus 0.2-0.4.
+
+| model (untouched / top-p) | setting | readable /50 | plot elements shared (0-4) | vs untouched | vs top-p | quality vs untouched |
+|---|---|---|---|---|---|---|
+| **Qwen3-8B** (0.36 / 0.31) | hidden random sentence | 47 | 0.07 [0.00, 0.17] | **-0.33 [-0.73, -0.03]** | **-0.30 [-0.63, -0.03]** | -0.72 |
+|  | alternative first word key change, 0.02 for 32 | 50 | 0.13 [0.00, 0.30] | -0.30 [-0.70, +0.07] | -0.23 [-0.60, +0.10] | -0.02 |
+|  | hidden daydream | 48 | 0.17 [0.00, 0.40] | -0.27 [-0.70, +0.13] | -0.20 [-0.57, +0.17] | +0.06 (another round: -0.90 vs current) |
+|  | grown direction decides a hidden idea | 49 | 0.20 [0.03, 0.40] | -0.23 [-0.63, +0.10] | -0.17 [-0.53, +0.20] | -0.60 |
+|  | prompt-key noise 0.5 + rule steering | 49 | 0.20 [0.03, 0.40] | -0.23 [-0.60, +0.10] | -0.17 [-0.57, +0.17] | -0.22 |
+|  | flattened alternative first word, 0.02 for 32 | 48 | 0.23 [0.03, 0.50] | -0.10 [-0.50, +0.30] | -0.10 [-0.50, +0.30] | -0.20 |
+|  | heavy-tailed key noise 1.0 for 16 | 48 | 0.27 [0.10, 0.50] | -0.10 [-0.53, +0.27] | -0.03 [-0.33, +0.23] | +0.10 |
+|  | grown direction, automatic caps | 50 | 0.40 [0.17, 0.70] | -0.03 [-0.53, +0.43] | +0.03 [-0.40, +0.43] | -0.56 |
+|  | per-story weight noise 50% | 50 | 0.57 [0.23, 0.97] | +0.13 [-0.37, +0.63] | +0.20 [-0.30, +0.70] | - |
+|  | grown direction, fixed caps | 48 | 0.77 [0.43, 1.13] | +0.43 [-0.03, +0.90] | **+0.43 [+0.03, +0.83]** | -0.70 |
+| **OLMo-3-7B** (0.31 / 0.20) | hidden random sentence | 50 | 0.00 [0.00, 0.00] | **-0.20 [-0.40, -0.03]** | **-0.13 [-0.27, -0.03]** | -0.48 new (log: -0.58) |
+|  | noisy hidden opening 0.2 | 50 | 0.00 [0.00, 0.00] | **-0.20 [-0.40, -0.03]** | **-0.13 [-0.27, -0.03]** | -0.66 new |
+|  | hidden daydream | 50 | 0.10 [0.00, 0.27] | -0.10 [-0.37, +0.13] | -0.03 [-0.17, +0.10] | -0.88 |
+|  | hidden 32 random words | 50 | 0.10 [0.00, 0.27] | -0.10 [-0.37, +0.13] | -0.03 [-0.20, +0.17] | -0.54 |
+|  | prompt-key noise 0.5 + rule steering | 50 | 0.10 [0.00, 0.27] | -0.10 [-0.37, +0.13] | -0.03 [-0.23, +0.17] | -0.12 |
+|  | per-story weight noise 50% | 50 | 0.10 [0.00, 0.27] | -0.10 [-0.37, +0.13] | -0.03 [-0.20, +0.17] | -0.26 |
+|  | alternative first word key change, 0.03 for 16 | 46 | 0.13 [0.00, 0.30] | -0.17 [-0.40, +0.03] | -0.03 [-0.23, +0.20] | -0.04 |
+|  | real-state key change, 20-nat budget | 50 | 0.14 [0.00, 0.31] | -0.07 [-0.31, +0.17] | +0.00 [-0.17, +0.21] | -0.62 |
+|  | real-state key change 0.02, always on | 50 | 0.20 [0.03, 0.40] | +0.00 [-0.30, +0.27] | +0.07 [-0.13, +0.27] | -0.36 |
+|  | grown direction decides a hidden idea | 50 | 0.30 [0.07, 0.60] | +0.10 [-0.13, +0.33] | +0.17 [-0.07, +0.47] | -0.24 |
+|  | real-state key change 0.04 for 16 | 49 | 0.33 [0.07, 0.67] | +0.13 [-0.23, +0.53] | +0.20 [-0.10, +0.57] | -0.08 |
+|  | key gradient 0.02 | 50 | 0.40 [0.13, 0.73] | +0.20 [-0.13, +0.57] | **+0.27 [+0.03, +0.57]** | -0.20 |
+| **Llama-3.1-8B** (0.13 / 0.02) | hidden daydream | 49 | 0.13 [0.03, 0.27] | +0.00 [-0.23, +0.20] | +0.10 [-0.03, +0.23] | -0.76 vs current |
+|  | current method, steering budget 4.0 | 50 | 0.37 [0.10, 0.73] | +0.23 [-0.03, +0.60] | **+0.33 [+0.03, +0.70]** | -0.58 |
+|  | alternative first word key change, 0.03 for 16 | 50 | 0.37 [0.10, 0.70] | +0.23 [-0.10, +0.60] | **+0.33 [+0.03, +0.67]** | +0.34 |
+|  | flattened alternative first word 0.25 | 48 | 0.37 [0.10, 0.70] | +0.23 [-0.13, +0.60] | **+0.33 [+0.03, +0.67]** | +0.04 |
+| **Granite-4.2-8B** (0.64 / 0.38) | flattened alternative first word 0.5 at 0.03 | 45 | 0.07 [0.00, 0.17] | **-0.57 [-0.93, -0.23]** | **-0.43 [-0.68, -0.21]** | -0.80 |
+|  | flattened alternative first word 0.25 | 50 | 0.10 [0.00, 0.27] | **-0.53 [-0.87, -0.23]** | -0.21 [-0.50, +0.07] | -0.86 |
+|  | alternative first word key change, 0.02 for 32 | 50 | 0.10 [0.00, 0.20] | **-0.53 [-0.90, -0.23]** | -0.21 [-0.46, +0.00] | -0.26 |
+|  | flattened alternative first word 0.5 | 50 | 0.23 [0.07, 0.47] | **-0.40 [-0.80, -0.03]** | -0.11 [-0.43, +0.21] | - |
+| **Mistral-Nemo-12B** (0.27 / 0.16) | plan probes, opening only | 46 | 0.33 [0.10, 0.63] | +0.07 [-0.27, +0.43] | +0.10 [-0.20, +0.40] | - |
+| **Llama-3.2-3B** (0.18 / 0.04) | verbalized sampling | 50 | 0.00 [0.00, 0.00] | -0.20 [-0.47, +0.00] | -0.07 [-0.18, +0.00] | - |
+|  | flattened alternative first word 0.5 | 45 | 0.17 [0.00, 0.37] | -0.03 [-0.37, +0.27] | +0.07 [-0.07, +0.26] | -0.84 |
+|  | min-p 0.1 at 1.5 | 50 | 0.27 [0.07, 0.53] | +0.07 [-0.17, +0.37] | +0.21 [-0.04, +0.54] | - |
+|  | creative prompt | 50 | 0.37 [0.10, 0.70] | +0.17 [-0.23, +0.57] | +0.21 [-0.04, +0.50] | - |
+|  | in-context regeneration (NoveltyBench) | 50 | 0.47 [0.13, 0.90] | +0.27 [-0.07, +0.67] | **+0.43 [+0.07, +0.89]** | - |
+| **Qwen3-4B** (0.60 / 0.11) | flattened alternative first word 0.5 | 50 | 0.10 [0.00, 0.23] | **-0.47 [-0.83, -0.13]** | -0.07 [-0.33, +0.17] | -0.34 new (top-p -1.24 new) |
+|  | plan probes, opening only | 50 | 0.17 [0.03, 0.37] | -0.40 [-0.83, +0.00] | +0.00 [-0.30, +0.27] | - |
+|  | flattened alternative first word 0.25 | 50 | 0.23 [0.03, 0.50] | -0.33 [-0.70, +0.00] | +0.07 [-0.27, +0.40] | - |
+|  | flattened alternative first word 0.5 at 0.03 | 49 | 0.30 [0.03, 0.63] | -0.27 [-0.70, +0.20] | +0.13 [-0.27, +0.53] | - |
+|  | alternative first word key change, 0.02 for 32 | 50 | 0.33 [0.17, 0.53] | -0.23 [-0.70, +0.20] | +0.17 [-0.07, +0.40] | - |
+| **Qwen3-1.7B** (0.29 / 0.22) | B-Trans offset 0.02 + rule steering | 50 | 0.00 [0.00, 0.00] | **-0.37 [-0.67, -0.10]** | **-0.30 [-0.60, -0.07]** | -0.84 |
+|  | front-loaded method, coherence turn | 47 | 0.03 [0.00, 0.10] | **-0.27 [-0.53, -0.03]** | **-0.27 [-0.57, -0.03]** | -0.16 |
+|  | front-loaded method, fixed direction | 48 | 0.07 [0.00, 0.17] | **-0.33 [-0.63, -0.07]** | **-0.23 [-0.50, -0.03]** | -0.18 |
+|  | front-loaded method, anti-resonance turn | 50 | 0.10 [0.00, 0.27] | -0.27 [-0.60, +0.03] | -0.20 [-0.47, +0.07] | -0.44 |
+|  | noise injection (Liu et al.) | 50 | 0.27 [0.07, 0.53] | -0.10 [-0.37, +0.17] | -0.03 [-0.40, +0.33] | +0.04 |
+|  | min-p 0.1 at 1.5 | 50 | 0.27 [0.07, 0.53] | -0.10 [-0.43, +0.20] | -0.03 [-0.40, +0.30] | +0.14 |
+|  | verbalized sampling | 46 | 0.80 [0.33, 1.33] | **+0.57 [+0.07, +1.10]** | +0.50 [-0.13, +1.13] | -0.42 |
+|  | in-context regeneration (NoveltyBench) | 50 | 0.80 [0.30, 1.37] | +0.43 [-0.13, +1.00] | +0.50 [-0.13, +1.17] | -0.50 |
+| **Granite-4.0-1B** (0.47 / 0.04) | min-p 0.1 at 1.5 | 50 | 0.13 [0.00, 0.30] | -0.30 [-0.70, +0.03] | +0.10 [-0.07, +0.27] | - |
+|  | creative prompt | 50 | 0.17 [0.00, 0.40] | -0.27 [-0.70, +0.13] | +0.13 [-0.07, +0.37] | - |
+|  | verbalized sampling | 50 | 0.53 [0.20, 0.93] | +0.10 [-0.43, +0.60] | **+0.50 [+0.17, +0.87]** | - |
+
+**Best setting per model.** Combining both rounds, and counting a setting only if it is readable
+and rated within about half a point of untouched:
+
+| model | untouched plot overlap | best setting at acceptable quality | its overlap | quality | beats top-p on plot? |
+|---|---|---|---|---|---|
+| Qwen3-1.7B | 0.29 | current method (front-loaded noise + fading steering) | 0.02 | -0.01 | yes (-0.20) |
+| Qwen3-4B | 0.60 | flattened alternative first word, 0.02 for 32 | 0.10 | -0.34 | tie (top-p 0.11 at -1.24) |
+| Granite-4.2-8B | 0.64 | alternative first word key change, 0.02 for 32 | 0.10 | -0.26 | no (-0.21, n.s.) |
+| OLMo-3-7B | 0.31 | hidden random sentence / hidden idea under the shift | 0.00 / 0.09 | -0.48 / -0.40 | yes (-0.13) / no |
+| Qwen3-8B | 0.36 | none significant (alternative first word 0.13, -0.30 n.s., quality -0.02) | - | - | - |
+| Llama-3.1-8B | 0.13 | none (untouched already near the floor) | - | - | - |
+| Llama-3.2-3B | 0.18 | none | - | - | - |
+| Mistral-Nemo-12B | 0.27 | none | - | - | - |
+| Granite-4.0-1B | 0.47 | none at known acceptable quality (top-p 0.04, quality not rated) | - | - | - |
+
+What this shows:
+- **No setting is best on every model.** On four of the nine models (Llama-3.1-8B, Llama-3.2-3B,
+  Nemo, Granite-4.0-1B), no readable setting at acceptable quality is clearly more varied than
+  untouched. On three of them, untouched pairs already share 0.13-0.27 of 4 plot elements.
+- **The most consistent of the project's own methods** is the key change toward a sampled
+  alternative first word, removed after the opening (kalt / kaltf).
+  - Where it helps: on the two models whose untouched plots repeat most, Granite-4.2-8B and
+    Qwen3-4B, it cuts plot overlap from about 0.6 to 0.1, at a quality cost of 0.26 and 0.34.
+    That is as much plot variety as top-p, which costs 0.64 and 1.24 on those models.
+  - Where it does not: on Qwen3-8B and OLMo the gain is in the same direction but not
+    significant. On Llama-3.1-8B it is less varied than top-p (+0.33).
+- **The largest plot gains come from hidden text, not from changes inside the model.** A random
+  sentence placed where the reader never sees it, before the story, gives the least plot
+  overlap on both models it was run on, beating top-p on each:
+  - Qwen3-8B: 0.07, quality -0.72.
+  - OLMo: 0.00, quality -0.48, with more weak stories (15 against 6 rated 1-3).
+
+  It is the log's "hidden-context control", not a noise method, and was run on two models only.
+  This agrees with an earlier finding: only text in the reply moves plots.
+- **The current method** is the best setting on Qwen3-1.7B: 0.02, beating untouched and top-p
+  at untouched quality. Its variants (fixed direction, coherence turn) also beat both. It helps
+  on Granite-4.2-8B (0.24, previous section). It does nothing measurable on four models, and on
+  Llama-3.1-8B and Granite-4.0-1B it is less varied than top-p.
+- **No published baseline beats top-p on plot.**
+  - Verbalized sampling and in-context regeneration are less varied than untouched on
+    Qwen3-1.7B (0.80 each against 0.29; verbalized sampling significantly so). They change the
+    wording and keep the plot, as the log said of in-context regeneration.
+  - B-Trans (0.02 offsets with rule steering) reaches 0.00 on Qwen3-1.7B, but at -0.84 quality.
+- **Not included:** the three Qwen3-1.7B runs launched by the second review (r417-r419; opening
+  temperature, base-model opening, repulsion), which were still queued on Kaggle when this was
+  written. Also all methods on prompts other than the middle-school one.
