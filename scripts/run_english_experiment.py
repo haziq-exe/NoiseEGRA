@@ -1645,7 +1645,12 @@ def main() -> None:
         _as0.STEER_PAIRS, _as0.STEER_NAMES = str(PAIR_SETS[args.pairs]), list(args.steer_vectors)
         if getattr(args, "attn_noise", None):
             from noiseegra import attn_space as _as
-            _as.ATTN_NOISE = {w.split(":")[0]: float(w.split(":")[1]) for w in args.attn_noise}
+            _as.ATTN_NOISE = {}
+            for w in args.attn_noise:
+                which, val = w.split(":", 1)
+                vals = [float(x) for x in val.split(",")]
+                # "k:0.5" = one size for every layer; "k:0.1,0.4,..." = one per layer
+                _as.ATTN_NOISE[which] = vals[0] if len(vals) == 1 else vals
             _as.ATTN_FADE = int(args.attn_fade)
         if float(getattr(args, "attn_boost", 0.0) or 0.0) > 0:
             from noiseegra import attn_space as _as_b

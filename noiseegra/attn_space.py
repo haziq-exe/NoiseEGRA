@@ -101,24 +101,38 @@ def attach(egra, layers: List[int], n_prompt: int, seed: int,
             return None
         return hook
 
-    for li in layers:
+    def size_at(which: str, i: int) -> float:
+        # One size for every layer, or a list with one size per layer (in layer order).
+        v = spec.get(which, 0) or 0
+        if isinstance(v, (list, tuple)):
+            return float(v[i]) if i < len(v) else 0.0
+        return float(v)
+
+    for i, li in enumerate(layers):
         att = blocks[int(li)].self_attn
-        if float(spec.get("q", 0) or 0) > 0:
-            handles.append(_site(att, "q").register_forward_hook(q_hook(int(li), float(spec["q"]))))
+        if size_at("q", i) > 0:
+            handles.append(_site(att, "q").register_forward_hook(q_hook(int(li), size_at("q", i))))
         for which in ("k", "v"):
-            if float(spec.get(which, 0) or 0) > 0:
+            if size_at(which, i) > 0:
                 handles.append(_site(att, which).register_forward_hook(
-                    kv_hook(int(li), float(spec[which]), which)))
+                    kv_hook(int(li), size_at(which, i), which)))
     return handles, state
 
 
 def tag() -> str:
     def f(x):
         return (f"{x:g}").replace(".", "p")
+    def g(v):
+        if isinstance(v, (list, tuple)):          # per-layer sizes: a short fingerprint
+            return "L" + format(zlib.crc32(",".join(f"{x:g}" for x in v).encode()) & 0xFFFFFF, "06x")
+        return f(v)
+
+    def on(v):
+        return any(float(x) > 0 for x in v) if isinstance(v, (list, tuple)) else float(v or 0) > 0
     out = ""
     if ATTN_NOISE:
-        out += "__att" + "".join(f"{w}{f(ATTN_NOISE[w])}" for w in ("q", "k", "v")
-                                 if float(ATTN_NOISE.get(w, 0) or 0) > 0) + f"f{int(ATTN_FADE)}"
+        out += "__att" + "".join(f"{w}{g(ATTN_NOISE[w])}" for w in ("q", "k", "v")
+                                 if on(ATTN_NOISE.get(w, 0))) + f"f{int(ATTN_FADE)}"
     if float(ATTN_BOOST or 0.0) > 0:
         out += f"__ab{f(float(ATTN_BOOST))}"
     return out
