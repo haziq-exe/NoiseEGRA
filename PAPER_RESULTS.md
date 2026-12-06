@@ -5582,3 +5582,82 @@ What this shows:
 - **Not included:** the three Qwen3-1.7B runs launched by the second review (r417-r419; opening
   temperature, base-model opening, repulsion), which were still queued on Kaggle when this was
   written. Also all methods on prompts other than the middle-school one.
+
+## The second review's runs: full sampling, opening temperature, base-model opening, repulsion (r417-r419, Qwen3-1.7B)
+
+All three runs are on Qwen3-1.7B, 50 stories per setting, same seeds, middle-school prompt with
+the 6-rule requirement list (`--constraint-set whole`). They compare with each other, not with
+the older Qwen3-1.7B sets. Every setting except "untouched, shipped cut-offs" was sampled
+without the checkpoint's top-k/top-p (`--full-sampling`).
+
+Measures:
+- **Plot:** the blind four-question checklist. 45 pairs for untouched and top-p, 30 for every
+  other setting, on the same story pairs. Controls 20/20; 64 of 72 second reviews gave the same
+  count. Files: eval/plot_review/r417_r419/.
+- **Rules:** mean broken of the 6 scored rules, over all 50 stories.
+- **Quality:** blind 1-10, all rated settings shuffled into one round, paired difference from
+  untouched (full sampling); untouched's own rating in brackets.
+
+Readability excluded five settings (under 45 of 50 readable):
+- opening temperature 2.8 with boost: 44 readable;
+- key repulsion with boost: 44;
+- residual repulsion 0.15: 25;
+- residual repulsion 0.15 with boost: 24;
+- residual repulsion 0.25 with boost: 25.
+
+The residual-repulsion stories are short (103-126 words) and break 2.2-3.5 rules.
+
+In the table, bold differences have a 95% interval that excludes zero.
+
+| setting | readable /50 | plot elements shared (0-4) | vs untouched | vs top-p | rules broken (of 6) | words | quality vs untouched |
+|---|---|---|---|---|---|---|---|
+| untouched, full sampling | 49 | 0.18 | -- | +0.14 | 2.72 | 151 | (4.16) |
+| untouched, shipped cut-offs (top-k 20, top-p 0.95) | 50 | 0.30 | +0.07 | **+0.27** | 2.48 | 145 | - |
+| top-p 0.95 at 1.8, no top-k | 49 | 0.04 | -0.14 | -- | 2.38 | 162 | **-1.02** (35 rated 1-3) |
+| min-p 0.1 at 1.5, no cut-offs | 50 | 0.17 | -0.07 | +0.13 | 2.48 | 148 | - |
+| current method | 49 | 0.07 | -0.17 | +0.03 | 1.90 | 214 | -0.20 (14 rated 1-3; untouched 9) |
+| current method + instruction boost | 50 | 0.07 | -0.17 | +0.03 | 1.84 | 198 | - |
+| current method, early layers 2-9 | 47 | 0.07 | -0.14 | +0.03 | 2.42 | 237 | - |
+| current method, late layers 14-21 | 50 | 0.27 | +0.03 | +0.23 | 1.94 | 165 | - |
+| instruction boost +1 alone | 49 | 0.27 | +0.00 | **+0.23** | 2.66 | 151 | - |
+| opening temperature 2.2 for 24 tokens | 50 | 0.03 | -0.21 | +0.00 | 2.58 | 147 | **-0.76** (28 rated 1-3) |
+| opening temperature 2.8 for 24 tokens | 49 | 0.00 | **-0.23** | -0.03 | 2.52 | 141 | **-1.96** (47 rated 1-3) |
+| opening temperature 2.2 + boost | 50 | 0.03 | **-0.24** | +0.00 | 2.26 | 151 | **-1.16** (39 rated 1-3) |
+| key repulsion from earlier stories | 46 | 0.13 | +0.03 | +0.10 | 2.48 | 163 | - |
+| base-model opening, weight 0.3 | 50 | 0.17 | -0.07 | +0.13 | 2.44 | 149 | - |
+| base-model opening, weight 0.5 | 49 | 0.33 | +0.07 | **+0.30** | 2.44 | 161 | - |
+| base-model opening, weight 0.7 | 49 | 0.27 | +0.03 | **+0.23** | 2.50 | 161 | - |
+| base-model opening 0.5 + boost | 49 | 0.33 | +0.07 | **+0.30** | 2.28 | 150 | - |
+| base-model opening 0.7 + boost | 49 | 0.30 | +0.07 | **+0.27** | 2.56 | 154 | - |
+
+What this shows:
+- **The shipped cut-offs do not cause the sameness on this model.** Untouched without them
+  shares 0.18 plot elements per pair; with top-k 20 and top-p 0.95 it shares 0.30. The
+  difference is not significant. The rules move the other way (2.72 against 2.48 broken).
+  Qwen3-4B, whose shipped top-p is 0.8, was not tested.
+- **The current method is the best trade on this model.**
+  - Plot: 0.07, as varied as clean top-p.
+  - Quality: untouched level (-0.20, not significant), against top-p's -1.02.
+  - Rules: the fewest broken of any setting (1.90 against 2.72).
+  - Its gain over untouched on plot (-0.17) is not significant at 30 pairs.
+  - Its stories run long: 214 words against a 150-word target.
+  - This matches the earlier screen, where the current method was the best setting on
+    Qwen3-1.7B under the cut-offs.
+- **Opening temperature buys top-p's plot variety at top-p's kind of cost.** At 2.2, plot 0.03
+  at -0.76 quality, 28 of 50 rated 1-3. At 2.8 the stories are mostly weak (47 rated 1-3).
+  Adding the boost does not help quality.
+- **No gain from the base-model opening, repulsion or the boost.**
+  - Base-model opening: no plot gain at any weight; at 0.5 and 0.7 it is less varied than
+    top-p.
+  - Key repulsion: no plot gain.
+  - Residual repulsion: breaks half the stories.
+  - Instruction boost alone: changes neither plot nor rules much (2.66 broken).
+- **Layers:** early layers (2-9) give the method's plot variety with more rules broken (2.42)
+  and longer stories (237 words). Late layers (14-21) lose the plot variety (0.27).
+- **The judge's probabilities carry no plot information** (eval/plot_review/judge_vs_plot.py,
+  run r417's saved probabilities against the first round's 270 plot-checked pairs):
+  - rank correlation with shared plot elements: +0.03 at both 128 and 253 tokens;
+  - how well the probability picks out pairs sharing two or more elements: 0.52-0.54, where
+    0.5 is chance.
+
+  No cut-off on that judge can be calibrated to plot.

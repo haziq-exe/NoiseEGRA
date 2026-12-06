@@ -1,0 +1,7822 @@
+{
+ "methods": {
+  "Qwen3-1.7B | untouched, full sampling": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     38
+    ],
+    [
+     15,
+     40
+    ],
+    [
+     1,
+     38
+    ],
+    [
+     36,
+     38
+    ],
+    [
+     5,
+     31
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     19,
+     40
+    ],
+    [
+     7,
+     44
+    ],
+    [
+     28,
+     41
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     5,
+     30
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     1,
+     16
+    ],
+    [
+     5,
+     20
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "=__BASELINE#full"
+   ]
+  },
+  "Qwen3-1.7B | top-p 0.95 at 1.8, no top-k": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     38
+    ],
+    [
+     15,
+     40
+    ],
+    [
+     1,
+     38
+    ],
+    [
+     36,
+     38
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     5,
+     31
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     19,
+     40
+    ],
+    [
+     7,
+     44
+    ],
+    [
+     28,
+     41
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     5,
+     30
+    ],
+    [
+     24,
+     30
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "__BASELINE__temp1p8__topp0p95"
+   ]
+  },
+  "Qwen3-1.7B | untouched, shipped cut-offs": {
+   "readable": 50,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "=__BASELINE#vendor"
+   ]
+  },
+  "Qwen3-1.7B | min-p 0.1 at 1.5, no cut-offs": {
+   "readable": 50,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "__BASELINE__temp1p5__minp0p1"
+   ]
+  },
+  "Qwen3-1.7B | current method, full sampling": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     15,
+     38
+    ],
+    [
+     15,
+     40
+    ],
+    [
+     1,
+     38
+    ],
+    [
+     36,
+     38
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "__envplateau32__tail8__prefill#full"
+   ]
+  },
+  "Qwen3-1.7B | instruction boost +1": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "__HIDDENboost1"
+   ]
+  },
+  "Qwen3-1.7B | opening temperature 2.2 for 24": {
+   "readable": 50,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "__HIDDENopentemp2p2s24s0p95"
+   ]
+  },
+  "Qwen3-1.7B | opening temperature 2.8 for 24": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "__HIDDENopentemp2p8s24s0p95"
+   ]
+  },
+  "Qwen3-1.7B | opening temperature 2.2 + boost": {
+   "readable": 50,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r417-q17b-sampling-eval",
+    "__HIDDENopentemp2p2s24s0p95s1"
+   ]
+  },
+  "Qwen3-1.7B | current method, early layers 2-9": {
+   "readable": 47,
+   "pairs": [
+    [
+     26,
+     32
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     40
+    ],
+    [
+     2,
+     10
+    ]
+   ],
+   "source": [
+    "state",
+    "r418-q17b-repulsion-layers",
+    "#band_early"
+   ]
+  },
+  "Qwen3-1.7B | current method, late layers 14-21": {
+   "readable": 50,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r418-q17b-repulsion-layers",
+    "#band_late"
+   ]
+  },
+  "Qwen3-1.7B | current method + boost": {
+   "readable": 50,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r418-q17b-repulsion-layers",
+    "#boost_method"
+   ]
+  },
+  "Qwen3-1.7B | key repulsion from earlier stories": {
+   "readable": 46,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     38
+    ],
+    [
+     1,
+     38
+    ]
+   ],
+   "source": [
+    "state",
+    "r418-q17b-repulsion-layers",
+    "__HIDDENkrepel24s20"
+   ]
+  },
+  "Qwen3-1.7B | base-model opening 0.3": {
+   "readable": 50,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r419-q17b-baseopen",
+    "__HIDDENbaseopen0p3s24s0p95"
+   ]
+  },
+  "Qwen3-1.7B | base-model opening 0.5": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r419-q17b-baseopen",
+    "__HIDDENbaseopen0p5s24s0p95"
+   ]
+  },
+  "Qwen3-1.7B | base-model opening 0.7": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   "source": [
+    "state",
+    "r419-q17b-baseopen",
+    "__HIDDENbaseopen0p7s24s0p95"
+   ]
+  },
+  "Qwen3-1.7B | base-model opening 0.5 + boost": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "source": [
+    "state",
+    "r419-q17b-baseopen",
+    "__HIDDENbaseopen0p5s24s0p95s1"
+   ]
+  },
+  "Qwen3-1.7B | base-model opening 0.7 + boost": {
+   "readable": 49,
+   "pairs": [
+    [
+     38,
+     41
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     22,
+     49
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     26,
+     49
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     3,
+     39
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     9,
+     40
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     38
+    ]
+   ],
+   "source": [
+    "state",
+    "r419-q17b-baseopen",
+    "__HIDDENbaseopen0p7s24s0p95s1"
+   ]
+  }
+ },
+ "batches": [
+  {
+   "file": "batch00.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 10,
+     "j": 13,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 1,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 24,
+     "j": 31,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 2,
+     "j": 12,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 15,
+     "j": 38,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 13,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 12,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 20,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 1,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 24,
+     "j": 31,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 2,
+     "j": 12,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 18,
+     "j": 33,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 14,
+     "j": 15,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 14,
+     "j": 15,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 3,
+     "j": 39,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 14,
+     "j": 29,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 12,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 4,
+     "j": 9,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    }
+   ]
+  },
+  {
+   "file": "batch01.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 2,
+     "j": 10,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 18,
+     "j": 33,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 14,
+     "j": 48,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 12,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 14,
+     "j": 43,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 4,
+     "j": 7,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 14,
+     "j": 15,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 2,
+     "j": 12,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 2,
+     "j": 12,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 26,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 24,
+     "j": 31,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 9,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 0,
+     "j": 16,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 22,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 9,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 10,
+     "j": 13,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 14,
+     "j": 48,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 0,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    }
+   ]
+  },
+  {
+   "file": "batch02.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 26,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 3,
+     "j": 39,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 24,
+     "j": 31,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 22,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 0,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 14,
+     "j": 15,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 12,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 2,
+     "j": 12,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 1,
+     "j": 38,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 1,
+     "j": 38,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 20,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 4,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 14,
+     "j": 43,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 5,
+     "j": 30,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 12,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 7,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 14,
+     "j": 29,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 3,
+     "j": 8,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 13,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 4,
+     "j": 7,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 22,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 9,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 22,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 4,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 12,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 14,
+     "j": 48,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 20,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    }
+   ]
+  },
+  {
+   "file": "batch03.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 15,
+     "j": 38,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 1,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 15,
+     "j": 38,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 22,
+     "j": 46,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 14,
+     "j": 29,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 4,
+     "j": 7,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 0,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 4,
+     "j": 7,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 4,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 4,
+     "j": 9,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 3,
+     "j": 8,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 16,
+     "j": 34,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 4,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 16,
+     "j": 34,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 2,
+     "j": 12,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 24,
+     "j": 31,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 14,
+     "j": 29,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 18,
+     "j": 33,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    }
+   ]
+  },
+  {
+   "file": "batch04.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 14,
+     "j": 29,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 10,
+     "j": 13,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 22,
+     "j": 46,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 4,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 5,
+     "j": 20,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 2,
+     "j": 12,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 2,
+     "j": 12,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 26,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 1,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 15,
+     "j": 38,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 36,
+     "j": 38,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 10,
+     "j": 13,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 20,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 3,
+     "j": 8,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 9,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 3,
+     "j": 8,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 3,
+     "j": 8,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 36,
+     "j": 38,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 18,
+     "j": 33,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 22,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 16,
+     "j": 34,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 3,
+     "j": 39,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 13,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 14,
+     "j": 43,
+     "first": "b",
+     "review": 1
+    }
+   ]
+  },
+  {
+   "file": "batch05.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 26,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 16,
+     "j": 34,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 2,
+     "j": 12,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 4,
+     "j": 9,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 15,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 12,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 10,
+     "j": 13,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 4,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 4,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 14,
+     "j": 43,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 13,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 16,
+     "j": 34,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 24,
+     "j": 30,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 0,
+     "j": 16,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 4,
+     "j": 7,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 24,
+     "j": 31,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 4,
+     "j": 9,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 4,
+     "j": 7,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 22,
+     "j": 46,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 4,
+     "j": 9,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 3,
+     "j": 8,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 3,
+     "j": 8,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 25,
+     "j": 29,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 26,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    }
+   ]
+  },
+  {
+   "file": "batch06.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 28,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 12,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 4,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 5,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 1,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 24,
+     "j": 30,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 3,
+     "j": 39,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 25,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 2,
+     "j": 12,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 0,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 3,
+     "j": 39,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 14,
+     "j": 15,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 22,
+     "j": 46,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 9,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 2,
+     "j": 12,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 1,
+     "j": 38,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 4,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 20,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 3,
+     "j": 8,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 2,
+     "j": 10,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 9,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    }
+   ]
+  },
+  {
+   "file": "batch07.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 12,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 15,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 9,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 0,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 2,
+     "j": 12,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 4,
+     "j": 7,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 9,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 4,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 22,
+     "j": 46,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 18,
+     "j": 33,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 4,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 5,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 16,
+     "j": 34,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 0,
+     "j": 16,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 1,
+     "j": 16,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 3,
+     "j": 39,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 0,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 4,
+     "j": 7,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 4,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 2,
+     "j": 12,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 12,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    }
+   ]
+  },
+  {
+   "file": "batch08.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 4,
+     "j": 9,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 2,
+     "j": 12,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 28,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 12,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 19,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 14,
+     "j": 15,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 18,
+     "j": 33,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 14,
+     "j": 29,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 13,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 16,
+     "j": 34,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 0,
+     "j": 16,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 9,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 16,
+     "j": 34,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 18,
+     "j": 33,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 13,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 12,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 4,
+     "j": 7,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 18,
+     "j": 33,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 24,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 1,
+     "j": 21,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 22,
+     "j": 46,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 0,
+     "j": 16,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 14,
+     "j": 29,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 5,
+     "j": 30,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 10,
+     "j": 13,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 24,
+     "j": 31,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 20,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 13,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 0,
+     "j": 19,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 3,
+     "j": 39,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 26,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 0,
+     "j": 45,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 3,
+     "j": 39,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 22,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 22,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    }
+   ]
+  },
+  {
+   "file": "batch09.txt",
+   "model": "Qwen3-1.7B",
+   "items": [
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 3,
+     "j": 39,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 4,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 0,
+     "j": 16,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 4,
+     "j": 9,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "min-p 0.1 at 1.5, no cut-offs",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 1,
+     "j": 38,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 1,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 10,
+     "j": 13,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 12,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 4,
+     "j": 9,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 1,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 4,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, late layers 14-21",
+     "i": 26,
+     "j": 49,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 2,
+     "j": 12,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 24,
+     "j": 31,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 12,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 0,
+     "j": 19,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 43,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 36,
+     "j": 38,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 12,
+     "j": 14,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7 + boost",
+     "i": 15,
+     "j": 38,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 1,
+     "j": 21,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 30,
+     "j": 41,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.3",
+     "i": 26,
+     "j": 32,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 0,
+     "j": 16,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 15,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method + boost",
+     "i": 9,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "instruction boost +1",
+     "i": 30,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 22,
+     "j": 49,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 19,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 18,
+     "j": 33,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 14,
+     "j": 43,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 14,
+     "j": 48,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 24,
+     "j": 31,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, shipped cut-offs",
+     "i": 12,
+     "j": 14,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, full sampling",
+     "i": 1,
+     "j": 40,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.8 for 24",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "current method, early layers 2-9",
+     "i": 15,
+     "j": 40,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 7,
+     "j": 44,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "untouched, full sampling",
+     "i": 26,
+     "j": 32,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 0,
+     "j": 45,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "key repulsion from earlier stories",
+     "i": 24,
+     "j": 41,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 20,
+     "j": 45,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 0,
+     "j": 16,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 16,
+     "j": 34,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5",
+     "i": 38,
+     "j": 41,
+     "first": "a",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 for 24",
+     "i": 43,
+     "j": 44,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "opening temperature 2.2 + boost",
+     "i": 38,
+     "j": 41,
+     "first": "b",
+     "review": 2
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.5 + boost",
+     "i": 14,
+     "j": 43,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "base-model opening 0.7",
+     "i": 14,
+     "j": 15,
+     "first": "a",
+     "review": 1
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "method": "top-p 0.95 at 1.8, no top-k",
+     "i": 2,
+     "j": 12,
+     "first": "b",
+     "review": 1
+    },
+    {
+     "model": "control",
+     "method": "rewrite",
+     "i": -1,
+     "j": -1,
+     "first": "a",
+     "review": 1
+    }
+   ]
+  }
+ ]
+}
