@@ -5661,3 +5661,58 @@ What this shows:
     0.5 is chance.
 
   No cut-off on that judge can be calibrated to plot.
+
+## Tuning query, key and value noise with Priority-Constrained Descent (r421-r427, Qwen3-1.7B, 2026-12-08)
+
+Question (from the advisor): treat the sizes of random noise on attention queries, keys and
+values as knobs, and tune them with Priority-Constrained Descent (PCD, arXiv 2606.29521) for
+creativity first, with quality and rules as secondary objectives. Two versions: three knobs,
+and one size per layer (layers 6-13, 24 knobs).
+
+Method: rule steering (budget 2.5) in every setting, full sampling, temperature 1.0. Two rounds
+of settings were generated and scored blind by Haiku (117 settings scored; settings with over 30%
+broken-looking stories were not). Models fitted to those scores gave the optimizers their
+gradients, so PCD was run on fitted models, not on the language model directly. Quality and rules
+were limits: within 0.25 of no noise. Files: eval/qkv_pcd/.
+
+On the fitted models:
+- Held-out variation explained by the three-knob model: quality 0.79, rules 0.66, plot 0.18.
+  Layer detail did not improve plot prediction.
+- PCD and a weighted sum found nearly the same settings, and grid search matched both with three
+  knobs. PCD stayed within the limits in 11 of 12 runs, the weighted sum in 8 of 12. MGDA stayed
+  near no noise or broke the limits.
+
+Confirmation (r427): 100 new stories per setting, scored blind by Sonnet, 180 pairs and 100
+ratings per setting, every reviewer seeing all settings equally.
+
+| setting | query / key / value noise | plot elements shared (of 4) | quality (1-10) | rules broken (of 8) |
+|---|---|---|---|---|
+| no noise | 0 / 0 / 0 | 0.28 | 4.13 | 1.62 |
+| PCD, three knobs | 0 / 0.089 / 0.685 | 0.22 | 3.97 | 1.49 |
+| PCD, per layer | averages 0.216 / 0.108 / 0.379 | 0.13 | 2.94 | 2.10 |
+| the per-layer averages, spread evenly | 0.216 / 0.108 / 0.379 | 0.22 | 3.89 | 1.59 |
+| a good round-2 setting | 0.121 / 0.203 / 0.03 | 0.17 | 3.43 | 1.65 |
+
+Differences from no noise (plot: standard error allowing for pairs that share a story; quality:
+95% interval from resampling stories):
+
+| setting | plot | quality |
+|---|---|---|
+| PCD, three knobs | -0.06 (SE 0.08) | -0.16 [-0.41, 0.08] |
+| PCD, per layer | -0.14 (SE 0.07) | -1.19 [-1.45, -0.94] |
+| per-layer averages, spread evenly | -0.06 (SE 0.07) | -0.24 [-0.48, 0.01] |
+| a good round-2 setting | -0.11 (SE 0.07) | -0.70 [-0.96, -0.44] |
+
+What this shows:
+- **Three knobs is the better version.** Its measured values are inside both limits, but its plot
+  gain is not distinguishable from zero.
+- **The per-layer pick fails.** It was predicted to cost 0.23 quality and cost 1.19, and it breaks
+  0.48 more rules. Its plot gain is about two standard errors with that method, not corrected for
+  the four comparisons, and the more conservative story bootstrap includes zero. The same average
+  noise spread evenly costs 0.24, so concentrating it in a few layers did the damage. Likely
+  cause: the optimizer pushed several layers to the edge of the tested range (1.2), where the
+  fitted model is least reliable.
+- **No setting improved plot variety without a clear quality cost.** An effect of 0.06 needs
+  roughly 1,900 pairs per setting to detect reliably.
+- **Limits:** one model and one prompt; the weighted-sum and grid picks were not generated, so PCD
+  against them is compared only on fitted models.
