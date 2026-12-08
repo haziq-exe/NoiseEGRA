@@ -18,6 +18,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("design"); ap.add_argument("--stories", type=int, default=20)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--story-seed-offset", type=int, default=0, help="fresh stories for a confirmation run")
     a = ap.parse_args()
     d = json.loads(Path(a.design).read_text())
     pts = next(iter(d.values()))
@@ -30,7 +31,8 @@ def main():
             if on:
                 spec.append(f"{w}:" + (",".join(f"{x:g}" for x in v) if isinstance(v, list) else f"{v:g}"))
         cmd = [sys.executable, "-u", str(ROOT / "scripts/run_english_experiment.py"), *BASE,
-               "--stories", str(a.stories), "--out", a.out]
+               "--stories", str(a.stories), "--out", a.out,
+               "--story-seed-offset", str(a.story_seed_offset)]
         if spec:
             cmd += ["--attn-noise", *spec]
         print(f"=== point {n + 1}/{len(pts)}: {' '.join(spec) or 'no noise'}", flush=True)
