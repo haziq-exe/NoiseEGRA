@@ -48,7 +48,7 @@ if __name__=='__main__':
         a=[];b=[];la=[];lb=[]
         for n,q in enumerate([q for q in K['quality'] if who[q['sid']]==w]):
             o=[v for ww,v in tag[q['run'],q['tag']] if ww!=w]; a.append(Q[q['sid']]);b.append(st.mean(o))
-        print(w,'mean',round(st.mean(a),2),'corr with other raters\' setting mean',round(st.correlation(a,b),2),'last25',round(st.correlation(a[50:],b[50:]),2))
+        print(w,'mean',round(st.mean(a),2),'corr with other raters\' setting mean',round(st.correlation(a,b),2),'last25',(round(st.correlation(a[50:],b[50:]),2) if len(a)>51 else '-'))
     json.dump(out,open('table.json','w'))
     S=[o for o in out if o['scored']]
     for o in sorted(S,key=lambda o:-o['quality']): print(o['run'][:4],o['tag'][:26],'|',{w:round(st.mean(o['knobs'][w]),2) for w in 'qkv'},'| shared',round(o['plot'],2),'| q',round(o['quality'],2),'| rules',o['rules'],'| bad',round(o['bad'],2))
