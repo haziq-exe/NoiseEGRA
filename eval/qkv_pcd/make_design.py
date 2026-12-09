@@ -8,6 +8,9 @@ per-layer multiplier uniform on [0, 2]. Split into two halves for two Kaggle acc
 
 Second round (design2_*.json): the first range was too wide for Qwen3-1.7B (key noise above
 about 0.4 broke nearly every story), so Q 0-0.8, K 0-0.3, V 0-0.8, with new points.
+
+Qwen3-4B (design4b_three_*.json): three knobs only, Q 0-0.8, K 0-0.5, V 0-1.0, layers 8-17
+(same relative depth as 6-13 of 28), split in two halves, no noise in each half.
 """
 import json, random
 from pathlib import Path
@@ -37,3 +40,11 @@ def write(prefix, seed):
 write("design", 420)
 HI.update(q=0.8, k=0.3, v=0.8)
 write("design2", 424)
+
+rng = random.Random(4004)
+HI.update(q=0.8, k=0.5, v=1.0)
+pts = lhs(46, rng)
+out = Path(__file__).parent
+for h, part in (("a", pts[:23]), ("b", pts[23:])):
+    json.dump({"three": [{"q": 0.0, "k": 0.0, "v": 0.0}] + part}, open(out / f"design4b_three_{h}.json", "w"), indent=0)
+print("design4b", len(pts), "points + no noise in each half")

@@ -9,7 +9,7 @@ story seeds). A point already written is skipped by the run's own checkpoint.
 import argparse, json, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ["--model", "Qwen3-1.7B", "--layers", "6", "14", "--dtype", "float16", "--task", "generic",
+BASE = ["--task", "generic",
         "--constraint-set", "whole", "--full-sampling", "--suite", "steering", "--steer-budget", "2.5",
         "--tail-sweep", "8", "--shield-vectors", "in_story", "--story-target", "150",
         "--temperature", "1.0", "--no-diversity", "--peek-stories", "0"]
@@ -18,6 +18,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("design"); ap.add_argument("--stories", type=int, default=20)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--model", default="Qwen3-1.7B")
+    ap.add_argument("--layers", nargs=2, default=["6", "14"], metavar=("LO", "HI"))
+    ap.add_argument("--dtype", default="float16")
     ap.add_argument("--story-seed-offset", type=int, default=0, help="fresh stories for a confirmation run")
     a = ap.parse_args()
     d = json.loads(Path(a.design).read_text())
@@ -31,6 +34,7 @@ def main():
             if on:
                 spec.append(f"{w}:" + (",".join(f"{x:g}" for x in v) if isinstance(v, list) else f"{v:g}"))
         cmd = [sys.executable, "-u", str(ROOT / "scripts/run_english_experiment.py"), *BASE,
+               "--model", a.model, "--layers", *a.layers, "--dtype", a.dtype,
                "--stories", str(a.stories), "--out", a.out,
                "--story-seed-offset", str(a.story_seed_offset)]
         if spec:
