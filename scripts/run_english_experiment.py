@@ -1763,8 +1763,13 @@ def main() -> None:
         args.baseline_top_p = None
     if args.baseline_top_k is not None and args.baseline_top_k < 0:
         args.baseline_top_k = None
-    steering_needed = any(name not in ("baseline", "sampling", "references")
-                          for name in suites_req)
+    pcd_qkv_needed = any(
+        str(k).startswith(("pcdkv:", "pcdqkv:"))
+        for k in (getattr(args, "hidden_context", None) or ())
+    )
+    steering_needed = pcd_qkv_needed or any(
+        name not in ("baseline", "sampling", "references") for name in suites_req
+    )
     if getattr(args, "opening", None):
         from noiseegra import EGRA_functions as _ef
         _ef.OPENING.update({"kind": args.opening, "layers": list(layers)})
@@ -1832,6 +1837,10 @@ def main() -> None:
                 print(line)
         vectors.shield = list(args.shield_vectors)
         vectors.shield_rank = int(args.shield_rank)
+        if pcd_qkv_needed:
+            from noiseegra import pcd_qkv as _pq
+            _pq.RULE_STATE["vectors"] = vectors
+            _pq.RULE_STATE["steer_names"] = list(args.steer_vectors)
         if vectors.shield:
             missing = [n for n in vectors.shield if n not in vectors.vectors]
             if missing:
@@ -2367,7 +2376,7 @@ def main() -> None:
                      "amplify:", "premise:", "ampremise:", "aospremise:", "think:", "qsteer:", "vsteer:",
                      "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
                      "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:", "kplan:", "kflip:",
-                     "opentemp:", "krepel:", "rrepel:", "baseopen:")):
+                     "opentemp:", "krepel:", "rrepel:", "baseopen:", "pcdkv:", "pcdqkv:")):
                 raise SystemExit(f"--hidden-context: unknown kind {k!r}")
         made += [dataclasses.replace(base, hidden_context=k,
                                      hidden_tokens=int(args.hidden_tokens),

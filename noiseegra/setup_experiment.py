@@ -496,7 +496,8 @@ def _spec_to_run_id(model_name: str, spec: ExperimentSpec) -> str:
             elif kind.startswith(("emph:", "knoise:", "kgrad:", "ksign:", "ropeslow:", "ropeall:",
                                   "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:",
                                   "kheavy:", "kgauss:", "kplan:", "kflip:",
-                                  "opentemp:", "krepel:", "rrepel:", "baseopen:")):
+                                  "opentemp:", "krepel:", "rrepel:", "baseopen:",
+                                  "pcdkv:", "pcdqkv:")):
                 head, *vals = kind.split(":")
 
                 def _tag1(v):

@@ -211,6 +211,12 @@ def generate_one(model, spec, mode, story_prompt, seed, max_new_tokens, max_word
                 model, story_prompt, seed, kind, tuple(spec.hidden_layers or ()),
                 max_new_tokens=max_new_tokens, max_words=max_words,
                 temperature=spec.temperature, story_index=story_index)
+        if kind.startswith(("pcdkv:", "pcdqkv:")):
+            from noiseegra.pcd_qkv import generate_with_pcd_qkv
+            return generate_with_pcd_qkv(
+                model, story_prompt, seed, kind, tuple(spec.hidden_layers or ()),
+                max_new_tokens=max_new_tokens, max_words=max_words,
+                temperature=spec.temperature, story_index=story_index)
         if kind.startswith("think:"):
             from noiseegra.hidden_context import generate_with_noisy_thinking
             parts = kind.split(":")
