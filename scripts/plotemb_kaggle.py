@@ -47,9 +47,17 @@ def rewrite_shard(k):
             J=jobs[b:b+a.batch]
             msgs=[[{'role':'user','content':PROMPTS[kind].format(story=x['story'],first=first_sentence(x['story']),n=len(x['story'].split()))}] for x,kind in J]
             txt=[tok.apply_chat_template(m,tokenize=False,add_generation_prompt=True,enable_thinking=False) for m in msgs]
-            enc=tok(txt,return_tensors='pt',padding=True).to(mdl.device)
-            with torch.no_grad(): g=mdl.generate(**enc,max_new_tokens=420,do_sample=True,temperature=0.7,top_p=0.9,pad_token_id=tok.eos_token_id)
-            outs=tok.batch_decode(g[:,enc['input_ids'].shape[1]:],skip_special_tokens=True)
+            def gen(tx):
+                # halve the batch on out-of-memory rather than lose the shard
+                enc=tok(tx,return_tensors='pt',padding=True).to(mdl.device)
+                try:
+                    with torch.no_grad(): g=mdl.generate(**enc,max_new_tokens=420,do_sample=True,temperature=0.7,top_p=0.9,pad_token_id=tok.eos_token_id)
+                    return tok.batch_decode(g[:,enc['input_ids'].shape[1]:],skip_special_tokens=True)
+                except torch.OutOfMemoryError:
+                    del enc; torch.cuda.empty_cache()
+                    if len(tx)==1: raise
+                    h_=len(tx)//2; return gen(tx[:h_])+gen(tx[h_:])
+            outs=gen(txt)
             for (x,kind),o in zip(J,outs): h.write(json.dumps(dict(id=f"{x['id']}|{kind}",text=clean(o)))+'\n')
             h.flush(); print(f'shard {k}: {b+len(J)}/{len(jobs)}  {time.time()-t0:.0f}s',flush=True)
 
@@ -77,6 +85,7 @@ print('usable triplets',{k:len(v) for k,v in T.items()},'of',len(RW),flush=True)
 json.dump(T,open(OUT/'triplets.json','w'))
 
 # ---- 2. train ---------------------------------------------------------------
+os.environ['CUDA_VISIBLE_DEVICES']='0'  # one GPU: DataParallel ran out of memory on GPU 0
 import numpy as np, torch
 try: import sentence_transformers
 except ImportError: subprocess.run([sys.executable,'-m','pip','install','-q','sentence-transformers'],check=True)
@@ -87,7 +96,8 @@ ex=[]
 for t in tr:
     ex+=[InputExample(texts=[t['anchor'],t['pos_new'],t['neg_open']]),InputExample(texts=[t['pos_open'],t['pos_new'],t['neg_open']]),InputExample(texts=[t['anchor'],t['pos_open'],t['neg_open']])]
 model=SentenceTransformer(a.base,device='cuda:0'); model.max_seq_length=384
-dl=DataLoader(ex,shuffle=True,batch_size=32); loss=losses.MultipleNegativesRankingLoss(model,scale=20.0)
+# GradCache version of the same loss: 64 stories per batch as negatives, encoded 16 at a time
+dl=DataLoader(ex,shuffle=True,batch_size=64); loss=losses.CachedMultipleNegativesRankingLoss(model,scale=20.0,mini_batch_size=16)
 t0=time.time(); model.fit(train_objectives=[(dl,loss)],epochs=a.epochs,warmup_steps=int(0.1*len(dl)*a.epochs),use_amp=True,show_progress_bar=False)
 print(f'trained on {len(ex)} triplets in {time.time()-t0:.0f}s',flush=True)
 model.save(str(OUT/'plot-encoder'))
