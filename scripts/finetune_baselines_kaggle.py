@@ -284,7 +284,7 @@ def train(a, out: Path, task: dict, method: str, gpu: int):
                         ref[k] = float(seq_logp([pool[k]["ids"]])[0])
         model.train()
     accum = 8
-    total = math.ceil(epochs * len(items) / accum)
+    total = epochs * math.ceil(len(items) / accum)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 10) * max(0.0, 1 - s / max(1, total)))

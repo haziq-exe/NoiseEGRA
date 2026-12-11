@@ -1762,10 +1762,29 @@ def main() -> None:
             print("", flush=True)
             m = build_model(model_id, dtype=dtype_arg, wrapper_for=hf_id)
             if getattr(args, "adapter", None):
-                from peft import PeftModel
-                m.model = PeftModel.from_pretrained(m.model, args.adapter).merge_and_unload()
-                m.model.eval()
-                print(f"  adapter merged: {args.adapter}")
+                # Merged by hand: W += (alpha / r) * B @ A. Loading through peft
+                # pulls in its quantisation dispatchers, which refuse Kaggle's
+                # torchao even for an unquantised model.
+                from safetensors.torch import load_file
+                cfg = json.loads((Path(args.adapter) / "adapter_config.json").read_text())
+                if cfg.get("use_rslora") or cfg.get("use_dora"):
+                    raise SystemExit("adapter uses rsLoRA/DoRA; only plain LoRA is merged here")
+                scale = float(cfg["lora_alpha"]) / float(cfg["r"])
+                sd = load_file(str(Path(args.adapter) / "adapter_model.safetensors"))
+                n_merged = 0
+                with torch.no_grad():
+                    for k in sd:
+                        if not k.endswith("lora_A.weight"):
+                            continue
+                        path = k[len("base_model.model."):-len(".lora_A.weight")]
+                        w = m.model.get_submodule(path).weight
+                        A = sd[k].to(w.device, torch.float32)
+                        B = sd[k.replace("lora_A", "lora_B")].to(w.device, torch.float32)
+                        w.copy_((w.float() + scale * (B @ A)).to(w.dtype))
+                        n_merged += 1
+                if not n_merged:
+                    raise SystemExit(f"no LoRA weights found in {args.adapter}")
+                print(f"  adapter: {n_merged} matrices merged")
             if getattr(args, "full_sampling", False):
                 m.clear_sampling_defaults = True
                 print("  sampling defaults: cleared (top_p=1.0, top_k=0 when unset)")
