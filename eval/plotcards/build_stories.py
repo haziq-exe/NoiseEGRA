@@ -41,6 +41,15 @@ for f in sorted(glob.glob(str(ROOT/'experiments/r43[0-2]-pcdqkv-*/output/**/*__*
     m,tag=Path(f).stem.split('__',1)
     if 'eval_' in f: tag=f.split('eval_')[1].split('/')[0]
     sets[f'{m}|{tag}']=[sid(x['story']) for x in csv.DictReader(open(f))]
+# three-knob Q/K/V noise confirmations (r427 Qwen3-1.7B, r429 Qwen3-4B; rule steering in every set)
+for f in sorted(glob.glob(str(ROOT/'experiments/r4[2][79]-qkv*-confirm/output/**/*__ORTHO__*.csv'),recursive=True)):
+    m=Path(f).stem.split('__')[0]; att=[x for x in Path(f).stem.split('__') if x.startswith('att')]
+    sets[f'{m}|qkv-{att[0] if att else "steer-only"}']=[sid(x['story']) for x in csv.DictReader(open(f))]
+# new PCD objective variants (r439+)
+for f in sorted(glob.glob(str(ROOT/'experiments/r4[4-9][0-9]-pcdobj-*/output/**/*__HIDDEN*.csv'),recursive=True))+sorted(glob.glob(str(ROOT/'experiments/r439-pcdobj-*/output/**/*__HIDDEN*.csv'),recursive=True)):
+    m,tag=Path(f).stem.split('__',1)
+    sets[f'{m}|{tag}']=[sid(x['story']) for x in csv.DictReader(open(f))]
+import shutil; shutil.copy(ROOT/'experiments/r436-ft-qwen8b/state/task.json',OUT/'task.json')
 ctrl=[dict(a=sid(c['original']),b=sid(c['rewrite'])) for c in json.load(open(E/'plotemb/controls.json'))]
 for a in json.load(open(E/'plotemb/anchors.json')): sid(a['story'])
 json.dump(S,open(OUT/'stories.json','w'))

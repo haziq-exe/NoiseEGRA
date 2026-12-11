@@ -79,6 +79,13 @@ def test_pcd_qkv_end_to_end() -> None:
         "pcdkv:div:div:0.3:6:4:0.01",
         "pcdkv:pcd:div:0.3:0:4:0.01",
         "pcdqkv:pcd:div:0.3:6:4:0.01",
+        "pcdkv:pcd:div:0.3:6:4:0.01:rep:kl:rule",
+        "pcdkv:pcd:div:0.3:6:4:0.01:ent:kl:rule",
+        "pcdkv:pcd:div:0.3:6:4:0.01:deep:kl:rule",
+        "pcdkv:pcd:div:0.3:6:4:0.01:alt:late:rule",
+        "pcdkv:pcd:div:0.3:6:4:0.01:alt:ent:rule",
+        "pcdkv:pcd:div:0.3:6:4:0.01:alt:kl:none",
+        "pcdkv:pcd:rule:0.3:6:4:0.01",
     ]
     for kind in kinds:
         t0 = pcd_qkv.generate_with_pcd_qkv(m, prompt, seed=10, kind=kind, layers=layers, max_new_tokens=14, story_index=0)

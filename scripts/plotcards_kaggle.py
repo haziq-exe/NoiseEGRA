@@ -13,7 +13,7 @@ A retest re-extracts 300 stories in a different order and batch size, to measure
 far the cards depend on batching.
 
 Input:  OUT/plotcards/stories.json {id: text}
-Output: OUT/cards.jsonl, OUT/retest.jsonl, OUT/emb.npz, OUT/timings.json
+Output: OUT/cards.jsonl, OUT/retest.jsonl, OUT/emb.npz, OUT/quality.jsonl, OUT/timings.json
 """
 import argparse, json, random, re, time
 from pathlib import Path
@@ -25,6 +25,8 @@ ap.add_argument("--encoder", default="BAAI/bge-base-en-v1.5")
 ap.add_argument("--batch", type=int, default=32)
 ap.add_argument("--retest", type=int, default=300)
 ap.add_argument("--limit", type=int, default=0)
+ap.add_argument("--reward", default="Skywork/Skywork-Reward-V2-Qwen3-1.7B",
+                help="reward model for the fixed quality score; empty string skips it")
 a = ap.parse_args()
 OUT = Path(a.out)
 S = json.load(open(OUT / "plotcards/stories.json"))
@@ -140,5 +142,39 @@ for s in SLOTS:
     E["retest_" + s] = enc.encode([retest[i][s] or "unknown" for i in rt], normalize_embeddings=True, batch_size=128)
 np.savez_compressed(OUT / "emb.npz", **E)
 T["embed"] = round(time.time() - t1)
+
+# Fixed quality: a reward model's score for each story, one story at a time (so no
+# batching effects), and the number of rules the story breaks (deterministic checker).
+# Needs OUT/plotcards/task.json (the shared story prompt and rule-checker settings).
+tp = OUT / "plotcards/task.json"
+if tp.exists() and a.reward:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from noiseegra.constraint_metrics_en import EnglishConstraintChecker
+    from transformers import AutoModelForSequenceClassification
+    t1 = time.time()
+    task = json.load(open(tp))
+    chk = EnglishConstraintChecker(**task["checker"])
+    qp = OUT / "quality.jsonl"
+    have = set()
+    if qp.exists():
+        have = {json.loads(l)["id"] for l in open(qp)}
+    rt = AutoTokenizer.from_pretrained(a.reward)
+    rm = AutoModelForSequenceClassification.from_pretrained(
+        a.reward, dtype=torch.float16, device_map={"": 0}, num_labels=1).eval()
+    with open(qp, "a") as h:
+        for n, i in enumerate([i for i in ids if i not in have]):
+            conv = task["messages"] + [{"role": "assistant", "content": S[i]}]
+            x = rt.apply_chat_template(conv, tokenize=True, return_tensors="pt")
+            if not torch.is_tensor(x):
+                x = x["input_ids"]
+            with torch.no_grad():
+                r = float(rm(x.to(0)).logits[0][0].float())
+            h.write(json.dumps({"id": i, "reward": r,
+                                "rules_broken": int(chk.evaluate(S[i]).violations)}) + "\n")
+            if n % 500 == 0:
+                h.flush()
+                print(f"  quality: {n} new  {(time.time() - t1) / 60:.1f} min", flush=True)
+    T["quality"] = round(time.time() - t1)
 (OUT / "timings.json").write_text(json.dumps(T, indent=1))
 print("done", T, flush=True)

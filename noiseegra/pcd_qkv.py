@@ -24,8 +24,22 @@ continuation, computed once per prompt):
               hidden states with the orthogonalised rule-steering directions.
 
 Kind syntax (passed via ``--hidden-context``):
-    ``pcdkv:<method>:<hierarchy>:<tau>:<drop>[:<steps>:<lr>]``
-    ``pcdqkv:<method>:<hierarchy>:<tau>:<drop>[:<steps>:<lr>]``
+    ``pcdkv:<method>:<hierarchy>:<tau>:<drop>[:<steps>:<lr>[:<variety>:<quality>:<rules>]]``
+    ``pcdqkv:<method>:<hierarchy>:<tau>:<drop>[:<steps>:<lr>[:<variety>:<quality>:<rules>]]``
+
+Objective variants (r439; the defaults reproduce the original objectives):
+    variety  ``alt``  alternative first word + planning-state repulsion (default)
+             ``rep``  planning-state repulsion only (story 0 repels a seeded random state)
+             ``ent``  first-word entropy (spread the opening) + repulsion
+             ``deep`` alternative first word + repulsion measured over the reference
+                      continuation's positions instead of the prompt's last positions
+    quality  ``kl``   KL to the clean model over the 16 reference tokens (default)
+             ``late`` KL over reference tokens 8-16 only (the opening may move freely)
+             ``ent``  match the clean model's per-token entropy instead of its
+                      distribution (the path may change; its confidence may not)
+    rules    ``rule`` rule profile + rule-direction alignment (default)
+             ``none`` no rule objective (two-objective ablation)
+Hierarchy ``rule`` puts rules first, then variety, then quality.
 
 where ``method`` is ``pcd``, ``ws`` (weighted sum), ``mgda``, or ``div``
 (diversity-only ablation), ``hierarchy`` is ``div`` (diversity primary) or
@@ -216,6 +230,9 @@ def _optimize_pcd_qkv(
     lr: float,
     mask: Optional[Tuple[int, int]],
     bank: List[torch.Tensor],
+    vobj: str = "alt",
+    qobj: str = "kl",
+    robj: str = "rule",
 ) -> Tuple[Dict[Tuple[str, int], torch.Tensor], torch.Tensor, dict]:
     """Run T exact-gradient PCD/WS/MGDA/div steps on Q/K/V perturbation tensors."""
     blocks = model._get_transformer_blocks()
@@ -253,6 +270,11 @@ def _optimize_pcd_qkv(
     opt_dev = ids.device
     opt = TorchOptimizer(k=3, method=method, tau=tau, beta=0.9)
     bank_mat = torch.stack(bank, dim=0) if bank else None
+    if bank_mat is None and vobj == "rep":
+        # nothing to repel from yet: repel a seeded random planning state instead
+        hid = int(model.model.config.hidden_size)
+        r0 = _unit(seed, ("pcd_rep0",), (hid,), torch.device("cpu")).float()
+        bank_mat = (r0 / r0.norm().clamp_min(1e-12)).view(1, -1)
     clean_probs_cont = ref["clean_probs"][1:]  # (n_ref - 1, V)
     slip_ids = ref["slip_ids"]
     clean_slip = ref["clean_slip"]
@@ -290,7 +312,10 @@ def _optimize_pcd_qkv(
                 t = out[0] if isinstance(out, (tuple, list)) else out
                 if isinstance(t, torch.Tensor) and t.dim() == 3:
                     if li == tgt:
-                        plan_box["h"] = t[0, max(0, n_prompt - N_PLAN):n_prompt].float()
+                        if vobj == "deep":
+                            plan_box["h"] = t[0, n_prompt:].float()
+                        else:
+                            plan_box["h"] = t[0, max(0, n_prompt - N_PLAN):n_prompt].float()
                     if li in rule_dirs:
                         layer_h[li] = t[0, n_prompt - 1:].float()
                 return None
@@ -312,7 +337,12 @@ def _optimize_pcd_qkv(
                 probs = logp.exp()
 
                 # 1. Diversity loss: alternative first-word log-odds + planning-state repulsion
-                l_div = -(logp[0, y_id] - logp[0, top_id])
+                if vobj == "rep":
+                    l_div = torch.zeros((), device=ldev, dtype=torch.float32)
+                elif vobj == "ent":
+                    l_div = (probs[0] * logp[0]).sum()  # negative entropy of the first word
+                else:
+                    l_div = -(logp[0, y_id] - logp[0, top_id])
                 if bank_mat is not None and "h" in plan_box:
                     h_plan = plan_box["h"].mean(dim=0)
                     h_unit = h_plan / h_plan.norm().clamp_min(1e-12)
@@ -322,10 +352,16 @@ def _optimize_pcd_qkv(
 
                 # 2. Fidelity loss: continuation KL + slip barrier + relative-RMS regularizer
                 l_fid = torch.zeros((), device=ldev, dtype=torch.float32)
-                if n_ref > 1:
-                    pc = clean_probs_cont.to(device=ldev, dtype=torch.float32)
-                    kl_cont = (pc * (pc.clamp_min(1e-30).log() - logp[1:])).sum(dim=-1).mean()
-                    l_fid = l_fid + kl_cont
+                lo = 8 if qobj == "late" else 1
+                if n_ref > lo:
+                    pc = clean_probs_cont[lo - 1:].to(device=ldev, dtype=torch.float32)
+                    if qobj == "ent":
+                        h_clean = -(pc * pc.clamp_min(1e-30).log()).sum(dim=-1)
+                        h_now = -(probs[lo:] * logp[lo:]).sum(dim=-1)
+                        l_fid = l_fid + (h_now - h_clean).abs().mean()
+                    else:
+                        kl_cont = (pc * (pc.clamp_min(1e-30).log() - logp[lo:])).sum(dim=-1).mean()
+                        l_fid = l_fid + kl_cont
                 if slip_ids.numel() > 0:
                     slip_mass = probs[0, slip_ids.to(ldev)].sum()
                     l_fid = l_fid + 2.0 * torch.log1p(slip_mass / clean_slip)
@@ -337,11 +373,11 @@ def _optimize_pcd_qkv(
 
                 # 3. Rule-compliance loss: rule output profile + orthogonalised rule direction alignment
                 l_rule = torch.zeros((), device=ldev, dtype=torch.float32)
-                if rule_prof is not None:
+                if robj != "none" and rule_prof is not None:
                     v_len = min(int(rule_prof.numel()), int(probs.shape[-1]))
                     rp = rule_prof[:v_len].to(device=ldev, dtype=torch.float32)
                     l_rule = l_rule - (probs[:, :v_len] * rp.unsqueeze(0)).sum(dim=-1).mean()
-                if layer_h:
+                if robj != "none" and layer_h:
                     cos_terms = []
                     for li, h_seg in layer_h.items():
                         s_dir = rule_dirs[li].to(device=h_seg.device, dtype=torch.float32)
@@ -355,7 +391,12 @@ def _optimize_pcd_qkv(
                     first_losses = loss_vals
                 last_losses = loss_vals
 
-                ordered = [l_div, l_fid, l_rule] if hierarchy == "div" else [l_fid, l_div, l_rule]
+                if hierarchy == "div":
+                    ordered = [l_div, l_fid, l_rule]
+                elif hierarchy == "rule":
+                    ordered = [l_rule, l_div, l_fid]
+                else:
+                    ordered = [l_fid, l_div, l_rule]
                 param_list = [live[k] for k in param_keys]
                 flat_grads = []
                 for idx_o, loss_o in enumerate(ordered):
@@ -417,7 +458,8 @@ def _optimize_pcd_qkv(
 
     # Record final planning state under optimized theta for future repulsion
     final_cpu = {k: v.detach().cpu() for k, v in params.items()}
-    plan_vec = _measure_plan_vec(model, ids, tgt, final_cpu, n_prompt)
+    plan_vec = _measure_plan_vec(model, ref_full if vobj == "deep" else ids, tgt, final_cpu, n_prompt,
+                                 deep=(vobj == "deep"))
     stats = {
         "y_id": y_id,
         "top_id": top_id,
@@ -432,7 +474,8 @@ def _optimize_pcd_qkv(
 
 @torch.no_grad()
 def _measure_plan_vec(model, ids: torch.Tensor, tgt: int,
-                      deltas: Dict[Tuple[str, int], torch.Tensor], n_prompt: int) -> torch.Tensor:
+                      deltas: Dict[Tuple[str, int], torch.Tensor], n_prompt: int,
+                      deep: bool = False) -> torch.Tensor:
     blocks = model._get_transformer_blocks()
     hs = _attach_qkv_deltas(model, deltas, n_prompt, fade=32)
     box: Dict[str, torch.Tensor] = {}
@@ -440,7 +483,10 @@ def _measure_plan_vec(model, ids: torch.Tensor, tgt: int,
     def grab(module, inp, out):
         t = out[0] if isinstance(out, (tuple, list)) else out
         if isinstance(t, torch.Tensor) and t.dim() == 3:
-            box["h"] = t[0, max(0, n_prompt - N_PLAN):n_prompt].detach().float()
+            if deep:
+                box["h"] = t[0, n_prompt:].detach().float()
+            else:
+                box["h"] = t[0, max(0, n_prompt - N_PLAN):n_prompt].detach().float()
         return None
 
     hb = blocks[tgt].register_forward_hook(grab)
@@ -526,6 +572,12 @@ def generate_with_pcd_qkv(
     drop = int(float(parts[4])) if len(parts) > 4 else 32
     steps = int(float(parts[5])) if len(parts) > 5 else 10
     lr = float(parts[6]) if len(parts) > 6 else 0.005
+    vobj = parts[7] if len(parts) > 7 else "alt"
+    qobj = parts[8] if len(parts) > 8 else "kl"
+    robj = parts[9] if len(parts) > 9 else "rule"
+    if vobj not in ("alt", "rep", "ent", "deep") or qobj not in ("kl", "late", "ent") \
+            or robj not in ("rule", "none") or hierarchy not in ("div", "fid", "rule"):
+        raise ValueError(f"pcdkv: unknown objective in {kind!r}")
 
     tok, m = model.tokenizer, model.model
     dev = model._input_device()
@@ -541,7 +593,7 @@ def generate_with_pcd_qkv(
     deltas, plan_vec, stats = _optimize_pcd_qkv(
         model, ids, layers, seed,
         use_q=use_q, method=method, hierarchy=hierarchy, tau=tau,
-        steps=steps, lr=lr, mask=span, bank=bank,
+        steps=steps, lr=lr, mask=span, bank=bank, vobj=vobj, qobj=qobj, robj=robj,
     )
     bank.append(plan_vec)
 
