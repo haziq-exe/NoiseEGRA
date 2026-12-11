@@ -5,7 +5,7 @@ Writes OUT/stories.json {id: text} and OUT/index.json:
             opening), pos_open (same opening, same plot), neg_open (same opening,
             different plot)
   pairs     every story pair already judged by Sonnet with the four plot questions
-  sets      every evaluated story set (direct PCD r430-r432, fine-tuning r436), all stories
+  sets      every evaluated story set (direct PCD r430-r432, fine-tuning r436-r437), all stories
   controls  hand-checked same-plot rewrites
 usage: build_stories.py OUTDIR
 """
@@ -37,7 +37,7 @@ for tag in ('q8b',):
             yn=A[p['batch'],p['n']]
             pairs.append(dict(a=sid(St[p['tag']][p['i']]),b=sid(St[p['tag']][p['j']]),shared=yn.count('Y'),answers=yn,source='ft-rescore',model=K['model'],method=p['tag']))
 sets={}
-for f in sorted(glob.glob(str(ROOT/'experiments/r43[0-2]-pcdqkv-*/output/**/*__*.csv'),recursive=True))+sorted(glob.glob(str(ROOT/'experiments/r436-ft-qwen8b/output/**/eval_*/**/*__BASELINE.csv'),recursive=True)):
+for f in sorted(glob.glob(str(ROOT/'experiments/r43[0-2]-pcdqkv-*/output/**/*__*.csv'),recursive=True))+sorted(glob.glob(str(ROOT/'experiments/r43[67]-ft-*/output/**/eval_*/**/*__BASELINE.csv'),recursive=True)):
     m,tag=Path(f).stem.split('__',1)
     if 'eval_' in f: tag=f.split('eval_')[1].split('/')[0]
     sets[f'{m}|{tag}']=[sid(x['story']) for x in csv.DictReader(open(f))]
