@@ -1209,6 +1209,13 @@ def main() -> None:
     ap.add_argument("--horizon", type=int, default=200)
     ap.add_argument("--steer-prefill", action="store_true")
     ap.add_argument("--max-new-tokens", type=int, default=400)
+    ap.add_argument("--adapter", default=None, metavar="DIR",
+                    help="a LoRA adapter (peft) merged into the model after loading; "
+                         "used to generate from fine-tuned baselines")
+    ap.add_argument("--dump-task", default=None, metavar="JSON",
+                    help="write the chat messages, the rule checker's settings and the "
+                         "generation limits to JSON and exit (used by fine-tuning "
+                         "baselines so their training prompt is this exact prompt)")
     ap.add_argument("--word-budget", type=int, default=None,
                     help="stop a generation once it has written this many words and "
                          "record it as it stands. A perturbation strong enough to buy "
@@ -1713,6 +1720,25 @@ def main() -> None:
         for t in prompts[:3]:
             print(f"   - {t[:110]}{'...' if len(t) > 110 else ''}")
 
+    if getattr(args, "dump_task", None):
+        Path(args.dump_task).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.dump_task).write_text(json.dumps({
+            "messages": messages[0],
+            "checker": dict(
+                min_words=args.min_words, max_words=args.max_words,
+                max_grade_level=args.max_grade, min_grade_level=args.min_grade,
+                max_word_uses=args.max_word_uses,
+                max_opener_uses=getattr(args, "max_opener_uses", DEFAULT_MAX_OPENER_USES),
+                max_adverbs=args.max_adverbs, min_sensory=args.min_sensory,
+                present_ratio_threshold=args.present_ratio,
+                constraints=list(args.constraints)),
+            "max_new_tokens": args.max_new_tokens,
+            "word_budget": word_budget,
+            "thinking": args.thinking,
+        }, indent=1))
+        print(f"task written to {args.dump_task}")
+        return
+
     # Loading is deferred: with the steering vectors and the activation scale both
     # cached, a fully generated model needs no weights at all and exits in seconds.
     holder = {"model": None, "dtype": None}
@@ -1735,6 +1761,11 @@ def main() -> None:
                 )
             print("", flush=True)
             m = build_model(model_id, dtype=dtype_arg, wrapper_for=hf_id)
+            if getattr(args, "adapter", None):
+                from peft import PeftModel
+                m.model = PeftModel.from_pretrained(m.model, args.adapter).merge_and_unload()
+                m.model.eval()
+                print(f"  adapter merged: {args.adapter}")
             if getattr(args, "full_sampling", False):
                 m.clear_sampling_defaults = True
                 print("  sampling defaults: cleared (top_p=1.0, top_k=0 when unset)")
