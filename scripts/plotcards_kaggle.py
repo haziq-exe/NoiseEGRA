@@ -48,10 +48,26 @@ T = {}
 
 
 def parse(t):
+    """Labelled lines first; the extractor usually drops the labels but keeps the
+    five lines in order, so an unlabelled five-line answer is read by position."""
     d = {}
     for s in SLOTS:
         m = re.search(rf"^\s*\**{s}\**\s*:\s*(.+)$", t, re.M | re.I)
         d[s] = m.group(1).strip().strip("*").strip() if m else ""
+    if all(d.values()):
+        return d
+    lines = [l.strip().strip("*").strip() for l in t.split("\n") if l.strip()]
+    if len(lines) == 4 and ":" in lines[0]:
+        # place and activity merged on the first line: "HOME: eating cookies"
+        a, b = lines[0].split(":", 1)
+        lines = [a, b] + lines[1:]
+    elif len(lines) > len(SLOTS):
+        # first four slots in order, then extra lines; the last one is the summary
+        lines = lines[:4] + lines[-1:]
+    if len(lines) == len(SLOTS):
+        for s, l in zip(SLOTS, lines):
+            if not d[s]:
+                d[s] = re.sub(rf"^{s}\s*:\s*", "", l.strip(), flags=re.I)
     return d
 
 
@@ -61,7 +77,7 @@ def extract(order, batch, path):
     if path.exists():
         for l in open(path):
             r = json.loads(l)
-            done[r["id"]] = r
+            done[r["id"]] = dict(id=r["id"], raw=r["raw"], **parse(r["raw"]))
     todo = [i for i in order if i not in done]
     if not todo:
         return done
