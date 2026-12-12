@@ -116,7 +116,7 @@ _DECODING_FIELDS = ("temperature", "top_p", "top_k", "typical_p", "min_p",
 
 
 def generate_one(model, spec, mode, story_prompt, seed, max_new_tokens, max_words=None,
-                 story_index=None, entropy_out=None):
+                 story_index=None, entropy_out=None, previous_stories=()):
     """``max_words`` stops a generation that has run far past what the task allows.
 
     A perturbed arm that stops terminating runs to the token cap on every sample
@@ -215,6 +215,7 @@ def generate_one(model, spec, mode, story_prompt, seed, max_new_tokens, max_word
             from noiseegra.pcd_qkv import generate_with_pcd_qkv
             return generate_with_pcd_qkv(
                 model, story_prompt, seed, kind, tuple(spec.hidden_layers or ()),
+                previous_stories=previous_stories,
                 max_new_tokens=max_new_tokens, max_words=max_words,
                 temperature=spec.temperature, story_index=story_index)
         if kind.startswith("think:"):

@@ -197,6 +197,22 @@ def label_run(run_id: str) -> RunLabel:
     rid = run_id
     up = rid.upper()
 
+    coverage = re.search(
+        r"__HIDDENpcd(q?kv)(pcd|ws|mgda|div)sdivs([0-9p]+)s(\d+)s(\d+)s([0-9p]+)"
+        r"s(coverage|local)(?:skls(rule|none))?(?:__|$)", rid)
+    if coverage:
+        site, method, priority, width, steps, rate, objective, rules = coverage.groups()
+        action = ("avoid content words from earlier stories" if objective == "coverage"
+                  else "broaden content choices without using earlier stories")
+        where = "queries, keys and values" if site == "qkv" else "keys and values"
+        opt = {"pcd": f"priority-constrained descent at {_fmt(untag_float(priority))}",
+               "ws": "equal gradient weights", "mgda": "minimum-norm descent",
+               "div": "diversity gradient alone"}[method]
+        rule = " without rule guidance" if rules == "none" else ""
+        return RunLabel(f"{opt} on {where} to {action}{rule}, three windows of {width} tokens, "
+                        f"{steps} trials each at relative step size {_fmt(untag_float(rate))}",
+                        "attn", untag_float(rate), rid, short=action)
+
     if "__PRIOR__" in rid:
         from .prior_methods import NAMES
         method = rid.split("__PRIOR__", 1)[1].split("__", 1)[0]

@@ -33,6 +33,8 @@ Objective variants (r439; the defaults reproduce the original objectives):
              ``ent``  first-word entropy (spread the opening) + repulsion
              ``deep`` alternative first word + repulsion measured over the reference
                       continuation's positions instead of the prompt's last positions
+             ``coverage`` reduce content collisions on three successive real prefixes
+             ``local`` identical windows and safeguards without earlier stories
     quality  ``kl``   KL to the clean model over the 16 reference tokens (default)
              ``late`` KL over reference tokens 8-16 only (the opening may move freely)
              ``ent``  match the clean model's per-token entropy instead of its
@@ -71,7 +73,7 @@ from .subspace import orthonormalize
 # Populated by the experiment runner: {"vectors": SteeringVectorSet, "steer_names": [...]}
 RULE_STATE: Dict[str, object] = {}
 
-# Per-(model, n_prompt, layers) cache of clean greedy reference continuation and shapes.
+# Per-(model, prompt tokens, layers) cache of clean greedy reference continuation and shapes.
 _REF_CACHE: Dict[tuple, dict] = {}
 # Per-(model, arm) bank of unit planning states from previously generated stories.
 _PLAN_BANK: Dict[tuple, List[torch.Tensor]] = {}
@@ -117,11 +119,11 @@ def _build_rule_targets(layers: Sequence[int]) -> Tuple[Optional[torch.Tensor], 
 
 
 @torch.no_grad()
-def _reference_data(model, ids: torch.Tensor, layers: List[int]) -> dict:
+def _reference_data(model, ids: torch.Tensor, layers: List[int], *, cache=True) -> dict:
     """Compute and cache clean greedy 16-token reference continuation and Q/K/V shapes/RMS."""
     n_prompt = int(ids.shape[-1])
-    key = (_model_key(model), n_prompt, tuple(layers))
-    if key in _REF_CACHE:
+    key = (_model_key(model), tuple(ids[0].tolist()), tuple(layers))
+    if cache and key in _REF_CACHE:
         return _REF_CACHE[key]
 
     tok, m = model.tokenizer, model.model
@@ -178,7 +180,7 @@ def _reference_data(model, ids: torch.Tensor, layers: List[int]) -> dict:
     clean_probs = clean_logp.exp()
 
     try:
-        slip_ids = slip_token_ids(tok)
+        slip_ids = slip_token_ids(tok) if cache else []
     except Exception:
         slip_ids = []
     slip_t = torch.tensor(slip_ids, dtype=torch.long) if slip_ids else torch.zeros(0, dtype=torch.long)
@@ -204,7 +206,8 @@ def _reference_data(model, ids: torch.Tensor, layers: List[int]) -> dict:
         "rule_profile": prof,
         "rule_dirs": rule_dirs,
     }
-    _REF_CACHE[key] = data
+    if cache:
+        _REF_CACHE[key] = data
     return data
 
 
@@ -233,12 +236,22 @@ def _optimize_pcd_qkv(
     vobj: str = "alt",
     qobj: str = "kl",
     robj: str = "rule",
+    original_length=None,
+    previous=(),
+    prefix="",
 ) -> Tuple[Dict[Tuple[str, int], torch.Tensor], torch.Tensor, dict]:
     """Run T exact-gradient PCD/WS/MGDA/div steps on Q/K/V perturbation tensors."""
     blocks = model._get_transformer_blocks()
     tgt = min(_plan_layer(blocks), len(blocks) - 1)
     n_prompt = int(ids.shape[-1])
-    ref = _reference_data(model, ids, layers)
+    bounded = vobj in ("coverage", "local")
+    opening = original_length is None or n_prompt == original_length
+    ref = _reference_data(model, ids, layers, cache=opening)
+    rejected, drift = 0, (0.0, 0.0)
+    if bounded:
+        from . import pcd_coverage
+        target = pcd_coverage.targets(model.tokenizer, ref, previous if vobj == "coverage" else (),
+                                      prefix, opening)
     ref_full = ref["ref_full"].to(ids.device)
     n_ref = ref["n_ref"]
     meta = ref["meta"]
@@ -249,7 +262,7 @@ def _optimize_pcd_qkv(
 
     # Per-story flattened alternative first word
     lp0_clean = ref["clean_logp"][0]
-    top_id, y_id = draw_alt_word(lp0_clean, seed, ALT_POWER)
+    top_id, y_id = (None, None) if bounded else draw_alt_word(lp0_clean, seed, ALT_POWER)
 
     # Build continuous parameter tensors on each layer's own device, initialised
     # with a tiny seeded random draw so every story starts at a unique point.
@@ -259,6 +272,9 @@ def _optimize_pcd_qkv(
         w, li = key
         info = meta[key]
         shape = info["tail_shape"] if w == "q" else info["prompt_shape"]
+        if bounded:
+            params[key] = torch.zeros(shape, device=info["device"], dtype=torch.float32)
+            continue
         z = _unit(seed, ("pcd_init", w, li), shape, info["device"]).float()
         if w != "q":
             z[0] = 0
@@ -286,7 +302,8 @@ def _optimize_pcd_qkv(
     first_losses = None
     last_losses = None
 
-    for step_i in range(steps):
+    # Coverage starts at the clean model and scores the final update too.
+    for step_i in range(steps + int(bounded)):
         live = {k: v.detach().clone().requires_grad_(True) for k, v in params.items()}
         plan_box: Dict[str, torch.Tensor] = {}
         layer_h: Dict[int, torch.Tensor] = {}
@@ -337,7 +354,9 @@ def _optimize_pcd_qkv(
                 probs = logp.exp()
 
                 # 1. Diversity loss: alternative first-word log-odds + planning-state repulsion
-                if vobj == "rep":
+                if bounded:
+                    l_div, l_fid, valid, trial_drift = pcd_coverage.losses(logp, ref, target, opening)
+                elif vobj == "rep":
                     l_div = torch.zeros((), device=ldev, dtype=torch.float32)
                 elif vobj == "ent":
                     l_div = (probs[0] * logp[0]).sum()  # negative entropy of the first word
@@ -351,9 +370,10 @@ def _optimize_pcd_qkv(
                     l_div = l_div + (REPEL_WEIGHT * rep).to(ldev)
 
                 # 2. Fidelity loss: continuation KL + slip barrier + relative-RMS regularizer
-                l_fid = torch.zeros((), device=ldev, dtype=torch.float32)
+                if not bounded:
+                    l_fid = torch.zeros((), device=ldev, dtype=torch.float32)
                 lo = 8 if qobj == "late" else 1
-                if n_ref > lo:
+                if not bounded and n_ref > lo:
                     pc = clean_probs_cont[lo - 1:].to(device=ldev, dtype=torch.float32)
                     if qobj == "ent":
                         h_clean = -(pc * pc.clamp_min(1e-30).log()).sum(dim=-1)
@@ -362,7 +382,7 @@ def _optimize_pcd_qkv(
                     else:
                         kl_cont = (pc * (pc.clamp_min(1e-30).log() - logp[lo:])).sum(dim=-1).mean()
                         l_fid = l_fid + kl_cont
-                if slip_ids.numel() > 0:
+                if not bounded and slip_ids.numel() > 0:
                     slip_mass = probs[0, slip_ids.to(ldev)].sum()
                     l_fid = l_fid + 2.0 * torch.log1p(slip_mass / clean_slip)
                 rel_sq = torch.zeros((), device=ldev, dtype=torch.float32)
@@ -389,7 +409,20 @@ def _optimize_pcd_qkv(
                 loss_vals = (float(l_div.detach().item()), float(l_fid.detach().item()), float(l_rule.detach().item()))
                 if first_losses is None:
                     first_losses = loss_vals
+                if bounded:
+                    # Never deploy an unchecked step. Bisect the last proposal
+                    # on failure, spending one forward evaluation per retry.
+                    if step_i and not (valid and loss_vals[0] < last_losses[0]
+                                       and loss_vals[2] <= first_losses[2] + 1e-6):
+                        rejected += 1
+                        lr *= 0.5
+                        params = {k: (accepted[k] + v) * 0.5 for k, v in params.items()}
+                        continue
+                    accepted = params.copy()
+                    drift = trial_drift
                 last_losses = loss_vals
+                if bounded and (step_i == steps or not target[1].any()):
+                    break
 
                 if hierarchy == "div":
                     ordered = [l_div, l_fid, l_rule]
@@ -419,6 +452,8 @@ def _optimize_pcd_qkv(
                             ch = g_p.detach().float()
                             if k_p[0] != "q":
                                 ch[0] = 0
+                                if not opening:
+                                    ch[original_length:] = 0
                                 if mask is not None:
                                     ch[mask[0]:mask[1]] = 0
                         chunks.append(ch.reshape(-1).to(opt_dev))
@@ -457,9 +492,11 @@ def _optimize_pcd_qkv(
                     params[k_p] = params[k_p] * shrink
 
     # Record final planning state under optimized theta for future repulsion
+    if bounded:
+        params = accepted
     final_cpu = {k: v.detach().cpu() for k, v in params.items()}
-    plan_vec = _measure_plan_vec(model, ref_full if vobj == "deep" else ids, tgt, final_cpu, n_prompt,
-                                 deep=(vobj == "deep"))
+    plan_vec = torch.empty(0) if bounded else _measure_plan_vec(
+        model, ref_full if vobj == "deep" else ids, tgt, final_cpu, n_prompt, deep=(vobj == "deep"))
     stats = {
         "y_id": y_id,
         "top_id": top_id,
@@ -468,6 +505,8 @@ def _optimize_pcd_qkv(
         "rel_rms": _rel_rms_params(params, meta),
         "active": active_counts,
         "fallbacks": fallbacks,
+        "rejected": rejected,
+        "drift": drift,
     }
     return final_cpu, plan_vec, stats
 
@@ -562,6 +601,7 @@ def generate_with_pcd_qkv(
     max_words=None,
     temperature: float = 1.0,
     story_index=None,
+    previous_stories=(),
 ) -> str:
     """``pcdkv:<method>:<hierarchy>:<tau>:<drop>[:<steps>:<lr>]`` or ``pcdqkv:...``."""
     parts = kind.split(":")
@@ -575,7 +615,7 @@ def generate_with_pcd_qkv(
     vobj = parts[7] if len(parts) > 7 else "alt"
     qobj = parts[8] if len(parts) > 8 else "kl"
     robj = parts[9] if len(parts) > 9 else "rule"
-    if vobj not in ("alt", "rep", "ent", "deep") or qobj not in ("kl", "late", "ent") \
+    if vobj not in ("alt", "rep", "ent", "deep", "coverage", "local") or qobj not in ("kl", "late", "ent") \
             or robj not in ("rule", "none") or hierarchy not in ("div", "fid", "rule"):
         raise ValueError(f"pcdkv: unknown objective in {kind!r}")
 
@@ -587,7 +627,17 @@ def generate_with_pcd_qkv(
     layers = [int(l) for l in layers]
     span = rule_span(model, chat, n_prompt)
 
-    bkey = (_model_key(model), kind, n_prompt, tuple(layers))
+    if vobj in ("coverage", "local"):
+        from . import pcd_coverage
+        if qobj != "kl" or hierarchy != "div" or method not in ("pcd", "div", "ws", "mgda"):
+            raise ValueError("Story coverage requires diversity first and KL fidelity")
+        return pcd_coverage.generate(
+            model, ids, layers, seed, span, previous_stories, drop=drop,
+            max_new_tokens=max_new_tokens, max_words=max_words, temperature=temperature,
+            story_index=story_index, use_q=use_q, method=method, hierarchy=hierarchy,
+            tau=tau, steps=steps, lr=lr, vobj=vobj, qobj=qobj, robj=robj)
+
+    bkey = (_model_key(model), kind, tuple(ids[0].tolist()), tuple(layers))
     bank = _PLAN_BANK.setdefault(bkey, [])
 
     deltas, plan_vec, stats = _optimize_pcd_qkv(

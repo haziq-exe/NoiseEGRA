@@ -294,6 +294,29 @@ def _allocate_by_shortfall(args, axes, checker, texts=None) -> None:
         print(f"  {n:<20} share {weights[n]:.2f}   ({got})", flush=True)
 
 
+def _context_specs(made, args, layers):
+    """Derive extra conditions from the untouched model, including in dry runs."""
+    if getattr(args, "hidden_context", None):
+        import dataclasses
+        base = next((s for s in made if _spec_mode(s) == "baseline" and s.top_p is None
+                     and s.top_k is None and s.temperature == args.temperature), None)
+        if base is None:
+            raise SystemExit("--hidden-context needs the untouched condition in the suite")
+        for k in args.hidden_context:
+            if k not in ("words", "sentence", "self") and not k.startswith(
+                    ("latent:", "noisy:", "select:", "weights:", "transplant:", "transplantiso:",
+                     "amplify:", "premise:", "ampremise:", "aospremise:", "think:", "qsteer:", "vsteer:",
+                     "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
+                     "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:", "kplan:", "kflip:",
+                     "opentemp:", "krepel:", "rrepel:", "baseopen:", "pcdkv:", "pcdqkv:")):
+                raise SystemExit(f"--hidden-context: unknown kind {k!r}")
+        return [dataclasses.replace(base, hidden_context=k,
+                                     hidden_tokens=int(args.hidden_tokens),
+                                     hidden_layers=tuple(range(int(layers[0]), int(layers[-1]) + 1)))
+                 for k in args.hidden_context]
+    return []
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="Qwen3-8B", choices=sorted(EN_MODEL_HF_IDS))
@@ -1481,18 +1504,28 @@ def main() -> None:
 
         args.controller = _CC()
         _total = 0
+        _made = []
         for _suite in (["core", "ortho", "alpha", "gate", "beta", "loo"]
                        if "all" in args.suite else args.suite):
             _built, _desc = build_suite(_suite, _vecs, _layers,
                                         list(args.steer_vectors), 1.5, args)
-            _ids = {_spec_to_run_id(args.model, sp) for sp in make_specs(
-                *[({"mode": it} if isinstance(it, str) else dict(it)) for it in _built])}
+            _specs = make_specs(*[({"mode": it} if isinstance(it, str) else dict(it))
+                                  for it in _built])
+            _made.extend(_specs)
+            _ids = {_spec_to_run_id(args.model, sp) for sp in _specs}
             if len(_ids) != len(_built):
                 raise SystemExit(
                     f"suite {_suite}: {len(_built)} conditions collapse to "
                     f"{len(_ids)} run ids, so two of them would share a file")
             _total += len(_built)
             print(f"  suite {_suite}: builds, {len(_built)} conditions")
+        _extras = _context_specs(_made, args, _layers)
+        if _extras:
+            _ids = {_spec_to_run_id(args.model, sp) for sp in _extras}
+            if len(_ids) != len(_extras):
+                raise SystemExit("Two additional conditions would share the same output file")
+            _total += len(_extras)
+            print(f"  Additional generation conditions built: {len(_extras)}")
         print(f"{_total} conditions x {args.stories} stories = "
               f"{_total * args.stories} generations")
         return
@@ -2412,26 +2445,7 @@ def main() -> None:
     specs, run_ids, seen = [], [], set()
     skip = [f for f in (getattr(args, "skip_arms", None) or []) if f]
     made = make_specs(*normalised)
-    if getattr(args, "hidden_context", None):
-        # Controls for the hidden daydream: the untouched condition with only
-        # hidden text placed in front of the story (noiseegra.hidden_context).
-        import dataclasses
-        base = next((s for s in made if _spec_mode(s) == "baseline" and s.top_p is None
-                     and s.top_k is None and s.temperature == args.temperature), None)
-        if base is None:
-            raise SystemExit("--hidden-context needs the untouched condition in the suite")
-        for k in args.hidden_context:
-            if k not in ("words", "sentence", "self") and not k.startswith(
-                    ("latent:", "noisy:", "select:", "weights:", "transplant:", "transplantiso:",
-                     "amplify:", "premise:", "ampremise:", "aospremise:", "think:", "qsteer:", "vsteer:",
-                     "boost:", "boostk:", "emph:", "knoise:", "kgrad:", "ksign:",
-                     "ropeslow:", "ropeall:", "kreal:", "krealw:", "kalt:", "kdiag:", "kwreal:", "kaltf:", "talt:", "kaos:", "kheavy:", "kgauss:", "kplan:", "kflip:",
-                     "opentemp:", "krepel:", "rrepel:", "baseopen:", "pcdkv:", "pcdqkv:")):
-                raise SystemExit(f"--hidden-context: unknown kind {k!r}")
-        made += [dataclasses.replace(base, hidden_context=k,
-                                     hidden_tokens=int(args.hidden_tokens),
-                                     hidden_layers=tuple(range(int(layers[0]), int(layers[-1]) + 1)))
-                 for k in args.hidden_context]
+    made += _context_specs(made, args, layers)
     for spec in made:
         rid = _spec_to_run_id(args.model, spec)
         if rid in seen:
@@ -2535,11 +2549,17 @@ def main() -> None:
             # from one that moves it elsewhere while leaving it as certain.
             probes = [] if args.record_uncertainty else None
             for p_idx, k in missing:
+                history = {}
+                if ":coverage" in (spec.hidden_context or ""):
+                    # Rebuild from completed stories for this prompt only, also on resume.
+                    history["previous_stories"] = [
+                        state["runs"][rid][f"{p_idx}:{j}"] for j in range(k)
+                        if f"{p_idx}:{j}" in state["runs"][rid]]
                 text = generate_one(model, spec, mode, messages[p_idx],
                                     seed_for(p_idx, k, args.story_seed_offset),
                                     args.max_new_tokens,
                                     max_words=word_budget, story_index=k,
-                                    entropy_out=probes)
+                                    entropy_out=probes, **history)
                 state["runs"][rid][f"{p_idx}:{k}"] = text
                 opening = getattr(model, "last_hidden", None)
                 if opening:
