@@ -51,7 +51,7 @@ def audit(src):
     for row in key.values():
         versions[row['family']].add((row['faithful_opening'],row['changed_opening']))
     assert len(versions)==40 and all(len(v)==4 for v in versions.values())
-    cols=['family','type','overlap','openings','anchor_body','same_body','different_body']
+    cols=['family','setting','type','overlap','openings','anchor_body','same_body','different_body']
     return [{**{k:by_id[i][k] for k in cols}, 'split':part, 'notes':notes.get(i,0)}
             for part in ['train','validation'] for i in split[part]]
 
