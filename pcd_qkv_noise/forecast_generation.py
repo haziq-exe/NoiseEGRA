@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'noiseegra'))
 from coherence import CoherenceFilter
 
 MODEL = 'Qwen/Qwen3-8B'
+REVISION = 'b968826d9c46dd6066d109eabc6255188de91218'
 OPENINGS = (
     'A single muddy footprint appears on the ceiling of the school library.',
     'At the bus stop, a paper bag starts to sing.',
@@ -69,19 +70,18 @@ def select_previews(rows, tid):
 def run(folder):
     import torch
     import transformers
-    from transformers import AutoModelForCausalLM, AutoTokenizer, AutoConfig
+    from transformers import AutoModelForCausalLM, AutoTokenizer
     if torch.cuda.device_count()<2:
         raise RuntimeError('two Kaggle GPUs required')
     torch.set_num_threads(1)
     meta = folder/'forecast.json'
     if not meta.exists():
-        rev = AutoConfig.from_pretrained(MODEL)._commit_hash
-        assert rev and len(rev)==40
-        save(meta,dict(model=MODEL,revision=rev,prompt=PROMPT,openings=OPENINGS,
+        save(meta,dict(model=MODEL,revision=REVISION,prompt=PROMPT,openings=OPENINGS,
                        transformers=transformers.__version__,pytorch=str(torch.__version__)))
     info=json.loads(meta.read_text())
     assert info['model']==MODEL and info['prompt']==PROMPT and info['openings']==list(OPENINGS)
     rev=info['revision']
+    assert rev==REVISION
     tok=AutoTokenizer.from_pretrained(MODEL,revision=rev)
     model=AutoModelForCausalLM.from_pretrained(MODEL, revision=rev, torch_dtype=torch.float16,
         device_map='balanced',max_memory={0:'12GiB',1:'12GiB'},use_safetensors=True).eval()
