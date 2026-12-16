@@ -73,13 +73,27 @@ class Experiment:
 
     def gradients(self,data,i):
         x,n=inputs(data,'fit',self.dev)
-        d=torch.zeros(FIT,self.width,device=self.site,requires_grad=True)
+        # Fit all trajectories, but retain at most two backward graphs on
+        # each device. The hidden probes must match across microbatches.
+        for batch in (2,1):
+            try:
+                chunks=[self.micro(x[start:start+batch],n,i,start)
+                        for start in range(0,len(x),batch)]
+                return {k:torch.cat([r[k] for r in chunks],dim=1) for k in chunks[0]}
+            except torch.cuda.OutOfMemoryError:
+                if batch==1:
+                    raise
+                print('Retrying fit one story at a time',flush=True)
+            torch.cuda.empty_cache()
+
+    def micro(self,x,n,i,start):
+        d=torch.zeros(len(x),self.width,device=self.site,requires_grad=True)
         logits,middle,_=self.run(x,n,d,NEAR+FAR)
         assert logits.requires_grad and middle.requires_grad
         prob=logits.detach().float().softmax(-1)
-        gen=torch.Generator(device=prob.device).manual_seed(449000+i)
+        gen=torch.Generator(device=prob.device).manual_seed(449000+10*i+start)
         draws=torch.multinomial(prob.flatten(0,1),SAMPLES,replacement=True,generator=gen)
-        draws=draws.view(FIT,len(NEAR+FAR),SAMPLES)
+        draws=draws.view(len(x),len(NEAR+FAR),SAMPLES)
         result={'near':[],'far':[],'hidden':[]}
         def derivative(t,v):
             # Account for half precision by scaling the output cotangent.
@@ -99,6 +113,8 @@ class Experiment:
             # estimates both the squared norm and the cross-story inner product.
             r=torch.randint(0,2,middle.shape[1:],generator=rng,device=middle.device).float()*2-1
             result['hidden'].append(derivative(middle,r[None].expand_as(middle)/math.sqrt(len(READS))))
+        if i==0:
+            print('Completed trajectories through',start+len(x),'of',FIT,flush=True)
         return {k:torch.stack(rows) for k,rows in result.items()}
 
     @torch.inference_mode()
