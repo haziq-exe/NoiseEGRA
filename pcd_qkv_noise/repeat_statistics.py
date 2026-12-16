@@ -22,17 +22,17 @@ def rates(same,other):
     return dict(same=same.tolist(),other=other.tolist(),gap=(same-other).tolist())
 
 
-def compute(embeddings,rows,rank):
+def compute(embeddings,rows,rank,D=D,R=R,conditions=len(STRENGTHS)):
     import torch
     device=f'cuda:{rank}'
     p=len(rows)
-    assert p==len(OPENINGS)==10 and all(len(a)==len(STRENGTHS)*D*R for a in rows)
+    assert p==len(OPENINGS)==10 and all(len(a)==conditions*D*R for a in rows)
     # Each direction gets distinct sampling streams. Clean and edited samples
     # only share randomness across strengths, never within a strength.
     for group in rows:
         streams=[(r['stream'],r['row']) for r in group]
-        assert len(set(streams[:D*R]))==D*R and streams==streams[:D*R]*3
-    a,b=get_masks()
+        assert len(set(streams[:D*R]))==D*R and streams==streams[:D*R]*conditions
+    a,b=get_masks(D,R)
     same,other=[torch.tensor(t,device=device).T for t in [a,b]]
     def reduce(sim,mask):
         return sim[:,mask[0],mask[1]].mean(dim=1)
@@ -74,12 +74,23 @@ def compute(embeddings,rows,rank):
         def test(samples,observed):
             return dict(one_sided=((samples>=observed).sum(0).float().add(1)/10001).tolist(),
                         null_sd=samples.std(0).tolist())
-        return dict(raw=test(null,base),paired=test(null[:,1:]-null[:,:1],base[1:]-base[0]))
+        return dict(raw=test(null,base),paired=test(null[:,1:]-null[:,:1],base[1:]-base[0]),
+                    vs_random=test(null[:,2:]-null[:,1:2],base[2:]-base[1]))
     def result(sim,x,valid):
         q=rates(reduce(sim,same),reduce(sim,other))
         q['by_direction']=repeat_scores(sim).tolist()
         q['heldout']=counts(q['by_direction'])
         q['retrieval']=retrieval(sim)
+        off=~torch.eye(D*R,device=device,dtype=torch.bool)
+        q['all_pairs']=sim[:,off].mean(1).tolist()
+        good=valid[:,:,None]&valid[:,None,:]&off
+        q['valid_pairs']=((sim*good).sum((1,2))/good.sum((1,2)).clamp_min(1)).tolist()
+        if conditions==5:
+            # Same principal axis, opposite signs. Exclude equal replicate indices.
+            axis=torch.arange(D*R,device=device)//R
+            rep=torch.arange(D*R,device=device)%R
+            reverse=(axis[:,None]-axis[None,:]).abs()==D//2
+            q['opposite']=sim[:,reverse & (rep[:,None]!=rep[None,:])].mean(1).tolist()
         # Compare prompts using independent story seeds. Compare the same
         # vector across two prompts with the average of the other vectors.
         centroid=x.view(p,D,R,-1).mean(2)
@@ -101,7 +112,7 @@ def compute(embeddings,rows,rank):
     assert (repeat_scores(check)>0).all()
     report={}
     valid=torch.tensor([[not r['issues'] and len(r['text'].split())>=64 for r in group] for group in rows],
-                       device=device).view(p,3,D*R).all(1)
+                       device=device).view(p,conditions,D*R).all(1)
     for view in ['ending','whole','late','opening','words']:
         if view=='words':
             if rank:
@@ -114,7 +125,7 @@ def compute(embeddings,rows,rank):
             x[ii,jj]=1.
         else:
             x=embeddings[view].to(device)
-        vectors=x.view(p,len(STRENGTHS),D*R,-1).unbind(1)
+        vectors=x.view(p,conditions,D*R,-1).unbind(1)
         sims=[]
         out=[]
         for vec in vectors:

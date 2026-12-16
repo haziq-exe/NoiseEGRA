@@ -100,7 +100,7 @@ class Experiment:
             g,=torch.autograd.grad(t,d,grad_outputs=(v*8).to(t),retain_graph=True)
             assert torch.isfinite(g).all() and g.norm()>0
             return (g/8).detach()
-        rng=torch.Generator(device=middle.device).manual_seed(451000+i)
+        rng=torch.Generator(device=middle.device).manual_seed(451000+(0 if getattr(self,'shared_probes',False) else i))
         for j in range(SAMPLES):
             # Sampled score vectors from the original Fisher construction.
             direction=-prob
